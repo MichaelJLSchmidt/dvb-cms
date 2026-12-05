@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 397
 contentHash: "5c54d0de7632"
-crawledAt: "2026-12-05T10:19:54.563Z"
+crawledAt: "2026-12-05T10:29:38.409Z"
 ---
 
 # Une solution pour  

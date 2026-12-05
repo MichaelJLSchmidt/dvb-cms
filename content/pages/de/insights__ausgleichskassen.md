@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 310
 contentHash: "0165678a3d54"
-crawledAt: "2026-12-05T10:17:27.633Z"
+crawledAt: "2026-12-05T10:27:09.650Z"
 ---
 
 # Leistungs­lösung für Ausgleichs­kassen

@@ -9,7 +9,7 @@ description: "DV Bern ist IT-Dienstleister für IT-Services und bietet individue
 breadcrumb: []
 wordCount: 375
 contentHash: "4458baad77f9"
-crawledAt: "2026-12-05T10:16:42.839Z"
+crawledAt: "2026-12-05T10:26:25.747Z"
 ---
 
 ## [Digital Consulting](https://www.dvbern.ch/de/digital-consulting)

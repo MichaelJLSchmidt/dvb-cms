@@ -8,8 +8,8 @@ h1: "Let's celebrate 49 years Digital Value"
 description: null
 breadcrumb: []
 wordCount: 364
-contentHash: "f203747693d8"
-crawledAt: "2026-12-05T10:18:49.256Z"
+contentHash: "46eb6c4e11d6"
+crawledAt: "2026-12-05T10:28:32.013Z"
 ---
 
 DV BERN  
@@ -88,7 +88,7 @@ Name Begleitperson
 
 Sicherheitscode
 
-![](https://www.dvbern.ch/CFFileServlet/_cf_captcha/_captcha_img-7301726669710596995.png)  
+![](https://www.dvbern.ch/CFFileServlet/_cf_captcha/_captcha_img-5222734321312146490.png)  
 
 Datenschutzbestimmungen: Mit dem Absenden des Formulars bestätigst du, dass wir die von dir angegebenen Daten zur Bearbeitung deiner An- bzw. Abmeldung verarbeiten dürfen. Deine Daten werden ausschliesslich für die Organisation und Durchführung des entsprechenden Anlasses bzw. zur Verwaltung deiner Teilnahme verwendet und nicht an Dritte weitergegeben, sofern dies nicht zur Erfüllung des Zwecks erforderlich ist.
 

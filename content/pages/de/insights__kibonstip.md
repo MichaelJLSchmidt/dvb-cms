@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 283
 contentHash: "c1856735f144"
-crawledAt: "2026-12-05T10:17:56.142Z"
+crawledAt: "2026-12-05T10:27:42.523Z"
 ---
 
 # kiBon Stip – Ihre Lösung für Stipendien

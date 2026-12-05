@@ -9,7 +9,7 @@ description: "Hier finden Sie die Datenschutzerklärung der DV Bern AG."
 breadcrumb: []
 wordCount: 1698
 contentHash: "4e8579648722"
-crawledAt: "2026-12-05T10:18:29.504Z"
+crawledAt: "2026-12-05T10:28:11.520Z"
 ---
 
 ## Datenschutzerklärung

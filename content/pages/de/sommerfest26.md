@@ -9,8 +9,8 @@ description: null
 breadcrumb:
   - "Home"
 wordCount: 359
-contentHash: "d1d916083c51"
-crawledAt: "2026-12-05T10:18:47.518Z"
+contentHash: "84efc07cddcc"
+crawledAt: "2026-12-05T10:28:30.198Z"
 ---
 
 DV BERN  
@@ -83,7 +83,7 @@ Bemerkungen
 
 Sicherheitscode
 
-![](https://www.dvbern.ch/CFFileServlet/_cf_captcha/_captcha_img4658778616686124109.png)  
+![](https://www.dvbern.ch/CFFileServlet/_cf_captcha/_captcha_img6899464966575808938.png)  
 
 Datenschutzbestimmungen: Mit dem Absenden des Formulars bestätigst du, dass wir die von dir angegebenen Daten zur Bearbeitung deiner An- bzw. Abmeldung verarbeiten dürfen. Deine Daten werden ausschliesslich für die Organisation und Durchführung des entsprechenden Anlasses bzw. zur Verwaltung deiner Teilnahme verwendet und nicht an Dritte weitergegeben, sofern dies nicht zur Erfüllung des Zwecks erforderlich ist.
 

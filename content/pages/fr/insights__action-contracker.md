@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 459
 contentHash: "a161aff77b30"
-crawledAt: "2026-12-05T10:20:16.737Z"
+crawledAt: "2026-12-05T10:30:00.335Z"
 ---
 
 # ConTracker, logiciel de gestion de contras

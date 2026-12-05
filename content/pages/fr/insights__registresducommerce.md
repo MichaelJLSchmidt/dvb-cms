@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 193
 contentHash: "4084347375cf"
-crawledAt: "2026-12-05T10:20:20.152Z"
+crawledAt: "2026-12-05T10:30:03.747Z"
 ---
 
 # CR-Business, une solution destinée aux registres du commerce

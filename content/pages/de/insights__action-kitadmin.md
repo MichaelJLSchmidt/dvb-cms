@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 489
 contentHash: "be922c4ea056"
-crawledAt: "2026-12-05T10:17:29.624Z"
+crawledAt: "2026-12-05T10:27:11.731Z"
 ---
 
 # kitAdmin - kinderleichte Administration

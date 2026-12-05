@@ -11,7 +11,7 @@ breadcrumb:
   - "Karriere"
 wordCount: 667
 contentHash: "e6f86a91ecb5"
-crawledAt: "2026-12-05T10:16:46.640Z"
+crawledAt: "2026-12-05T10:26:29.494Z"
 ---
 
 Freie Stellen  

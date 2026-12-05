@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 537
 contentHash: "899fc1547ab8"
-crawledAt: "2026-12-05T10:19:56.342Z"
+crawledAt: "2026-12-05T10:29:40.143Z"
 ---
 
 # kiBon – la solution de choix pour les bons de garde

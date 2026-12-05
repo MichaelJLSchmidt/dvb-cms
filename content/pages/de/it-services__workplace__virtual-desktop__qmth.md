@@ -13,7 +13,7 @@ breadcrumb:
   - "Virtual Desktop"
 wordCount: 801
 contentHash: "e08136cb1325"
-crawledAt: "2026-12-05T10:16:57.625Z"
+crawledAt: "2026-12-05T10:26:40.674Z"
 ---
 
 # Qualifiziertes Multitenant Hoster (QMTH) Programm

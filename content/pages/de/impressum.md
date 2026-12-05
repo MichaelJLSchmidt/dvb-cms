@@ -9,7 +9,7 @@ description: "Im Impressum finden Sie die Kontaktinformationen zu DV Bern sowie 
 breadcrumb: []
 wordCount: 286
 contentHash: "705b60445908"
-crawledAt: "2026-12-05T10:18:27.815Z"
+crawledAt: "2026-12-05T10:28:09.802Z"
 ---
 
 # Impressum

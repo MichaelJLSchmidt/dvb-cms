@@ -12,7 +12,7 @@ breadcrumb:
   - "Postes vacants"
 wordCount: 267
 contentHash: "2099e4abfe91"
-crawledAt: "2026-12-05T10:21:22.460Z"
+crawledAt: "2026-12-05T10:31:34.495Z"
 ---
 
 # Lehrstelle als Informatiker:in  

@@ -12,7 +12,7 @@ breadcrumb:
   - "Insights"
 wordCount: 6
 contentHash: "2d9738ab0b57"
-crawledAt: "2026-12-05T10:17:20.346Z"
+crawledAt: "2026-12-05T10:27:02.049Z"
 ---
 
 # Galerie

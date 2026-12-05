@@ -11,7 +11,7 @@ breadcrumb:
   - "Karriere"
 wordCount: 630
 contentHash: "ddd477eaef17"
-crawledAt: "2026-12-05T10:18:01.539Z"
+crawledAt: "2026-12-05T10:27:48.108Z"
 ---
 
 ## Deine Zukunft  

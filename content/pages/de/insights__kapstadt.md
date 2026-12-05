@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 345
 contentHash: "120b71d6d71a"
-crawledAt: "2026-12-05T10:17:51.078Z"
+crawledAt: "2026-12-05T10:27:37.024Z"
 ---
 
 # Home Office aus Kapstadt

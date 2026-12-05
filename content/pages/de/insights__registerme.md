@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 328
 contentHash: "dfb80c1675ef"
-crawledAt: "2026-12-05T10:17:49.085Z"
+crawledAt: "2026-12-05T10:27:34.466Z"
 ---
 
 # Vom Papier zur digitalen Lösung «RegisterMe»

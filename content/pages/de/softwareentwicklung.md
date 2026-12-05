@@ -9,7 +9,7 @@ description: "Mit individueller Softwareentwicklung setzen wir Ihre Business-Ide
 breadcrumb: []
 wordCount: 564
 contentHash: "0bd2c830e571"
-crawledAt: "2026-12-05T10:16:50.274Z"
+crawledAt: "2026-12-05T10:26:33.167Z"
 ---
 
 ## Wir setzen  

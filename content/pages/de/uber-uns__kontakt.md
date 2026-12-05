@@ -11,7 +11,7 @@ breadcrumb:
   - "Über uns"
 wordCount: 115
 contentHash: "cf2ed39c12cc"
-crawledAt: "2026-12-05T10:18:24.016Z"
+crawledAt: "2026-12-05T10:28:06.067Z"
 ---
 
 Kontakt

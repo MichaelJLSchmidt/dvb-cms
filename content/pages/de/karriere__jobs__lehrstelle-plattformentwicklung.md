@@ -12,7 +12,7 @@ breadcrumb:
   - "Offene Stellen"
 wordCount: 306
 contentHash: "f19579ee4be6"
-crawledAt: "2026-12-05T10:18:08.261Z"
+crawledAt: "2026-12-05T10:27:54.936Z"
 ---
 
 # Lehrstelle als Informatiker:in  

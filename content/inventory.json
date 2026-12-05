@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generatedAt": "2026-12-05T10:25:23.727Z",
+    "generatedAt": "2026-12-05T10:36:38.309Z",
     "origin": "https://www.dvbern.ch",
     "robotsDisallow": [
       "/_thumbs",
@@ -30,7 +30,7 @@
       "de": 76,
       "fr": 61
     },
-    "jobCount": 10,
+    "jobCount": 7,
     "truncated": false
   },
   "pages": [
@@ -4675,7 +4675,7 @@
         },
         {
           "level": 4,
-          "text": "284 gegründet"
+          "text": "586 gegründet"
         },
         {
           "level": 4,
@@ -4683,7 +4683,7 @@
         },
         {
           "level": 4,
-          "text": "> 43"
+          "text": "> 16"
         },
         {
           "level": 4,
@@ -4691,7 +4691,7 @@
         },
         {
           "level": 4,
-          "text": "> 166978"
+          "text": "> 59738"
         },
         {
           "level": 4,
@@ -4703,7 +4703,7 @@
         },
         {
           "level": 4,
-          "text": "6 Lernende"
+          "text": "2 Lernende"
         },
         {
           "level": 1,
@@ -4767,7 +4767,7 @@
       ],
       "externalLinks": [],
       "alternateLangUrl": "https://www.dvbern.ch/fr/a-propos/ladn-de-dv-bern",
-      "contentHash": "b06b50a07758",
+      "contentHash": "ba7ddbb05a23",
       "file": "pages/de/uber-uns__das-ist-dv-bern.md",
       "rawFile": "raw/de/uber-uns__das-ist-dv-bern.html"
     },
@@ -5423,7 +5423,7 @@
           "alt": ""
         },
         {
-          "src": "https://www.dvbern.ch/CFFileServlet/_cf_captcha/_captcha_img4658778616686124109.png",
+          "src": "https://www.dvbern.ch/CFFileServlet/_cf_captcha/_captcha_img6899464966575808938.png",
           "alt": ""
         }
       ],
@@ -5432,7 +5432,7 @@
       ],
       "externalLinks": [],
       "alternateLangUrl": null,
-      "contentHash": "d1d916083c51",
+      "contentHash": "84efc07cddcc",
       "file": "pages/de/sommerfest26.md",
       "rawFile": "raw/de/sommerfest26.html"
     },
@@ -5507,7 +5507,7 @@
           "alt": ""
         },
         {
-          "src": "https://www.dvbern.ch/CFFileServlet/_cf_captcha/_captcha_img-7301726669710596995.png",
+          "src": "https://www.dvbern.ch/CFFileServlet/_cf_captcha/_captcha_img-5222734321312146490.png",
           "alt": ""
         }
       ],
@@ -5516,7 +5516,7 @@
       ],
       "externalLinks": [],
       "alternateLangUrl": null,
-      "contentHash": "f203747693d8",
+      "contentHash": "46eb6c4e11d6",
       "file": "pages/de/sommerfest26-mitarbeitende.md",
       "rawFile": "raw/de/sommerfest26-mitarbeitende.html"
     },
@@ -6996,7 +6996,7 @@
         },
         {
           "level": 4,
-          "text": "152 date de création"
+          "text": "107 date de création"
         },
         {
           "level": 4,
@@ -7004,7 +7004,7 @@
         },
         {
           "level": 4,
-          "text": "> 26"
+          "text": "> 23"
         },
         {
           "level": 4,
@@ -7012,7 +7012,7 @@
         },
         {
           "level": 4,
-          "text": "> 268644"
+          "text": "> 181540"
         },
         {
           "level": 4,
@@ -7024,7 +7024,7 @@
         },
         {
           "level": 4,
-          "text": "4 apprenti(e)s"
+          "text": "3 apprenti(e)s"
         },
         {
           "level": 1,
@@ -7088,7 +7088,7 @@
       ],
       "externalLinks": [],
       "alternateLangUrl": "https://www.dvbern.ch/de/uber-uns/das-ist-dv-bern",
-      "contentHash": "7146f85b52fc",
+      "contentHash": "f7c8a67e21b2",
       "file": "pages/fr/a-propos__ladn-de-dv-bern.md",
       "rawFile": "raw/fr/a-propos__ladn-de-dv-bern.html"
     },

@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 271
 contentHash: "df198bb947d8"
-crawledAt: "2026-12-05T10:17:57.834Z"
+crawledAt: "2026-12-05T10:27:44.297Z"
 ---
 
 # Schluss mit Papier – digitalisieren Sie Ihre schulärztlichen Dossiers mit eSAD 

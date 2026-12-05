@@ -12,7 +12,7 @@ breadcrumb:
   - "Sécurité & communication"
 wordCount: 131
 contentHash: "413b2f4f9a56"
-crawledAt: "2026-12-05T10:21:05.782Z"
+crawledAt: "2026-12-05T10:31:06.649Z"
 ---
 
 ![](https://www.dvbern.ch/userfiles/images/Icons/IT-Services/DV_Bern_Icons_RGB_RZ_E-Mail_Signing_und_Encryption.svg)

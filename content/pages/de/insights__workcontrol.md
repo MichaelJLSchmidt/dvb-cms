@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 499
 contentHash: "e2be31098bf7"
-crawledAt: "2026-12-05T10:17:54.445Z"
+crawledAt: "2026-12-05T10:27:40.767Z"
 ---
 
 # Neue digitale Plattform mit KI im professionellen

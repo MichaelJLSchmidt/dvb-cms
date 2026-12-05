@@ -9,7 +9,7 @@ description: "Découvrez un aperçu de nos projets et les dernières actualités
 breadcrumb: []
 wordCount: 166
 contentHash: "52e8bcf39428"
-crawledAt: "2026-12-05T10:20:23.590Z"
+crawledAt: "2026-12-05T10:30:07.188Z"
 ---
 
 News 02.11.2021

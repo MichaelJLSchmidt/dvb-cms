@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 372
 contentHash: "6cd8cb2e5e2a"
-crawledAt: "2026-12-05T10:20:25.313Z"
+crawledAt: "2026-12-05T10:30:08.910Z"
 ---
 
 # Solution informatique pour les assurances sociales

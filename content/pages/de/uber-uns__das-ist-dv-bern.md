@@ -8,8 +8,8 @@ h1: "Wir stellen uns vor..."
 description: "Wir sind mehr als ein normales IT-Unternehmen. Warum wir das über uns sagen? Hier gibt’s mehr zu DV Bern."
 breadcrumb: []
 wordCount: 255
-contentHash: "b06b50a07758"
-crawledAt: "2026-12-05T10:18:17.345Z"
+contentHash: "ba7ddbb05a23"
+crawledAt: "2026-12-05T10:28:04.233Z"
 ---
 
 Über uns   
@@ -50,24 +50,24 @@ Aber woher kommt unser Know-How? Na aus diesen Köpfen!
 
 ## Fakten
 
-#### 284  
+#### 586  
 gegründet
 
 #### Bern  
 ist unsere Heimat
 
-#### \> 43
+#### \> 16
 
 #### Mitabeitende
 
-#### \> 166978
+#### \> 59738
 
 #### TaxMe Nutzer:innen
 
 #### ISO 27001  
 zertifizierte IT-Services
 
-#### 6  
+#### 2  
 Lernende
 
 # Noch mehr über uns

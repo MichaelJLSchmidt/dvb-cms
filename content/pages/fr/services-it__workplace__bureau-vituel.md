@@ -12,7 +12,7 @@ breadcrumb:
   - "Workplace"
 wordCount: 134
 contentHash: "20a1a5aa4631"
-crawledAt: "2026-12-05T10:20:46.658Z"
+crawledAt: "2026-12-05T10:30:39.902Z"
 ---
 
 ![](https://www.dvbern.ch/userfiles/images/Icons/IT-Services/DV_Bern_Icons_RGB_RZ_Virtual_Desktop.svg)

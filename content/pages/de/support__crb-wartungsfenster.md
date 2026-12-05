@@ -11,7 +11,7 @@ breadcrumb:
   - "Support"
 wordCount: 56
 contentHash: "b83c4c15a678"
-crawledAt: "2026-12-05T10:18:42.190Z"
+crawledAt: "2026-12-05T10:28:24.743Z"
 ---
 
 # CR-Business Wartungsfenster 

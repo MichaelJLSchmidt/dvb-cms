@@ -9,7 +9,7 @@ description: "DV Bern est un prestataire de services informatiques spécialisé 
 breadcrumb: []
 wordCount: 477
 contentHash: "103e7367c60d"
-crawledAt: "2026-12-05T10:16:44.885Z"
+crawledAt: "2026-12-05T10:26:27.733Z"
 ---
 
 ## [Digital Consulting](https://www.dvbern.ch/fr/consulting-numerique)

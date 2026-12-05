@@ -12,7 +12,7 @@ breadcrumb:
   - "Offene Stellen"
 wordCount: 454
 contentHash: "0e0d3dd16139"
-crawledAt: "2026-12-05T10:18:11.648Z"
+crawledAt: "2026-12-05T10:27:58.349Z"
 ---
 
 WIR SUCHEN

@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 378
 contentHash: "a4fdd2dab300"
-crawledAt: "2026-12-05T10:21:09.053Z"
+crawledAt: "2026-12-05T10:31:11.241Z"
 ---
 
 # DecisionAdvisor – Le logiciel d'appels d'offres

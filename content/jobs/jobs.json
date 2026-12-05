@@ -82,41 +82,5 @@
     "lang": "de",
     "sourceUrl": "https://www.dvbern.ch/de/karriere/jobs",
     "file": "pages/de/karriere__jobs__lehrstelle-plattformentwicklung.md"
-  },
-  {
-    "id": "de:karriere__jobs__stellen-kacheln__erfahre-alles-uber-uns-umleitung",
-    "title": "Erfahre alles über uns",
-    "department": "6 gute Gründe für die DV Bern",
-    "teaser": "Wer steckt eigentlich hinter DV Bern? Lerne das IT-Unternehmen kennen und melde dich bei Fragen oder Interesse!",
-    "workload": null,
-    "url": "https://www.dvbern.ch/de/karriere/jobs/stellen-kacheln/erfahre-alles-uber-uns-umleitung",
-    "external": false,
-    "lang": "de",
-    "sourceUrl": "https://www.dvbern.ch/de/karriere/jobs",
-    "file": "pages/de/karriere__jobs__stellen-kacheln__erfahre-alles-uber-uns-umleitung.md"
-  },
-  {
-    "id": "de:karriere__jobs__stellen-kacheln__bei-uns-arbeiten-umleitung",
-    "title": "Bei uns Arbeiten",
-    "department": "6 gute Gründe für die DV Bern",
-    "teaser": "Suchst du eine neue Herausforderung? Die haben wir und ausserdem noch viele weitere gute Gründe.",
-    "workload": null,
-    "url": "https://www.dvbern.ch/de/karriere/jobs/stellen-kacheln/bei-uns-arbeiten-umleitung",
-    "external": false,
-    "lang": "de",
-    "sourceUrl": "https://www.dvbern.ch/de/karriere/jobs",
-    "file": "pages/de/karriere__jobs__stellen-kacheln__bei-uns-arbeiten-umleitung.md"
-  },
-  {
-    "id": "de:karriere__jobs__stellen-kacheln__unsere-news-insights-umleitung",
-    "title": "Unsere News & Insights",
-    "department": "6 gute Gründe für die DV Bern",
-    "teaser": "Was steht bei uns an? Unsere Neuigkeiten und Insights geben einen Einblick, was bei uns so los ist.",
-    "workload": null,
-    "url": "https://www.dvbern.ch/de/karriere/jobs/stellen-kacheln/unsere-news-insights-umleitung",
-    "external": false,
-    "lang": "de",
-    "sourceUrl": "https://www.dvbern.ch/de/karriere/jobs",
-    "file": "pages/de/karriere__jobs__stellen-kacheln__unsere-news-insights-umleitung.md"
   }
 ]
