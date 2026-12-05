@@ -1,3 +1,9 @@
 node_modules/
 .DS_Store
 .env*
+
+# Payload local uploads
+apps/cms/documents/
+apps/cms/media/
+apps/cms/.next/
+*.tsbuildinfo
