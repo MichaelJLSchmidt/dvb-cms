@@ -41,7 +41,7 @@ jobs:
       - name: Build (content from the CMS, or the committed snapshot if CMS_URL is not set)
         run: npm run build:pages
         env:
-          CMS_URL: ${{ vars.CMS_URL }}
+          CMS_URL: ${{ vars.CMS_URL || 'https://dvb-cms-two.vercel.app' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
