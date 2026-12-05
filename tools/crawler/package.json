@@ -1,0 +1,14 @@
+{
+  "name": "dvb-crawler",
+  "private": true,
+  "type": "module",
+  "description": "Crawls dvbern.ch into a structured, agent-friendly content inventory",
+  "scripts": {
+    "crawl": "node crawl.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.65.2",
+    "turndown": "7.2.5",
+    "turndown-plugin-gfm": "1.0.2"
+  }
+}
