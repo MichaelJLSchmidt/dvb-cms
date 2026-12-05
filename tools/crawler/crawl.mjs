@@ -176,39 +176,31 @@ function extractInPage() {
   };
 }
 
-/** Job listing: each job link with its department heading and workload. */
+/** Job listing: walks h2 (department) > h3 (title) > p (teaser) > link ("mehr erfahren") in document order. */
 function extractJobListInPage() {
   const jobs = [];
-  const seen = new Set();
-  const links = [...document.querySelectorAll('main a[href], body a[href]')].filter(
-    (a) => !a.closest('header, nav, footer') && /jobportal\.abaservices|\/karriere\/jobs\/.+/.test(a.href),
-  );
-  for (const a of links) {
-    if (seen.has(a.href)) continue;
-    seen.add(a.href);
-    let card = a;
-    for (let i = 0; i < 4 && card.parentElement; i++) {
-      if ((card.parentElement.innerText ?? '').length > 600) break;
-      card = card.parentElement;
+  let department = null;
+  let current = null;
+  const nodes = document.querySelectorAll('h2, h3, p, a[href]');
+  for (const el of nodes) {
+    if (el.closest('header, nav, footer')) continue;
+    const text = el.innerText?.trim().replace(/\s+/g, ' ') ?? '';
+    if (el.tagName === 'H2') {
+      department = text;
+      current = null;
+    } else if (el.tagName === 'H3') {
+      current = { title: text, department, teaser: '' };
+    } else if (el.tagName === 'P' && current && !el.querySelector('a') && !current.teaser) {
+      current.teaser = text;
+    } else if (el.tagName === 'A' && current && /jobportal\.abaservices\.ch\/job-advertisement|\/karriere\/jobs\/.+/.test(el.href)) {
+      jobs.push({
+        ...current,
+        workload: current.title.match(/\d{2,3}\s*[-–]\s*\d{2,3}\s*%|\d{2,3}\s*%/)?.[0]?.replace(/\s+/g, '') ?? null,
+        url: el.href,
+        external: !el.href.includes('dvbern.ch'),
+      });
+      current = null;
     }
-    const text = card.innerText.trim();
-    const lines = text.split('\n').map((s) => s.trim()).filter(Boolean);
-    let department = null;
-    for (let n = card; n && !department; n = n.parentElement) {
-      for (let s = n.previousElementSibling; s && !department; s = s.previousElementSibling) {
-        const h = s.matches('h2,h3') ? s : [...s.querySelectorAll('h2,h3')].pop();
-        if (h) department = h.innerText.trim();
-      }
-    }
-    const title = card.querySelector('h2,h3,h4,strong')?.innerText.trim() ?? lines[0];
-    jobs.push({
-      title,
-      department,
-      workload: text.match(/\d{2,3}\s*[-–]\s*\d{2,3}\s*%|\d{2,3}\s*%/)?.[0]?.replace(/\s+/g, '') ?? null,
-      teaser: lines.filter((l) => l !== title && !/mehr erfahren|en savoir plus/i.test(l)).join(' '),
-      url: a.href,
-      external: !a.href.includes('dvbern.ch'),
-    });
   }
   return jobs;
 }
@@ -265,7 +257,12 @@ async function main() {
     try {
       res = await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
     } catch (e) {
-      inventory.push({ url, status: 'error', error: e.message.split('\n')[0] });
+      const msg = e.message.split('\n')[0];
+      if (/Download is starting/.test(msg)) {
+        inventory.push({ url, status: 'download', type: 'document' });
+        continue;
+      }
+      inventory.push({ url, status: 'error', type: 'error', error: msg });
       console.warn('ERR', url, e.message.split('\n')[0]);
       continue;
     }
@@ -359,6 +356,7 @@ async function main() {
     if (j.external) {
       try {
         await page.goto(j.url, { waitUntil: 'networkidle', timeout: 60000 });
+        await page.waitForSelector('h1, h2', { timeout: 15000 }).catch(() => {});
         await sleep(1500);
         const html = await page.evaluate(() => {
           const r = (document.querySelector('main') || document.body).cloneNode(true);
@@ -387,7 +385,8 @@ async function main() {
     origin: ORIGIN,
     robotsDisallow: disallowed,
     pageCount: pages.length,
-    errorCount: inventory.length - pages.length,
+    documentCount: inventory.filter((p) => p.status === 'download').length,
+    errorCount: inventory.filter((p) => p.status !== 200 && p.status !== 'download').length,
     byType: count('type'),
     byLang: count('lang'),
     jobCount: jobs.length,
