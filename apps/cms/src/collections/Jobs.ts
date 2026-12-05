@@ -27,7 +27,7 @@ const importWordFile: CollectionBeforeValidateHook = async ({ data, originalDoc,
 
   const file = await req.payload.findByID({ collection: 'documents', id: fileId, depth: 0, req })
   if (!file?.html) return data
-  const sections = splitJobHtml(file.html)
+  const sections = await splitJobHtml(file.html)
 
   if (sections.title) {
     data.title = sections.title

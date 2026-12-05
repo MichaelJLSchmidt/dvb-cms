@@ -109,7 +109,7 @@ const seed = async (payload: Payload) => {
   for (const job of readJson<CrawledJob[]>('jobs/jobs.json')) {
     const file = path.join(CONTENT, job.file)
     if (!existsSync(file)) continue
-    const sections = splitJobHtml(html(stripFrontmatter(readFileSync(file, 'utf8'))))
+    const sections = await splitJobHtml(html(stripFrontmatter(readFileSync(file, 'utf8'))))
     const lexical = async (part: string) => (part ? await htmlToLexical(part, payload.config) : undefined)
     await payload.create({
       collection: 'jobs',

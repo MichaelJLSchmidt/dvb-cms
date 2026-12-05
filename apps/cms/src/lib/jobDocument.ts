@@ -1,6 +1,8 @@
-import { JSDOM } from 'jsdom'
 import { convertHTMLToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
 import type { SanitizedConfig } from 'payload'
+
+/** jsdom is heavy: load it only when a Word file is actually imported, not on every admin request. */
+const loadJsdom = () => import('jsdom')
 
 export type JobSections = {
   title?: string
@@ -44,7 +46,8 @@ const isEmpty = (el: Element) => !el.textContent?.trim() && !el.querySelector('i
  * Splits the HTML of a job ad (from Word or Markdown) into title and sections by its headings.
  * The title is the first H1, else the first heading. Unknown sub-headings stay in the current section.
  */
-export const splitJobHtml = (html: string): JobSections => {
+export const splitJobHtml = async (html: string): Promise<JobSections> => {
+  const { JSDOM } = await loadJsdom()
   const { document } = new JSDOM(`<body>${html}</body>`).window
   document.querySelectorAll('img').forEach((img) => img.closest('p')?.remove() ?? img.remove())
   const elements = [...document.body.children].filter((el) => !isEmpty(el))
@@ -75,6 +78,7 @@ export const splitJobHtml = (html: string): JobSections => {
 }
 
 export const htmlToLexical = async (html: string, config: SanitizedConfig) => {
+  const { JSDOM } = await loadJsdom()
   const editorConfig = await editorConfigFactory.default({ config })
   return convertHTMLToLexical({ editorConfig, html: html || '<p></p>', JSDOM })
 }
