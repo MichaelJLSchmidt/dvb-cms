@@ -83,6 +83,7 @@ export interface LocaleContent {
 
 export interface Content {
   generatedAt: string;
+  siteUrl?: string;
   source: string;
   locales: Record<Locale, LocaleContent>;
 }

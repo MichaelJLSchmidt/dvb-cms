@@ -1,8 +1,10 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import data from '../../content/content.json';
 import type { Locale } from '../content/types';
 
-export const SITE_URL = 'https://michaeljlschmidt.github.io/dvb-cms';
+/** Public base URL, written into content.json by the build (Vercel domain or GitHub Pages). */
+export const SITE_URL: string = (data as { siteUrl?: string }).siteUrl ?? 'https://michaeljlschmidt.github.io/dvb-cms';
 
 export interface SeoData {
   locale: Locale;
