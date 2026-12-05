@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 122
 contentHash: "f38534dad503"
-crawledAt: "2026-12-05T10:09:00.671Z"
+crawledAt: "2026-12-05T10:17:47.398Z"
 ---
 
 # Sommerfest 2022

@@ -12,7 +12,7 @@ breadcrumb:
   - "Sécurité & communication"
 wordCount: 122
 contentHash: "2d6f595546b4"
-crawledAt: "2026-12-05T10:12:22.988Z"
+crawledAt: "2026-12-05T10:21:02.315Z"
 ---
 
 ![](https://www.dvbern.ch/userfiles/images/Icons/IT-Services/DV_Bern_Icons_RGB_RZ_Microsoft_Teams-Telefonie.svg)

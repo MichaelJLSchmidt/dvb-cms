@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 200
 contentHash: "118e49a00c97"
-crawledAt: "2026-12-05T10:08:53.071Z"
+crawledAt: "2026-12-05T10:17:40.264Z"
 ---
 
 # Neue Benefits in der DV Bern

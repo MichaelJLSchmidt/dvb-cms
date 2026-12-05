@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 175
 contentHash: "2bde8f414658"
-crawledAt: "2026-12-05T10:08:56.766Z"
+crawledAt: "2026-12-05T10:17:43.665Z"
 ---
 
 # Ein Hoch auf Raphael, Leon & Lirim

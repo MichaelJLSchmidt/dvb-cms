@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 160
 contentHash: "2e4f63590e2f"
-crawledAt: "2026-12-05T10:13:41.346Z"
+crawledAt: "2026-12-05T10:22:18.052Z"
 ---
 
 News 02.11.2021

@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 130
 contentHash: "bad06db4efdf"
-crawledAt: "2026-12-05T10:08:45.097Z"
+crawledAt: "2026-12-05T10:17:32.987Z"
 ---
 
 # Handels­register­lösung CR-Business

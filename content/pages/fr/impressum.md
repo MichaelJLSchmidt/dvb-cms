@@ -9,7 +9,7 @@ description: "L’impressum contient les coordonnées de DV Bern et rassemble de
 breadcrumb: []
 wordCount: 353
 contentHash: "b4eb35c3bbbe"
-crawledAt: "2026-12-05T10:13:43.154Z"
+crawledAt: "2026-12-05T10:22:19.814Z"
 ---
 
 # Informations légales

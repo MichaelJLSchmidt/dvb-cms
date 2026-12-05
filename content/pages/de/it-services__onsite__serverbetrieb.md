@@ -12,7 +12,7 @@ breadcrumb:
   - "Onsite"
 wordCount: 123
 contentHash: "ad2fa6930c21"
-crawledAt: "2026-12-05T10:08:21.531Z"
+crawledAt: "2026-12-05T10:17:10.752Z"
 ---
 
 ![](https://www.dvbern.ch/userfiles/images/Icons/IT-Services/DV_Bern_Icons_RGB_RZ_Serverbetrieb.svg)

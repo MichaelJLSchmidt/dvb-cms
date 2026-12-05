@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 327
 contentHash: "009944f17a67"
-crawledAt: "2026-12-05T10:08:51.102Z"
+crawledAt: "2026-12-05T10:17:38.406Z"
 ---
 
 # IST-Analyse IT-System­landschaft SVBL

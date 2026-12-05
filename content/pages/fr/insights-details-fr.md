@@ -10,7 +10,7 @@ breadcrumb:
   - "Page d’accueil"
 wordCount: 148
 contentHash: "ac8fae80beba"
-crawledAt: "2026-12-05T10:12:33.687Z"
+crawledAt: "2026-12-05T10:21:12.513Z"
 ---
 
 Solutions logicielles |Produits standards

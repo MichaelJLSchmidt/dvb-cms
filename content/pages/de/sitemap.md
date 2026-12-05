@@ -10,7 +10,7 @@ breadcrumb:
   - "Home"
 wordCount: 1342
 contentHash: "caabdf0850ea"
-crawledAt: "2026-12-05T10:09:36.242Z"
+crawledAt: "2026-12-05T10:18:26.116Z"
 ---
 
 ## [Digital Consulting](https://www.dvbern.ch/de/digital-consulting)

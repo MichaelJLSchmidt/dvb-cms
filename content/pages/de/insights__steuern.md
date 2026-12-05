@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 291
 contentHash: "377eec20fcd1"
-crawledAt: "2026-12-05T10:08:43.046Z"
+crawledAt: "2026-12-05T10:17:31.302Z"
 ---
 
 # Veranlagungs­lösungen für Steuerver­waltungen

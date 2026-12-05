@@ -9,7 +9,7 @@ description: "Wir geben Insights in unsere Projekte und berichten von News rund 
 breadcrumb: []
 wordCount: 179
 contentHash: "29f5ed727bee"
-crawledAt: "2026-12-05T10:10:19.660Z"
+crawledAt: "2026-12-05T10:19:06.676Z"
 ---
 
 News 23.03.2022

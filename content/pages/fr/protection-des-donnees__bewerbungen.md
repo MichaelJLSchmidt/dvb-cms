@@ -9,7 +9,7 @@ description: null
 breadcrumb: []
 wordCount: 327
 contentHash: "5d32d939c709"
-crawledAt: "2026-12-05T10:13:44.963Z"
+crawledAt: "2026-12-05T10:22:21.550Z"
 ---
 
 ## Datenschutzerklärung

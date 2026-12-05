@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 276
 contentHash: "52cc21e29839"
-crawledAt: "2026-12-05T10:08:34.908Z"
+crawledAt: "2026-12-05T10:17:24.099Z"
 ---
 
 # IT-Lösung für Sozialversicherung

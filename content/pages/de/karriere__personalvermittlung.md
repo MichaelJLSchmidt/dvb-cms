@@ -11,7 +11,7 @@ breadcrumb:
   - "Karriere"
 wordCount: 69
 contentHash: "1ad73a08c2a1"
-crawledAt: "2026-12-05T10:09:30.219Z"
+crawledAt: "2026-12-05T10:18:15.482Z"
 ---
 
 Alles für die  

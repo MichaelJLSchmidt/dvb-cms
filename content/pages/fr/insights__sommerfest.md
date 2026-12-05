@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 208
 contentHash: "64f80f09e151"
-crawledAt: "2026-12-05T10:11:21.526Z"
+crawledAt: "2026-12-05T10:20:04.771Z"
 ---
 
 # Santé à toutes et à tous !

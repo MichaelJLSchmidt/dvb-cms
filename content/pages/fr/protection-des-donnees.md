@@ -9,7 +9,7 @@ description: "Vous trouverez sur cette page la politique de confidentialité de 
 breadcrumb: []
 wordCount: 2205
 contentHash: "b81c57ca1b5b"
-crawledAt: "2026-12-05T10:11:53.798Z"
+crawledAt: "2026-12-05T10:20:35.799Z"
 ---
 
 ## Déclaration de protection des données

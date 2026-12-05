@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 215
 contentHash: "078ac66e6287"
-crawledAt: "2026-12-05T10:11:25.106Z"
+crawledAt: "2026-12-05T10:20:08.229Z"
 ---
 
 # Félicitations à Raphael, Leon & Lirim

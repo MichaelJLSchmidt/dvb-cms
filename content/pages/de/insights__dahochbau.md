@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 329
 contentHash: "e25decd762c9"
-crawledAt: "2026-12-05T10:08:54.919Z"
+crawledAt: "2026-12-05T10:17:41.967Z"
 ---
 
 # DAHochbau - Bauvergabe leicht gemacht 

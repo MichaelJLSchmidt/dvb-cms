@@ -10,7 +10,7 @@ breadcrumb:
   - "Home"
 wordCount: 97
 contentHash: "04b19fbceb3a"
-crawledAt: "2026-12-05T10:09:13.442Z"
+crawledAt: "2026-12-05T10:17:59.538Z"
 ---
 
 Softwarelösungen |Standardprodukte

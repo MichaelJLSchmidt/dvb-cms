@@ -12,7 +12,7 @@ breadcrumb:
   - "onSite"
 wordCount: 137
 contentHash: "76c75cf50514"
-crawledAt: "2026-12-05T10:12:19.353Z"
+crawledAt: "2026-12-05T10:20:58.856Z"
 ---
 
 ![](https://www.dvbern.ch/userfiles/images/Icons/IT-Services/DV_Bern_Icons_RGB_RZ_Network_Device_Management.svg)

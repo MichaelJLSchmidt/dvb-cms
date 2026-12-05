@@ -8,8 +8,8 @@ h1: "Permettez-nous de nous présenter…"
 description: "Nous sommes bien plus qu’une simple entreprise informatique. Ce qui nous caractérise ? Découvrez-en plus sur DV Bern."
 breadcrumb: []
 wordCount: 323
-contentHash: "5eb48b5e5beb"
-crawledAt: "2026-12-05T10:10:58.283Z"
+contentHash: "7146f85b52fc"
+crawledAt: "2026-12-05T10:19:42.016Z"
 ---
 
 À propos -  
@@ -50,24 +50,24 @@ Mais d'où vient notre savoir-faire ? Bien de ces têtes!
 
 ## En bref
 
-#### 210  
+#### 152  
 date de création
 
 #### Berne  
 est notre port d'attache
 
-#### \> 10
+#### \> 26
 
 #### collaborateurs
 
-#### \> 51899
+#### \> 268644
 
 #### TaxMe utilisateurs
 
 #### ISO 27001  
 Services informatiques certifiés
 
-#### 2  
+#### 4  
 apprenti(e)s
 
 # En savoir plus

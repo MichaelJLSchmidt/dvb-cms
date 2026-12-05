@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 442
 contentHash: "d1d9f612739a"
-crawledAt: "2026-12-05T10:08:58.531Z"
+crawledAt: "2026-12-05T10:17:45.405Z"
 ---
 
 # kiBon – Ihre Lösung für Betreuungsgutscheine

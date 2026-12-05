@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 325
 contentHash: "f676a2e76f27"
-crawledAt: "2026-12-05T10:08:49.279Z"
+crawledAt: "2026-12-05T10:17:36.701Z"
 ---
 
 # DecisionAdvisor – Die Ausschreibungs­software

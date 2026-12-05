@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 438
 contentHash: "d30a5e33cabe"
-crawledAt: "2026-12-05T10:11:17.943Z"
+crawledAt: "2026-12-05T10:20:01.325Z"
 ---
 
 # Du formulaire papier à la solution numérique « RegisterMe »

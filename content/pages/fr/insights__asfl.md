@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 436
 contentHash: "d52b5357e999"
-crawledAt: "2026-12-05T10:11:30.382Z"
+crawledAt: "2026-12-05T10:20:13.282Z"
 ---
 
 # Analyse des systèmes informatiques de l’ASFL

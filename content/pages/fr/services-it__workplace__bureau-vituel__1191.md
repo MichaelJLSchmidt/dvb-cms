@@ -13,7 +13,7 @@ breadcrumb:
   - "Bureau Vituel"
 wordCount: 801
 contentHash: "e08136cb1325"
-crawledAt: "2026-12-05T10:12:07.775Z"
+crawledAt: "2026-12-05T10:20:48.358Z"
 ---
 
 # Qualifiziertes Multitenant Hoster (QMTH) Programm

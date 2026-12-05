@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 379
 contentHash: "6d299dae54b5"
-crawledAt: "2026-12-05T10:11:35.728Z"
+crawledAt: "2026-12-05T10:20:18.454Z"
 ---
 
 # Solutions de taxation au service des administrations fiscales

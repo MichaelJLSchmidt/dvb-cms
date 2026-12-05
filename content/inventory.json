@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generatedAt": "2026-12-05T10:15:22.679Z",
+    "generatedAt": "2026-12-05T10:25:23.727Z",
     "origin": "https://www.dvbern.ch",
     "robotsDisallow": [
       "/_thumbs",
@@ -12,7 +12,8 @@
       "/fr/environnement-de-test"
     ],
     "pageCount": 137,
-    "errorCount": 7,
+    "documentCount": 5,
+    "errorCount": 2,
     "byType": {
       "home": 2,
       "job-listing": 1,
@@ -29,7 +30,7 @@
       "de": 76,
       "fr": 61
     },
-    "jobCount": 11,
+    "jobCount": 10,
     "truncated": false
   },
   "pages": [
@@ -4674,7 +4675,7 @@
         },
         {
           "level": 4,
-          "text": "148 gegründet"
+          "text": "284 gegründet"
         },
         {
           "level": 4,
@@ -4682,7 +4683,7 @@
         },
         {
           "level": 4,
-          "text": "> 78"
+          "text": "> 43"
         },
         {
           "level": 4,
@@ -4690,7 +4691,7 @@
         },
         {
           "level": 4,
-          "text": "> 70554"
+          "text": "> 166978"
         },
         {
           "level": 4,
@@ -4702,7 +4703,7 @@
         },
         {
           "level": 4,
-          "text": "3 Lernende"
+          "text": "6 Lernende"
         },
         {
           "level": 1,
@@ -4766,7 +4767,7 @@
       ],
       "externalLinks": [],
       "alternateLangUrl": "https://www.dvbern.ch/fr/a-propos/ladn-de-dv-bern",
-      "contentHash": "e40e9b68184b",
+      "contentHash": "b06b50a07758",
       "file": "pages/de/uber-uns__das-ist-dv-bern.md",
       "rawFile": "raw/de/uber-uns__das-ist-dv-bern.html"
     },
@@ -5422,7 +5423,7 @@
           "alt": ""
         },
         {
-          "src": "https://www.dvbern.ch/CFFileServlet/_cf_captcha/_captcha_img3787822949610898441.png",
+          "src": "https://www.dvbern.ch/CFFileServlet/_cf_captcha/_captcha_img4658778616686124109.png",
           "alt": ""
         }
       ],
@@ -5431,7 +5432,7 @@
       ],
       "externalLinks": [],
       "alternateLangUrl": null,
-      "contentHash": "caebcbc8fa85",
+      "contentHash": "d1d916083c51",
       "file": "pages/de/sommerfest26.md",
       "rawFile": "raw/de/sommerfest26.html"
     },
@@ -5506,7 +5507,7 @@
           "alt": ""
         },
         {
-          "src": "https://www.dvbern.ch/CFFileServlet/_cf_captcha/_captcha_img-7253466268959066063.png",
+          "src": "https://www.dvbern.ch/CFFileServlet/_cf_captcha/_captcha_img-7301726669710596995.png",
           "alt": ""
         }
       ],
@@ -5515,7 +5516,7 @@
       ],
       "externalLinks": [],
       "alternateLangUrl": null,
-      "contentHash": "f9332965716b",
+      "contentHash": "f203747693d8",
       "file": "pages/de/sommerfest26-mitarbeitende.md",
       "rawFile": "raw/de/sommerfest26-mitarbeitende.html"
     },
@@ -5835,8 +5836,8 @@
     },
     {
       "url": "https://www.dvbern.ch/agb",
-      "status": "error",
-      "error": "page.goto: Download is starting"
+      "status": "download",
+      "type": "document"
     },
     {
       "id": "fr:consulting-numerique",
@@ -6995,7 +6996,7 @@
         },
         {
           "level": 4,
-          "text": "210 date de création"
+          "text": "152 date de création"
         },
         {
           "level": 4,
@@ -7003,7 +7004,7 @@
         },
         {
           "level": 4,
-          "text": "> 10"
+          "text": "> 26"
         },
         {
           "level": 4,
@@ -7011,7 +7012,7 @@
         },
         {
           "level": 4,
-          "text": "> 51899"
+          "text": "> 268644"
         },
         {
           "level": 4,
@@ -7023,7 +7024,7 @@
         },
         {
           "level": 4,
-          "text": "2 apprenti(e)s"
+          "text": "4 apprenti(e)s"
         },
         {
           "level": 1,
@@ -7087,7 +7088,7 @@
       ],
       "externalLinks": [],
       "alternateLangUrl": "https://www.dvbern.ch/de/uber-uns/das-ist-dv-bern",
-      "contentHash": "5eb48b5e5beb",
+      "contentHash": "7146f85b52fc",
       "file": "pages/fr/a-propos__ladn-de-dv-bern.md",
       "rawFile": "raw/fr/a-propos__ladn-de-dv-bern.html"
     },
@@ -8496,8 +8497,8 @@
     },
     {
       "url": "https://www.dvbern.ch/cgv",
-      "status": "error",
-      "error": "page.goto: Download is starting"
+      "status": "download",
+      "type": "document"
     },
     {
       "url": "https://www.dvbern.ch/conditions",
@@ -9931,13 +9932,13 @@
     },
     {
       "url": "https://www.dvbern.ch/de/agb/vermittlung",
-      "status": "error",
-      "error": "page.goto: Download is starting"
+      "status": "download",
+      "type": "document"
     },
     {
       "url": "https://www.dvbern.ch/de/agb",
-      "status": "error",
-      "error": "page.goto: Download is starting"
+      "status": "download",
+      "type": "document"
     },
     {
       "id": "de:insights-details__growmytree",
@@ -10209,8 +10210,8 @@
     },
     {
       "url": "https://www.dvbern.ch/fr/carriere/www.dvbern.ch/de/agb/vermittlung",
-      "status": "error",
-      "error": "page.goto: Download is starting"
+      "status": "download",
+      "type": "document"
     },
     {
       "id": "de:insights__id-10",

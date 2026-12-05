@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 249
 contentHash: "dd8ea53e1445"
-crawledAt: "2026-12-05T10:09:06.318Z"
+crawledAt: "2026-12-05T10:17:52.766Z"
 ---
 
 # Wir sind ein _Great Place To Work_

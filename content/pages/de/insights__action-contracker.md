@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 429
 contentHash: "c834513a8775"
-crawledAt: "2026-12-05T10:08:47.314Z"
+crawledAt: "2026-12-05T10:17:34.842Z"
 ---
 
 # Vertrags­management ConTracker

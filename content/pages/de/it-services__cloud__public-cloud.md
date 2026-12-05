@@ -12,7 +12,7 @@ breadcrumb:
   - "Cloud"
 wordCount: 171
 contentHash: "69c72e129f3c"
-crawledAt: "2026-12-05T10:08:14.168Z"
+crawledAt: "2026-12-05T10:17:02.961Z"
 ---
 
 ![](https://www.dvbern.ch/userfiles/images/Icons/IT-Services/DV_Bern_Icons_RGB_RZ_Public_Cloud.svg)

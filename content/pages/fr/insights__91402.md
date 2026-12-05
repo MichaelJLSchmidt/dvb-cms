@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 599
 contentHash: "756e8a9358dd"
-crawledAt: "2026-12-05T10:12:31.870Z"
+crawledAt: "2026-12-05T10:21:10.778Z"
 ---
 
 # Une nouvelle plateforme d’intelligence artificielle pour un service à la clientèle de niveau professionnel

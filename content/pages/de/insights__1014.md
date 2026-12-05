@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 134
 contentHash: "8edea9e6a655"
-crawledAt: "2026-12-05T10:08:36.809Z"
+crawledAt: "2026-12-05T10:17:25.913Z"
 ---
 
 # Software für die Ausgleichskasse des Kanton Bern

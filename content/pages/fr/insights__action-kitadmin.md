@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 587
 contentHash: "55c594008809"
-crawledAt: "2026-12-05T10:11:09.379Z"
+crawledAt: "2026-12-05T10:19:52.796Z"
 ---
 
 # Gestion numérique de crèches - avec kitAdmin

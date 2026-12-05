@@ -12,7 +12,7 @@ breadcrumb:
   - "Consulting"
 wordCount: 125
 contentHash: "8cbd0eb939a8"
-crawledAt: "2026-12-05T10:08:04.789Z"
+crawledAt: "2026-12-05T10:16:54.096Z"
 ---
 
 ![](https://www.dvbern.ch/userfiles/images/Icons/IT-Services/DV_Bern_Icons_RGB_RZ_IT-Beratung.svg)

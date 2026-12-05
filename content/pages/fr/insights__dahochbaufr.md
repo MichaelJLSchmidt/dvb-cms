@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 400
 contentHash: "0fb0d96575bc"
-crawledAt: "2026-12-05T10:11:26.926Z"
+crawledAt: "2026-12-05T10:20:09.960Z"
 ---
 
 # DAHochbau - au service des marchés de construction 

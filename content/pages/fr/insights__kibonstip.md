@@ -11,7 +11,7 @@ breadcrumb:
   - "Insights"
 wordCount: 355
 contentHash: "e486d9415110"
-crawledAt: "2026-12-05T10:11:14.746Z"
+crawledAt: "2026-12-05T10:19:58.118Z"
 ---
 
 # kiBon Stip – la solution de choix pour les bourses d‘études

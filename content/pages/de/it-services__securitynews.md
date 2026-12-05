@@ -9,7 +9,7 @@ description: null
 breadcrumb: []
 wordCount: 39
 contentHash: "88d52097c27f"
-crawledAt: "2026-12-05T10:08:29.034Z"
+crawledAt: "2026-12-05T10:17:18.198Z"
 ---
 
 beitragskategorie

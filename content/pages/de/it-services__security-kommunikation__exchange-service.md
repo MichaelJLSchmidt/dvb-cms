@@ -12,7 +12,7 @@ breadcrumb:
   - "Security & Kommunikation"
 wordCount: 79
 contentHash: "f6ed818f097c"
-crawledAt: "2026-12-05T10:08:25.445Z"
+crawledAt: "2026-12-05T10:17:14.649Z"
 ---
 
 ![](https://www.dvbern.ch/userfiles/images/Icons/IT-Services/DV_Bern_Icons_RGB_RZ_Exchange_Service.svg)
