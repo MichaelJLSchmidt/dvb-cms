@@ -1,0 +1,92 @@
+/**
+ * Build step: pulls published content from the Payload REST API and writes
+ *   src/content/content.json   – everything the site renders
+ * Without CMS_URL the committed snapshot is kept, so the site still builds.
+ */
+import { readFileSync, writeFileSync } from 'node:fs'
+
+const CMS_URL = (process.env.CMS_URL || '').replace(/\/$/, '')
+const OUT = new URL('../src/content/content.json', import.meta.url)
+const LOCALES = ['de', 'fr']
+
+const get = async (path) => {
+  const res = await fetch(`${CMS_URL}/api/${path}`)
+  if (!res.ok) throw new Error(`${res.status} ${path}`)
+  return res.json()
+}
+
+/** Payload's Lexical HTML carries empty attributes and a wrapper; keep plain semantic HTML. */
+const cleanHtml = (html) =>
+  (html || '')
+    .replace(/^<div class="payload-richtext">|<\/div>$/g, '')
+    .replace(/\s+(class|style)=""/g, '')
+    .replace(/\s+value="\d+"/g, '')
+    .replace(/<li\s+>/g, '<li>')
+    .replace(/\s*\n\s*/g, ' ')
+    .trim()
+
+const abs = (url) => (url && url.startsWith('/') ? CMS_URL + url : url) || null
+const image = (m) =>
+  m && typeof m === 'object'
+    ? { url: abs(m.sizes?.card?.url || m.url), wide: abs(m.sizes?.wide?.url || m.url), alt: m.alt || '', width: m.width, height: m.height }
+    : null
+
+/** Applies cleanHtml to every *Html field and image() to every upload, recursively. */
+const normalize = (value) => {
+  if (Array.isArray(value)) return value.map(normalize)
+  if (!value || typeof value !== 'object') return value
+  if (value.mimeType && value.filename) return image(value)
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([k]) => !['createdAt', 'updatedAt', '_status', 'translateToFrench', 'wordFile'].includes(k))
+      .map(([k, v]) => [k, k.endsWith('Html') ? cleanHtml(v) : normalize(v)]),
+  )
+}
+
+const branchRef = (b) => (b && typeof b === 'object' ? { id: b.id, key: b.key, title: b.title } : null)
+
+const fetchLocale = async (locale) => {
+  const q = `locale=${locale}&fallback-locale=de&limit=500`
+  const now = new Date().toISOString()
+  const [pages, jobs, team, branches, site] = await Promise.all([
+    get(`pages?${q}&depth=2&where[_status][equals]=published`),
+    get(`jobs?${q}&depth=1&sort=-createdAt&where[_status][equals]=published&where[or][0][expiresAt][exists]=false&where[or][1][expiresAt][greater_than]=${now}`),
+    get(`team-members?${q}&depth=1&sort=name&where[visible][equals]=true`),
+    get(`branches?${q}&depth=0&sort=order`),
+    get(`globals/site?locale=${locale}&fallback-locale=de&depth=0`),
+  ])
+  return {
+    site: normalize({ claim: site.claim, contact: site.contact, benefits: (site.benefits || []).map((b) => b.text), social: site.social || [] }),
+    branches: branches.docs.map((b) => ({ id: b.id, key: b.key, title: b.title })),
+    pages: pages.docs.map((p) =>
+      normalize({
+        id: p.id, title: p.title, path: p.path || '', showInNav: !!p.showInNav, navOrder: p.navOrder ?? 10,
+        meta: { title: p.meta?.title || null, description: p.meta?.description || null, image: image(p.meta?.image) },
+        layout: p.layout || [],
+      }),
+    ),
+    jobs: jobs.docs.map((j) =>
+      normalize({
+        id: j.id, title: j.title, slug: j.slug, teaser: j.teaser || null, branch: branchRef(j.branch),
+        employmentType: j.employmentType, workloadMin: j.workloadMin ?? null, workloadMax: j.workloadMax ?? null,
+        location: j.location || 'Bern', start: j.start || null, applyUrl: j.applyUrl, expiresAt: j.expiresAt || null,
+        publishedAt: j.createdAt, introHtml: j.introHtml, tasksHtml: j.tasksHtml, profileHtml: j.profileHtml, offerHtml: j.offerHtml,
+        contact: j.contact && typeof j.contact === 'object' ? { name: j.contact.name, function: j.contact.function, email: j.contact.email || null } : null,
+        shareImage: image(j.shareImage),
+      }),
+    ),
+    team: team.docs.map((m) => ({ id: m.id, name: m.name, function: m.function, branch: branchRef(m.branch)?.key ?? null, photo: image(m.photo) })),
+  }
+}
+
+let content
+if (CMS_URL) {
+  const locales = {}
+  for (const l of LOCALES) locales[l] = await fetchLocale(l)
+  content = { generatedAt: new Date().toISOString(), source: CMS_URL, locales }
+  writeFileSync(OUT, JSON.stringify(content, null, 1))
+  console.log(`Content from ${CMS_URL}: ${LOCALES.map((l) => `${l} ${locales[l].pages.length} pages / ${locales[l].jobs.length} jobs`).join(', ')}`)
+} else {
+  content = JSON.parse(readFileSync(OUT, 'utf8'))
+  console.log(`CMS_URL not set: using the committed snapshot from ${content.generatedAt}`)
+}

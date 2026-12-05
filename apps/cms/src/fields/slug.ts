@@ -1,7 +1,9 @@
 import type { Field } from 'payload'
 
-export const slugify = (value: string): string =>
-  value
+const MAX = 80
+
+export const slugify = (value: string): string => {
+  const slug = value
     .toLowerCase()
     .replace(/ä/g, 'ae')
     .replace(/ö/g, 'oe')
@@ -12,7 +14,9 @@ export const slugify = (value: string): string =>
     .replace(/\(.*?\)/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-    .slice(0, 80)
+  // cut long slugs at a word boundary
+  return slug.length > MAX ? slug.slice(0, MAX + 1).replace(/-[^-]*$/, '') : slug
+}
 
 /** Localized URL slug, generated from `sourceField` when left empty. */
 export const slugField = (sourceField = 'title'): Field => ({

@@ -210,8 +210,20 @@ const seed = async (payload: Payload) => {
       layout: [{ blockType: 'contact', heading: 'Sprechen wir miteinander.', text: 'Wir freuen uns auf deine Nachricht.' }],
     },
   ]
+  const FRENCH: Record<string, { title: string; path: string }> = {
+    '': { title: 'Accueil', path: '' },
+    karriere: { title: 'Carrière', path: 'carriere' },
+    'karriere/jobs': { title: 'Postes vacants', path: 'carriere/postes-vacants' },
+    'ueber-uns/team': { title: 'Équipe', path: 'a-propos/equipe' },
+    kontakt: { title: 'Contact', path: 'contact' },
+  }
   for (const page of pages) {
-    await payload.create({ collection: 'pages', context: ctx, data: { ...page, _status: 'published' } as never })
+    const doc = await payload.create({ collection: 'pages', context: ctx, data: { ...page, _status: 'published' } as never })
+    const fr = FRENCH[page.path]
+    // French starts as a copy of the German blocks (same rows), ready for DeepL or manual translation
+    if (fr) {
+      await payload.update({ collection: 'pages', id: doc.id, locale: 'fr', context: ctx, data: { ...fr, layout: doc.layout, _status: 'published' } })
+    }
   }
   payload.logger.info(`Seed done: ${team.length} team members, jobs and ${pages.length} pages.`)
 }

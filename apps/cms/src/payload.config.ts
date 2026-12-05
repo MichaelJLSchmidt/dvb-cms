@@ -61,7 +61,8 @@ export default buildConfig({
     }),
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-      collections: { media: true, documents: true },
+      // media is public: serve it straight from Blob so the static site can use the URLs
+      collections: { media: { disablePayloadAccessControl: true }, documents: true },
       token: process.env.BLOB_READ_WRITE_TOKEN,
       clientUploads: true,
     }),

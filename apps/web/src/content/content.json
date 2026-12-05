@@ -1,0 +1,1266 @@
+{
+ "generatedAt": "2026-12-05T12:33:53.804Z",
+ "source": "http://localhost:3000",
+ "locales": {
+  "de": {
+   "site": {
+    "claim": "People. Passion. Digital value for a new tomorrow.",
+    "contact": {
+     "address": "DV Bern AG\nNussbaumstrasse 21\n3006 Bern",
+     "phone": "+41 31 378 24 24",
+     "email": "info@dvbern.ch",
+     "supportPhone": "+41 31 378 24 26",
+     "supportUrl": "https://www.dvbern.ch/de/support"
+    },
+    "benefits": [
+     "Homeoffice und flexible Arbeitszeiten",
+     "Freie Wahl: Windows, Linux oder Mac",
+     "Weiterbildung, die wir mittragen",
+     "Moderne Büros mitten in Bern",
+     "Great Place to Work® zertifiziert"
+    ],
+    "social": [
+     {
+      "id": "6b1404999642c50c744a7a6c",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/dv-bern-ag"
+     }
+    ]
+   },
+   "branches": [
+    {
+     "id": 1,
+     "key": "digital-consulting",
+     "title": "Digital Consulting"
+    },
+    {
+     "id": 2,
+     "key": "software",
+     "title": "Software"
+    },
+    {
+     "id": 3,
+     "key": "it-services",
+     "title": "IT-Services"
+    },
+    {
+     "id": 4,
+     "key": "hr-finance",
+     "title": "HR & Finance"
+    }
+   ],
+   "pages": [
+    {
+     "id": 5,
+     "title": "Kontakt",
+     "path": "kontakt",
+     "showInNav": true,
+     "navOrder": 90,
+     "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b14049a9642c50c744a7a7e",
+       "person": null,
+       "anchor": null,
+       "blockName": null,
+       "blockType": "contact",
+       "heading": "Sprechen wir miteinander.",
+       "text": "Wir freuen uns auf deine Nachricht."
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "title": "Team",
+     "path": "ueber-uns/team",
+     "showInNav": true,
+     "navOrder": 60,
+     "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b14049a9642c50c744a7a7c",
+       "variant": "paper",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "hero",
+       "eyebrow": "Über uns",
+       "heading": "Die Menschen hinter Digital Value.",
+       "lead": null,
+       "primary": {
+        "label": null,
+        "href": null
+       },
+       "secondary": {
+        "label": null,
+        "href": null
+       }
+      },
+      {
+       "id": "6b14049a9642c50c744a7a7d",
+       "showFilter": true,
+       "anchor": null,
+       "blockName": null,
+       "blockType": "teamGrid"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "title": "Offene Stellen",
+     "path": "karriere/jobs",
+     "showInNav": false,
+     "navOrder": 10,
+     "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b14049a9642c50c744a7a7b",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "jobList",
+       "heading": "Offene Stellen",
+       "branches": []
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "title": "Karriere",
+     "path": "karriere",
+     "showInNav": true,
+     "navOrder": 50,
+     "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b14049a9642c50c744a7a78",
+       "variant": "dawn",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "hero",
+       "eyebrow": "Karriere",
+       "heading": "Was morgen digital möglich ist, gestalten wir heute. Gemeinsam mit dir.",
+       "lead": "Technologie verändert die Welt. Wir gestalten diesen Wandel mit, und vielleicht schon bald gemeinsam mit dir.",
+       "primary": {
+        "label": "Offene Stellen",
+        "href": "/de/karriere/jobs"
+       },
+       "secondary": {
+        "label": null,
+        "href": null
+       }
+      },
+      {
+       "id": "6b14049a9642c50c744a7a79",
+       "anchor": "stellen",
+       "blockName": null,
+       "blockType": "jobList",
+       "heading": "Offene Stellen",
+       "branches": []
+      },
+      {
+       "id": "6b14049a9642c50c744a7a7a",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "cta",
+       "heading": "Keine passende Stelle?",
+       "text": "Schick uns deine Spontanbewerbung.",
+       "link": {
+        "label": "Kontakt aufnehmen",
+        "href": "/de/kontakt"
+       }
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "title": "Startseite",
+     "path": "",
+     "showInNav": false,
+     "navOrder": 10,
+     "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b14049a9642c50c744a7a6e",
+       "variant": "dawn",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "hero",
+       "eyebrow": "DV Bern",
+       "heading": "Digital Value für ein neues Morgen.",
+       "lead": "Seit über 50 Jahren verbinden wir Menschen, Leidenschaft und Technologie: Digital Consulting, Softwareentwicklung und IT-Services aus Bern.",
+       "primary": {
+        "label": "Offene Stellen",
+        "href": "/de/karriere/jobs"
+       },
+       "secondary": {
+        "label": "Kontakt",
+        "href": "/de/kontakt"
+       }
+      },
+      {
+       "id": "6b14049a9642c50c744a7a72",
+       "anchor": null,
+       "blockName": null,
+       "items": [
+        {
+         "id": "6b14049a9642c50c744a7a6f",
+         "value": "50+",
+         "label": "Jahre Erfahrung"
+        },
+        {
+         "id": "6b14049a9642c50c744a7a70",
+         "value": "300+",
+         "label": "Mitarbeitende"
+        },
+        {
+         "id": "6b14049a9642c50c744a7a71",
+         "value": "3",
+         "label": "Geschäftsbereiche"
+        }
+       ],
+       "blockType": "stats"
+      },
+      {
+       "id": "6b14049a9642c50c744a7a76",
+       "anchor": null,
+       "blockName": null,
+       "cards": [
+        {
+         "id": "6b14049a9642c50c744a7a73",
+         "image": null,
+         "title": "Digital Consulting",
+         "text": "Strategie, Digitalisierung, digitale Transformation und KI.",
+         "href": null
+        },
+        {
+         "id": "6b14049a9642c50c744a7a74",
+         "image": null,
+         "title": "Softwareentwicklung",
+         "text": "Von der Idee zur Software. Agil und mit Blick in die Zukunft.",
+         "href": null
+        },
+        {
+         "id": "6b14049a9642c50c744a7a75",
+         "image": null,
+         "title": "IT-Services",
+         "text": "Workplace, Cloud, Onsite-Support, Security und Kommunikation.",
+         "href": null
+        }
+       ],
+       "blockType": "cardGrid",
+       "heading": "Was wir tun"
+      },
+      {
+       "id": "6b14049a9642c50c744a7a77",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "jobTeaser",
+       "heading": "Gestalte mit uns das Morgen",
+       "text": "Wir suchen Menschen mit Leidenschaft.",
+       "link": {
+        "label": "Alle Stellen",
+        "href": "/de/karriere/jobs"
+       }
+      }
+     ]
+    }
+   ],
+   "jobs": [
+    {
+     "id": 7,
+     "title": "Lehrstelle als Informatiker:in EFZ Plattformentwicklung (Start 2027)",
+     "slug": "lehrstelle-als-informatiker-in-efz-plattformentwicklung",
+     "teaser": null,
+     "branch": {
+      "id": 2,
+      "key": "software",
+      "title": "Software"
+     },
+     "employmentType": "lehrstelle",
+     "workloadMin": null,
+     "workloadMax": null,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.611Z",
+     "introHtml": "<p>EFZ Plattformentwicklung (Start 2027)</p><p>Entdecke deine Zukunft im IT-Universum 🚀</p>",
+     "tasksHtml": "<ul class=\"list-bullet\"><li><strong>Spannende Projekte:</strong> Du wirst an coolen Projekten arbeiten und kannst deine eigenen Ideen einbringen.</li><li><strong>Plattform-Entwicklung:</strong> Du lernst, wie man spezielle Softwarelösungen (Container) erstellt, Linux-Computer verwaltet und Server einrichtet. Ausserdem wirst du Netzwerke und Firewalls einrichten, Windows-Computer und Server betreuen, Software installieren und verteilen, Handys und Tablets verwalten und Cloud-Dienste sowie E-Mails betreuen.</li><li><strong>Support:</strong> Du hilfst dabei, Anfragen von Kunden am Telefon oder über ein Online-Ticketsystem zu bearbeiten.</li></ul>",
+     "profileHtml": "<ul class=\"list-bullet\"><li><strong>Sekundarschulabschluss oder 10. Schuljahr:</strong> Mit guten Mathematiknoten bist du bei uns goldrichtig.</li><li><strong>Multicheck und Zeugnisse:</strong> Bitte sende uns deine Zeugnisse ab der 7. Klasse zu.</li><li><strong>Leidenschaft für komplexe Aufgaben:</strong> Du liebst es, knifflige Probleme zu lösen und arbeitest genau.</li><li><strong>Teamplayer:</strong> Du bist kommunikativ und liebst die Zusammenarbeit im Team.</li><li><strong>Analytisches Denken:</strong> Komplexe Zusammenhänge verstehst du im Handumdrehen.</li><li><strong>Technikaffinität:</strong> Trends faszinieren dich und du bist handwerklich geschickt.</li></ul>",
+     "offerHtml": "<ul class=\"list-bullet\"><li><strong>Junges, motiviertes Team:</strong> Du wirst von einem Team unterstützt und gefördert, das genauso motiviert ist wie du.</li><li><strong>Familiäre Atmosphäre &amp; flache Hierarchien:</strong> Hier arbeiten wir zusammen wie eine grosse Familie, ohne unnötigen Bürokratiekram.</li><li><strong>Zentrumsnaher Arbeitsplatz:</strong> Kein langer Weg zur Arbeit – bei uns bist du mittendrin im Geschehen.</li><li><strong>Fitnessstudio und Ruheraum:</strong> Entspannung und Fitness sind uns wichtig, deshalb haben wir unser eigenes Fitnessstudio und einen Ruheraum.</li><li><strong>Köstliche Verpflegung:</strong> In unserer internen Cafeteria wartet leckeres Essen von Felfel auf dich, sowie gratis Kaffee, damit deine Energielevel genauso hoch wie dein Geschmackssinn sind!</li><li><strong>Gratis Generalabonnement SBB:</strong> Die ganze Schweiz entdecken, ohne Extrakosten!</li></ul>",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    },
+    {
+     "id": 6,
+     "title": "Leiter:in Verkauf (100%)",
+     "slug": "leiter-in-verkauf",
+     "teaser": "Als Leiter:in Verkauf verantwortest du die Umsetzung der strategischen Initiative für den Aufbau und die Weiterentwicklung einer kundenzentrierten Verkaufsorganisation.",
+     "branch": {
+      "id": 1,
+      "key": "digital-consulting",
+      "title": "Digital Consulting"
+     },
+     "employmentType": "festanstellung",
+     "workloadMin": 100,
+     "workloadMax": 100,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/beb7cb50-9ad4-9c47-2791-58999d1b0aa4?jp=ABACUS",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.562Z",
+     "introHtml": "<p>Als Leiter:in Verkauf verantwortest du die Umsetzung der strategischen Initiative für den Aufbau und die Weiterentwicklung einer kundenzentrierten Verkaufsorganisation. Die Rolle verbindet Marktverständnis, Kundenbedürfnisse und technologische Kompetenz zu einer klaren Marktbearbeitung und profitablem Wachstum. Im Zentrum stehen die Gewinnung neuer Kunden und die gemeinsame Vermarktung von Beratung, Softwarelösungen und IT-Services. Dabei prägst du die strategische Ausrichtung mit deiner fundierten Erfahrung und stellst sicher, dass Konzepte und Massnahmen sowohl wirtschaftlich tragfähig als auch optimal auf unsere Organisation abgestimmt sind.</p><p>Die aktive Gewinnung von Neukunden sowie der Ausbau unserer Marktposition und Marktanteile in den von dir verantworteten Value Streams motivieren dich jeden Tag. Dank deiner ausgeprägten Markt- und Vertriebskompetenz erkennst du Chancen frühzeitig und entwickelst daraus konkrete Wachstumspotenziale.</p><p>Gesucht ist eine unternehmerisch denkende, verbindliche Führungspersönlichkeit mit ausgeprägter Kundenorientierung. Mit deiner Erfahrung, deiner überzeugenden Persönlichkeit und deinem sicheren Auftreten bewegst du dich auf allen Stakeholder-Ebenen souverän und verhandlungssicher in mehreren Landessprachen. Du verstehst es, langfristige Beziehungen aufzubauen, unterschiedliche Interessen zusammenzuführen und gemeinsame Lösungen erfolgreich umzusetzen.</p><p>Du verfügst über einen Hochschulabschluss in Betriebswirtschaft, Wirtschaftsinformatik, Informatik oder einer vergleichbaren Qualifikation und bringst mehrjährige Erfahrungen im Verkauf sowohl im B2B als auch B2G mit. Du übernimmst gerne Verantwortung und teilst dein fundiertes betriebswirtschaftliches sowie technisches Wissen aktiv im Team. Durch deinen Beitrag förderst du die kontinuierliche Weiterentwicklung der Organisation und leistest einen entscheidenden Beitrag zu deren nachhaltigem Erfolg.</p>",
+     "tasksHtml": "",
+     "profileHtml": "",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Ein spannendes IT-Umfeld mit Menschen, die etwas bewegen wollen</li><li>Eine verantwortungsvolle Position mit viel Gestaltungsspielraum und unternehmerischer Freiheit</li><li>Die Möglichkeit, Kundenbeziehungen, Geschäftsentwicklung und die Weiterentwicklung der Organisation aktiv mitzugestalten</li><li>Direkte Einflussmöglichkeiten und Mitsprache bei strategischen und operativen Entscheidungen</li><li>Ein innovatives Umfeld mit anspruchsvollen und individuellen IT-Lösungen statt reiner Mainstream-Ansätze</li><li>Ein erfahrenes, motiviertes und familiäres Team mit aktivem Wissensaustausch</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von FELFEL und verschiedenen kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    },
+    {
+     "id": 5,
+     "title": "Customer Service Manager IT (80–100 %)",
+     "slug": "customer-service-manager-it",
+     "teaser": "Du möchtest nicht nur IT-Services betreuen, sondern Kunden begeistern, nachhaltige Beziehungen aufbauen und die digitale Zukunft von Schweizer KMU aktiv mitgestalten? Bei uns erwarten dich viel Eigenverantwortung, technologischer Gestaltungsspielraum und ein engagiertes Team, das gemeinsam etwas bewegen will.",
+     "branch": {
+      "id": 3,
+      "key": "it-services",
+      "title": "IT-Services"
+     },
+     "employmentType": "festanstellung",
+     "workloadMin": 80,
+     "workloadMax": 100,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/17be44e3-2ee8-e041-f95a-057f0beb4538?jp=ABACUS",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.505Z",
+     "introHtml": "<p>Du möchtest nicht nur IT-Services betreuen, sondern Kunden begeistern, nachhaltige Beziehungen aufbauen und die digitale Zukunft von Schweizer KMU aktiv mitgestalten? Bei uns erwarten dich viel Eigenverantwortung, technologischer Gestaltungsspielraum und ein engagiertes Team, das gemeinsam etwas bewegen will.</p><p>Wir suchen per sofort oder nach Vereinbarung eine erfahrene Persönlichkeit, die IT-Kompetenz, Kundenorientierung und unternehmerisches Denken verbindet.</p>",
+     "tasksHtml": "<ul class=\"list-bullet\"><li>Eigenverantwortliche Betreuung und Weiterentwicklung eines bestehenden KMU-Kundenportfolios</li><li>Sicherstellung der Servicequalität, SLA-Einhaltung und professionelles Eskalationsmanagement</li><li>Koordination von Kundenanliegen zwischen Support, Engineering, Consulting und Sales</li><li>Durchführung von Service Reviews und kontinuierliche Optimierung der IT-Dienstleistungen</li><li>Technische Beratung, Identifikation von Cross- und Upselling-Potenzialen sowie Begleitung von Verkaufschancen bis zum Kundenentscheid</li><li>Strategische Weiterentwicklung der Kunden-IT unter Einbezug neuer Technologien</li></ul>",
+     "profileHtml": "<ul class=\"list-bullet\"><li>Abgeschlossene Ausbildung in Informatik, Wirtschaftsinformatik oder eine gleichwertige IT-Qualifikation</li><li>Mindestens fünf Jahre Berufserfahrung im IT Service Management, Service Delivery Management oder Technical Account Management</li><li>Mehrjährige Erfahrung bei einem IT-Service-Provider, MSP oder IT-Systemhaus mit eigenständiger B2B-Kunden- und Serviceverantwortung</li><li>Fundiertes technisches Verständnis von Microsoft 365, Cloud, Modern Workplace, IT-Infrastruktur, Cybersecurity und Managed Services</li><li>Praxiserfahrung mit ITIL-Prozessen, SLA- und KPI-Management sowie Incident-, Problem- und Change Management</li><li>Erfahrung in der technischen Verkaufsberatung und kommerziellen Kundenentwicklung</li><li>Unternehmerisches Denken, ausgeprägte Serviceorientierung und eine selbstständige, strukturierte Arbeitsweise</li><li>Kommunikationsstärke und souveränes Auftreten auf Geschäftsleitungsebene</li><li>Sehr gute Deutschkenntnisse in Wort und Schrift</li></ul><h3>Von Vorteil sind zudem</h3><ul class=\"list-bullet\"><li>Erfahrung im Schweizer KMU-Umfeld</li><li>ITIL-Zertifizierung oder weiterführende ITSM-Ausbildung</li><li>Erfahrung im IT-Projektmanagement und in der IT-Budgetplanung</li><li>Kenntnisse in Digitalisierung, KI und Prozessautomatisierung</li><li>Gute Englischkenntnisse</li></ul>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Viel Eigenverantwortung und ein vielseitiges Portfolio etablierter KMU Kunden</li><li>Ein umfassendes und innovatives IT Serviceportfolio</li><li>Gestaltungsmöglichkeiten rund um Digitalisierung, KI und Automatisierung</li><li>Innovatives Arbeiten statt Standardlösungen</li><li>Team mit viel Energie und Drive</li><li>Flexibles Arbeitsmodell mit hybriden Möglichkeiten und Option für Auslandarbeit</li><li>Freie Wahl deines Setups (Windows, Linux, Mac)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Übernahme Halbtax-Abo</li><li>Beteiligung am Mobile-Abo</li><li>Möglichkeit zum Ferienkauf</li><li>Vergünstigte Parkplätze in der Tiefgarage</li><li>Fitness- und Ruheraum vor Ort</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von Felfel und verschiedenen kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    },
+    {
+     "id": 4,
+     "title": "System Engineer Workplace / Client Management (80-100%)",
+     "slug": "system-engineer-workplace-client-management",
+     "teaser": "Im Team Smart Workplace verstärkst du unser Client Management und betreust Windows und Apple Geräte über den gesamten Lifecycle, in Cloud und Hybridumgebungen.",
+     "branch": {
+      "id": 3,
+      "key": "it-services",
+      "title": "IT-Services"
+     },
+     "employmentType": "festanstellung",
+     "workloadMin": 80,
+     "workloadMax": 100,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/d5fcff7a-db74-7cd2-90c8-0b269791d010?jp=ABACUS",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.435Z",
+     "introHtml": "<p>Du willst Arbeitsplätze nicht nur verwalten, sondern Standards setzen, die sicher und zuverlässig funktionieren? Dann passt du zu uns. Die DV Bern entwickelt Software und betreibt IT Services für öffentliche Verwaltungen und Unternehmen aus regulierten Branchen. Im Team Smart Workplace verstärkst du unser Client Management und betreust Windows und Apple Geräte über den gesamten Lifecycle, in Cloud und Hybridumgebungen. Du arbeitest mit NinjaOne, Microsoft Intune und Microsoft Entra ID und setzt konsequent auf Standardisierung und Automatisierung. Unser Massstab ist eine hohe Servicequalität und die Zufriedenheit unserer Kundschaft.</p>",
+     "tasksHtml": "<ul class=\"list-bullet\"><li>Du betreibst das Client Management mit NinjaOne, Microsoft Intune und Microsoft Entra ID und entwickelst es weiter.</li><li>Du stellst Windows Geräte mit NinjaOne und Windows Autopilot bereit und verwaltest macOS und iOS über den Apple Business Manager.</li><li>Du steuerst Updates, Treiber und Firmware mit NinjaOne und Microsoft Intune und überwachst die Compliance.</li><li>Du konzipierst und pflegst Policies für Konfiguration, Compliance und Security, zum Beispiel BitLocker, Windows LAPS, Microsoft Defender und Security Baselines.</li><li>Du paketierst und verteilst Anwendungen (MSI, EXE, Microsoft 365 Apps) über den gesamten Lifecycle und automatisierst wiederkehrende Aufgaben mit PowerShell, NinjaOne und Microsoft Graph.</li><li>Du analysierst Störungen im 2nd und 3rd Level bis zur Ursache und bearbeitest Incidents, Problems und Changes in unserem ITSM Tool.</li><li>Du arbeitest eng mit Security und Network zusammen und übernimmst Pikettbereitschaft</li></ul>",
+     "profileHtml": "<ul class=\"list-bullet\"><li>Abgeschlossene Informatikausbildung EFZ oder vergleichbar, Weiterbildung HF oder FH von Vorteil</li><li>Mehrjährige Erfahrung im Client Management mit NinjaOne oder einer vergleichbaren RMM-Lösung sowie mit Microsoft Intune und Windows 11</li><li>Sehr gute Kenntnisse in Active Directory, Microsoft Entra ID (Hybrid Join, MFA), Group Policies und Patch Management</li><li>Erfahrung mit Endpoint Security, zum Beispiel Microsoft Defender, ESET, BitLocker und Windows LAPS</li><li>Erfahrung mit ITIL Prozessen und einem ITSM Tool</li><li>Ausgeprägte Dienstleistungsorientierung, analytische und selbstständige Arbeitsweise</li><li>Sehr gute Deutschkenntnisse (Muttersprache oder verhandlungssicher)</li><li>Makelloser Ruf und Bereitschaft zur Sicherheitsüberprüfung mit Strafregisterauszug</li></ul><p>Von Vorteil</p><ul class=\"list-bullet\"><li>Erfahrung mit Windows Autopilot</li><li>Erfahrung mit dem Apple Business Manager und der Verwaltung von Apple Geräten</li><li>Kenntnisse in Microsoft Graph und JSON</li><li>Zertifizierung Microsoft 365 Certified: Endpoint Administrator Associate (MD-102)</li><li>Gute Englischkenntnisse</li></ul>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Ein IT Umfeld mit Menschen, die gemeinsam etwas bewegen wollen</li><li>Vielseitige Aufgaben in einem modernen Technologieumfeld</li><li>Aktive Mitgestaltung bei der Weiterentwicklung unserer Client Management Produkte</li><li>Ein Team erfahrener Engineers mit aktivem Wissenstransfer</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes (Windows oder MacOS)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz in Bern</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit Verpflegung von Felfel und kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    },
+    {
+     "id": 3,
+     "title": "Senior System Engineer Microsoft / Citrix (80-100%)",
+     "slug": "senior-system-engineer-microsoft-citrix",
+     "teaser": "In unserem Team Smart Workplace verantwortest du den Betrieb und die Weiterentwicklung unserer Microsoft On-Premises-Plattform sowie unserer Citrix Virtual Apps und Desktops Umgebung.",
+     "branch": {
+      "id": 3,
+      "key": "it-services",
+      "title": "IT-Services"
+     },
+     "employmentType": "festanstellung",
+     "workloadMin": 80,
+     "workloadMax": 100,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/b064b3f5-3ba7-9132-99df-6d3a1f30e837?jp=ABACUS",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.375Z",
+     "introHtml": "<p>Du bringst mehrere Jahre Erfahrung in Microsoft On-Premises-Umgebungen mit und willst mehr als nur Systeme betreiben? In unserem Team Smart Workplace verantwortest du den Betrieb und die Weiterentwicklung unserer Microsoft On-Premises-Plattform sowie unserer Citrix Virtual Apps und Desktops Umgebung. Du übernimmst technische Verantwortung, denkst Architektur ganzheitlich und setzt auf saubere Standards sowie reproduzierbare Automatisierung. Als technische Schlüsselfigur im Bereich IT Services bringst du Themen gemeinsam mit Network und Security nachhaltig voran.</p>",
+     "tasksHtml": "<ul class=\"list-bullet\"><li>Du konzipierst, setzt um und entwickelst anspruchsvolle Microsoft On-Prem Lösungen weiter, insbesondere Windows Server und Active Directory und Applikation Integration.</li><li>Du betreibst unsere Citrix Virtual Apps and Desktops Plattform inklusive Gateway und ADC und verantwortest deren Lifecycle.</li><li>Du leitest technische Projekte von Migrationen, Modernisierungen und Upgrades bis zur Inbetriebnahme und Übergabe in den Regelbetrieb.</li><li>Du analysierst komplexe Störungen im 2nd und 3rd Level, findest die Ursache und behebst sie nachhaltig.</li><li>Du treibst Automatisierung und Standardisierung voran und dokumentierst Lösungen, Standards und Betriebsprozesse.</li><li>Du teilst dein Wissen im Team und übernimmst Pikettbereitschaft (ca. alle 2 Monate).</li></ul>",
+     "profileHtml": "<ul class=\"list-bullet\"><li>Abgeschlossene Informatik Ausbildung (EFZ, HF, FH) oder gleichwertige Berufserfahrung</li><li>Mehrjährige Erfahrung als System Engineer in Microsoft On Premises Umgebungen</li><li>Sehr gute Kenntnisse in Windows Server und Active Directory</li><li>Fundierte Erfahrung mit Citrix Virtual Apps and Desktops Gateway und ADC</li><li>Ausgeprägte Dienstleistungsorientierung, hohe Selbstständigkeit und Eigenverantwortung</li><li>Sehr gute Deutschkenntnisse (Muttersprache oder verhandlungssicher)</li><li>Makelloser Ruf und Bereitschaft zur Sicherheitsüberprüfung mit Strafregisterauszug</li></ul><p>Von Vorteil</p><ul class=\"list-bullet\"><li>Erfahrung im Bereich Identity und Privileged Access Management (IAM/PAM)</li><li>Erfahrung mit ITIL-Prozessen (Incident, Problem, Change)</li><li>Automatisierung mit PowerShell und Configuration Management</li></ul>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Echte technische Verantwortung in einer komplexen On-Premises Plattform</li><li>Grosser Gestaltungsfreiraum und Mitsprache bei Architektur und Standards</li><li>Aktiver Wissenstransfer im Team erfahrener Senior Engineers</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes (Windows oder MacOS)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz in Bern</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit Verpflegung von Felfel und kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    },
+    {
+     "id": 2,
+     "title": "Senior Backend Java Entwickler:in mit DevOps-Know-how (80-100%)",
+     "slug": "senior-backend-java-entwickler-in-mit-devops-know-how",
+     "teaser": "Gemeinsam mit deinem Team setzt du fachliche Anforderungen in zuverlässige Geschäftslogik um, entwickelst Schnittstellen und automatisierst administrative Abläufe.",
+     "branch": {
+      "id": 2,
+      "key": "software",
+      "title": "Software"
+     },
+     "employmentType": "festanstellung",
+     "workloadMin": 80,
+     "workloadMax": 100,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/69547497-1be9-64da-50bd-3a883e2e46a5?jp=ABACUS",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.299Z",
+     "introHtml": "<p>Gemeinsam mit deinem Team setzt du fachliche Anforderungen in zuverlässige Geschäftslogik um, entwickelst Schnittstellen und automatisierst administrative Abläufe. Du begleitest neue Funktionen von der Analyse und Konzeption über Code Reviews und automatisierte Tests bis zum Deployment. Dabei sorgst du mit deinem Team für stabile, sichere und leistungsfähige Anwendungen.</p><p>Mit deinem DevOps-Verständnis blickst du über den Code hinaus. Du entwickelst unsere CI/CD-Pipelines weiter, bringst dein Know-how in den Bereichen Containerisierung und Deployment ein und arbeitest eng mit Softwareentwicklung, Architektur und Betrieb zusammen. So gestaltest du unsere Entwicklungs- und Betriebsumgebung aktiv mit und übernimmst Verantwortung für deine Lösungen über den gesamten Lebenszyklus hinweg.</p><p>Bei uns bringst du deine Ideen ein, gestaltest technische Entscheidungen mit und prägst die Weiterentwicklung unserer Stipendienlösung «kiBon Stip» aktiv mit. Dich erwartet ein familiäres, motiviertes Team mit kurzen Entscheidungswegen, flexiblen Arbeitszeiten, hybriden Arbeitsmöglichkeiten und gezielten Weiterbildungsangeboten.</p>",
+     "tasksHtml": "",
+     "profileHtml": "<ul class=\"list-bullet\"><li>Mehrjährige Erfahrung in der Java-Backend-Entwicklung (Jakarta EE mit Quarkus) sowie fundierte Kenntnisse in relationalen Datenbanken (Postgres), SQL und Git</li><li>Eine fundierte Ausbildung in der Informatik (eidg. Fachausweis/-Diplom, HF, FH, Uni oder Vergleichbares)</li><li>Fundierte Kenntnisse in der Entwicklung komplexer Geschäftslogik, Schnittstellen und automatisierter Tests</li><li>Erfahrung mit CI/CD-Pipelines und modernen Entwicklungswerkzeugen</li><li>Fundierte Kenntnisse mit Cloud-Hosting, wie OpenShift oder Kubernetes</li><li>Erfahrung mit GitLab, Jira, Confluence, Sonar oder vergleichbaren Werkzeugen</li><li>Deutschkenntnisse auf mindestens B2-Niveau in Wort und Schrift</li><li>Ausgeprägte Eigeninitiative und hohe Lernbereitschaft</li><li>Kompetente und effiziente Vorgehensweise bei der Lösung von Herausforderungen</li><li>Sicheres Auftreten, verantwortungsvoll, belastbar und leistungsfähig</li><li>Makelloser Ruf</li></ul>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Gestaltungsspielraum, Verantwortung &amp; echter Impact</li><li>Innovatives Arbeiten statt Standardlösungen</li><li>Team mit viel Energie und Drive</li><li>Flexibles Arbeitsmodell mit hybriden Möglichkeiten und Option für Auslandarbeit</li><li>Freie Wahl deines Setups (Windows, Linux, Mac)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Übernahme Halbtax-Abo</li><li>Beteiligung am Mobile-Abo</li><li>Möglichkeit zum Ferienkauf</li><li>Vergünstigte Parkplätze in der Tiefgarage</li><li>Fitness- und Ruheraum vor Ort</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von Felfe und verschiedenen kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    },
+    {
+     "id": 1,
+     "title": "Bereichsleiter:in Software & Product Engineering und Mitglied der Geschäftsleitung",
+     "slug": "bereichsleiter-in-software-product-engineering-und-mitglied-der",
+     "teaser": "Du verantwortest unseren Bereich Software & Product Engineering mit rund 130 Mitarbeitenden und mehreren Führungsebenen. Gemeinsam mit deinem Führungsteam entwickelst du den Bereich strategisch und operativ weiter.",
+     "branch": {
+      "id": 2,
+      "key": "software",
+      "title": "Software"
+     },
+     "employmentType": "festanstellung",
+     "workloadMin": null,
+     "workloadMax": null,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/e2975840-84e6-fe34-bc2c-bb7bac611af8?jp=ABACUS",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.237Z",
+     "introHtml": "<p>Du verantwortest unseren Bereich Software &amp; Product Engineering mit rund 130 Mitarbeitenden und mehreren Führungsebenen. Gemeinsam mit deinem Führungsteam entwickelst du den Bereich strategisch und operativ weiter. Dabei führst du unsere Organisation von projektorientierter Individualentwicklung bis hin zu skalierbaren Produkten, Plattformen und nachhaltigen Software-Services.</p><p>Über die technologische Weiterentwicklung hinaus denkst und handelst du unternehmerisch. Du verantwortest die wirtschaftliche Entwicklung deines Bereichs und verbindest Kundennutzen, Qualität, Ertragskraft und technologische Nachhaltigkeit zu einem überzeugenden Gesamtbild. Daraus entwickelst du erfolgreiche Angebote und Geschäftsmöglichkeiten. Mit deinem differenzierten Gespür für Markt und Kundenbedürfnisse positionierst du die DV Bern als starke Partnerin für die Industrialisierung von Softwarelösungen.</p><p>Als proaktive Führungspersönlichkeit schaffst du Orientierung und gewinnst Menschen durch Vertrauen, Klarheit und Verbindlichkeit für gemeinsame Ziele. Du entwickelst Führungskräfte und Talente weiter und prägst eine Kultur, in der Menschen Verantwortung übernehmen. Wertschätzung und ein hoher Anspruch an Qualität und Wirkung bilden für dich keinen Widerspruch: Du hörst zu, beziehst unterschiedliche Perspektiven ein, reflektierst dein eigenes Handeln und triffst gleichzeitig klare Entscheidungen.</p><p>Du verfügst über langjährige Führungserfahrung in einer grösseren Softwareorganisation und hast anspruchsvolle Transformationen erfolgreich gestaltet. Du kennst die Herausforderungen effizienter Softwareentwicklung und verstehst das Zusammenspiel von Technologie, Produktentwicklung, Betrieb und Markt. Mit deinem zeitgemässen Technologie- und Methodenwissen, beispielsweise im Bereich KI, verfolgst du neue Entwicklungen mit Neugier und einem klaren Blick auf ihren praktischen Nutzen.</p><p>Als Mitglied der Geschäftsleitung denkst und handelst du über den eigenen Verantwortungsbereich hinaus. Gemeinsam mit deinen GL-Kolleginnen und -Kollegen gestaltest du die Zukunft der DV Bern und trägst zum nachhaltigen Unternehmenserfolg bei.</p><p>Hast du Fragen oder benötigst weitere Infos? Wende dich an Luana Geier, Leiterin HR:031 378 24 06 oder <a href=\"mailto:luana.geier@dvbern.ch\">luana.geier@dvbern.ch</a></p>",
+     "tasksHtml": "",
+     "profileHtml": "",
+     "offerHtml": "",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    }
+   ],
+   "team": [
+    {
+     "id": 19,
+     "name": "Alina Probst",
+     "function": "Buchhalter:in",
+     "branch": "hr-finance",
+     "photo": null
+    },
+    {
+     "id": 1,
+     "name": "Anna Muster",
+     "function": "Business Analyst:in",
+     "branch": "digital-consulting",
+     "photo": null
+    },
+    {
+     "id": 15,
+     "name": "Chiara Fiktiv",
+     "function": "Service Desk Mitarbeiter:in",
+     "branch": "it-services",
+     "photo": null
+    },
+    {
+     "id": 10,
+     "name": "David Beispiel",
+     "function": "Teamleiter:in Software",
+     "branch": "software",
+     "photo": null
+    },
+    {
+     "id": 6,
+     "name": "Elias Platzhalter",
+     "function": "Software Engineer",
+     "branch": "software",
+     "photo": null
+    },
+    {
+     "id": 16,
+     "name": "Fabian Exempel",
+     "function": "Lernende:r Plattformentwicklung",
+     "branch": "it-services",
+     "photo": null
+    },
+    {
+     "id": 8,
+     "name": "Jonas Exempel",
+     "function": "Frontend Entwickler:in",
+     "branch": "software",
+     "photo": null
+    },
+    {
+     "id": 13,
+     "name": "Julia Dummy",
+     "function": "Senior System Engineer",
+     "branch": "it-services",
+     "photo": null
+    },
+    {
+     "id": 11,
+     "name": "Laura Probst",
+     "function": "Lernende:r Applikationsentwicklung",
+     "branch": "software",
+     "photo": null
+    },
+    {
+     "id": 5,
+     "name": "Lea Dummy",
+     "function": "Leiter:in Digital Consulting",
+     "branch": "digital-consulting",
+     "photo": null
+    },
+    {
+     "id": 17,
+     "name": "Lena Muster",
+     "function": "HR Business Partner",
+     "branch": "hr-finance",
+     "photo": null
+    },
+    {
+     "id": 2,
+     "name": "Luca Beispiel",
+     "function": "Senior Consultant",
+     "branch": "digital-consulting",
+     "photo": null
+    },
+    {
+     "id": 14,
+     "name": "Marco Platzhalter",
+     "function": "Customer Service Manager IT",
+     "branch": "it-services",
+     "photo": null
+    },
+    {
+     "id": 3,
+     "name": "Mia Probst",
+     "function": "UX Designer:in",
+     "branch": "digital-consulting",
+     "photo": null
+    },
+    {
+     "id": 20,
+     "name": "Nicolas Testmann",
+     "function": "Assistent:in Geschäftsleitung",
+     "branch": "hr-finance",
+     "photo": null
+    },
+    {
+     "id": 9,
+     "name": "Nina Muster",
+     "function": "Testautomation Engineer",
+     "branch": "software",
+     "photo": null
+    },
+    {
+     "id": 4,
+     "name": "Noah Testmann",
+     "function": "Product Owner",
+     "branch": "digital-consulting",
+     "photo": null
+    },
+    {
+     "id": 7,
+     "name": "Sara Fiktiv",
+     "function": "Senior Java Entwickler:in",
+     "branch": "software",
+     "photo": null
+    },
+    {
+     "id": 12,
+     "name": "Simon Testmann",
+     "function": "System Engineer",
+     "branch": "it-services",
+     "photo": null
+    },
+    {
+     "id": 18,
+     "name": "Tim Beispiel",
+     "function": "Leiter:in HR",
+     "branch": "hr-finance",
+     "photo": null
+    }
+   ]
+  },
+  "fr": {
+   "site": {
+    "claim": "People. Passion. Digital value for a new tomorrow.",
+    "contact": {
+     "address": "DV Bern AG\nNussbaumstrasse 21\n3006 Bern",
+     "phone": "+41 31 378 24 24",
+     "email": "info@dvbern.ch",
+     "supportPhone": "+41 31 378 24 26",
+     "supportUrl": "https://www.dvbern.ch/de/support"
+    },
+    "benefits": [
+     "Homeoffice und flexible Arbeitszeiten",
+     "Freie Wahl: Windows, Linux oder Mac",
+     "Weiterbildung, die wir mittragen",
+     "Moderne Büros mitten in Bern",
+     "Great Place to Work® zertifiziert"
+    ],
+    "social": [
+     {
+      "id": "6b1404999642c50c744a7a6c",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/dv-bern-ag"
+     }
+    ]
+   },
+   "branches": [
+    {
+     "id": 1,
+     "key": "digital-consulting",
+     "title": "Conseil numérique"
+    },
+    {
+     "id": 2,
+     "key": "software",
+     "title": "Logiciels"
+    },
+    {
+     "id": 3,
+     "key": "it-services",
+     "title": "Services IT"
+    },
+    {
+     "id": 4,
+     "key": "hr-finance",
+     "title": "RH & Finances"
+    }
+   ],
+   "pages": [
+    {
+     "id": 5,
+     "title": "Contact",
+     "path": "contact",
+     "showInNav": true,
+     "navOrder": 90,
+     "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b14049a9642c50c744a7a7e",
+       "person": null,
+       "anchor": null,
+       "blockName": null,
+       "blockType": "contact",
+       "heading": "Sprechen wir miteinander.",
+       "text": "Wir freuen uns auf deine Nachricht."
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "title": "Équipe",
+     "path": "a-propos/equipe",
+     "showInNav": true,
+     "navOrder": 60,
+     "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b14049a9642c50c744a7a7c",
+       "variant": "paper",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "hero",
+       "eyebrow": "Über uns",
+       "heading": "Die Menschen hinter Digital Value.",
+       "lead": null,
+       "primary": {
+        "label": null,
+        "href": null
+       },
+       "secondary": {
+        "label": null,
+        "href": null
+       }
+      },
+      {
+       "id": "6b14049a9642c50c744a7a7d",
+       "showFilter": true,
+       "anchor": null,
+       "blockName": null,
+       "blockType": "teamGrid"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "title": "Postes vacants",
+     "path": "carriere/postes-vacants",
+     "showInNav": false,
+     "navOrder": 10,
+     "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b14049a9642c50c744a7a7b",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "jobList",
+       "heading": "Offene Stellen",
+       "branches": []
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "title": "Carrière",
+     "path": "carriere",
+     "showInNav": true,
+     "navOrder": 50,
+     "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b14049a9642c50c744a7a78",
+       "variant": "dawn",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "hero",
+       "eyebrow": "Karriere",
+       "heading": "Was morgen digital möglich ist, gestalten wir heute. Gemeinsam mit dir.",
+       "lead": "Technologie verändert die Welt. Wir gestalten diesen Wandel mit, und vielleicht schon bald gemeinsam mit dir.",
+       "primary": {
+        "label": "Offene Stellen",
+        "href": "/de/karriere/jobs"
+       },
+       "secondary": {
+        "label": null,
+        "href": null
+       }
+      },
+      {
+       "id": "6b14049a9642c50c744a7a79",
+       "anchor": "stellen",
+       "blockName": null,
+       "blockType": "jobList",
+       "heading": "Offene Stellen",
+       "branches": []
+      },
+      {
+       "id": "6b14049a9642c50c744a7a7a",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "cta",
+       "heading": "Keine passende Stelle?",
+       "text": "Schick uns deine Spontanbewerbung.",
+       "link": {
+        "label": "Kontakt aufnehmen",
+        "href": "/de/kontakt"
+       }
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "title": "Accueil",
+     "path": "",
+     "showInNav": false,
+     "navOrder": 10,
+     "meta": {
+      "title": null,
+      "description": null,
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b14049a9642c50c744a7a6e",
+       "variant": "dawn",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "hero",
+       "eyebrow": "DV Bern",
+       "heading": "Digital Value für ein neues Morgen.",
+       "lead": "Seit über 50 Jahren verbinden wir Menschen, Leidenschaft und Technologie: Digital Consulting, Softwareentwicklung und IT-Services aus Bern.",
+       "primary": {
+        "label": "Offene Stellen",
+        "href": "/de/karriere/jobs"
+       },
+       "secondary": {
+        "label": "Kontakt",
+        "href": "/de/kontakt"
+       }
+      },
+      {
+       "id": "6b14049a9642c50c744a7a72",
+       "anchor": null,
+       "blockName": null,
+       "items": [
+        {
+         "id": "6b14049a9642c50c744a7a6f",
+         "value": "50+",
+         "label": "Jahre Erfahrung"
+        },
+        {
+         "id": "6b14049a9642c50c744a7a70",
+         "value": "300+",
+         "label": "Mitarbeitende"
+        },
+        {
+         "id": "6b14049a9642c50c744a7a71",
+         "value": "3",
+         "label": "Geschäftsbereiche"
+        }
+       ],
+       "blockType": "stats"
+      },
+      {
+       "id": "6b14049a9642c50c744a7a76",
+       "anchor": null,
+       "blockName": null,
+       "cards": [
+        {
+         "id": "6b14049a9642c50c744a7a73",
+         "image": null,
+         "title": "Digital Consulting",
+         "text": "Strategie, Digitalisierung, digitale Transformation und KI.",
+         "href": null
+        },
+        {
+         "id": "6b14049a9642c50c744a7a74",
+         "image": null,
+         "title": "Softwareentwicklung",
+         "text": "Von der Idee zur Software. Agil und mit Blick in die Zukunft.",
+         "href": null
+        },
+        {
+         "id": "6b14049a9642c50c744a7a75",
+         "image": null,
+         "title": "IT-Services",
+         "text": "Workplace, Cloud, Onsite-Support, Security und Kommunikation.",
+         "href": null
+        }
+       ],
+       "blockType": "cardGrid",
+       "heading": "Was wir tun"
+      },
+      {
+       "id": "6b14049a9642c50c744a7a77",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "jobTeaser",
+       "heading": "Gestalte mit uns das Morgen",
+       "text": "Wir suchen Menschen mit Leidenschaft.",
+       "link": {
+        "label": "Alle Stellen",
+        "href": "/de/karriere/jobs"
+       }
+      }
+     ]
+    }
+   ],
+   "jobs": [
+    {
+     "id": 7,
+     "title": "Lehrstelle als Informatiker:in EFZ Plattformentwicklung (Start 2027)",
+     "slug": "lehrstelle-als-informatiker-in-efz-plattformentwicklung",
+     "teaser": null,
+     "branch": {
+      "id": 2,
+      "key": "software",
+      "title": "Logiciels"
+     },
+     "employmentType": "lehrstelle",
+     "workloadMin": null,
+     "workloadMax": null,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.611Z",
+     "introHtml": "<p>EFZ Plattformentwicklung (Start 2027)</p><p>Entdecke deine Zukunft im IT-Universum 🚀</p>",
+     "tasksHtml": "<ul class=\"list-bullet\"><li><strong>Spannende Projekte:</strong> Du wirst an coolen Projekten arbeiten und kannst deine eigenen Ideen einbringen.</li><li><strong>Plattform-Entwicklung:</strong> Du lernst, wie man spezielle Softwarelösungen (Container) erstellt, Linux-Computer verwaltet und Server einrichtet. Ausserdem wirst du Netzwerke und Firewalls einrichten, Windows-Computer und Server betreuen, Software installieren und verteilen, Handys und Tablets verwalten und Cloud-Dienste sowie E-Mails betreuen.</li><li><strong>Support:</strong> Du hilfst dabei, Anfragen von Kunden am Telefon oder über ein Online-Ticketsystem zu bearbeiten.</li></ul>",
+     "profileHtml": "<ul class=\"list-bullet\"><li><strong>Sekundarschulabschluss oder 10. Schuljahr:</strong> Mit guten Mathematiknoten bist du bei uns goldrichtig.</li><li><strong>Multicheck und Zeugnisse:</strong> Bitte sende uns deine Zeugnisse ab der 7. Klasse zu.</li><li><strong>Leidenschaft für komplexe Aufgaben:</strong> Du liebst es, knifflige Probleme zu lösen und arbeitest genau.</li><li><strong>Teamplayer:</strong> Du bist kommunikativ und liebst die Zusammenarbeit im Team.</li><li><strong>Analytisches Denken:</strong> Komplexe Zusammenhänge verstehst du im Handumdrehen.</li><li><strong>Technikaffinität:</strong> Trends faszinieren dich und du bist handwerklich geschickt.</li></ul>",
+     "offerHtml": "<ul class=\"list-bullet\"><li><strong>Junges, motiviertes Team:</strong> Du wirst von einem Team unterstützt und gefördert, das genauso motiviert ist wie du.</li><li><strong>Familiäre Atmosphäre &amp; flache Hierarchien:</strong> Hier arbeiten wir zusammen wie eine grosse Familie, ohne unnötigen Bürokratiekram.</li><li><strong>Zentrumsnaher Arbeitsplatz:</strong> Kein langer Weg zur Arbeit – bei uns bist du mittendrin im Geschehen.</li><li><strong>Fitnessstudio und Ruheraum:</strong> Entspannung und Fitness sind uns wichtig, deshalb haben wir unser eigenes Fitnessstudio und einen Ruheraum.</li><li><strong>Köstliche Verpflegung:</strong> In unserer internen Cafeteria wartet leckeres Essen von Felfel auf dich, sowie gratis Kaffee, damit deine Energielevel genauso hoch wie dein Geschmackssinn sind!</li><li><strong>Gratis Generalabonnement SBB:</strong> Die ganze Schweiz entdecken, ohne Extrakosten!</li></ul>",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    },
+    {
+     "id": 6,
+     "title": "Leiter:in Verkauf (100%)",
+     "slug": "leiter-in-verkauf",
+     "teaser": "Als Leiter:in Verkauf verantwortest du die Umsetzung der strategischen Initiative für den Aufbau und die Weiterentwicklung einer kundenzentrierten Verkaufsorganisation.",
+     "branch": {
+      "id": 1,
+      "key": "digital-consulting",
+      "title": "Conseil numérique"
+     },
+     "employmentType": "festanstellung",
+     "workloadMin": 100,
+     "workloadMax": 100,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/beb7cb50-9ad4-9c47-2791-58999d1b0aa4?jp=ABACUS",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.562Z",
+     "introHtml": "<p>Als Leiter:in Verkauf verantwortest du die Umsetzung der strategischen Initiative für den Aufbau und die Weiterentwicklung einer kundenzentrierten Verkaufsorganisation. Die Rolle verbindet Marktverständnis, Kundenbedürfnisse und technologische Kompetenz zu einer klaren Marktbearbeitung und profitablem Wachstum. Im Zentrum stehen die Gewinnung neuer Kunden und die gemeinsame Vermarktung von Beratung, Softwarelösungen und IT-Services. Dabei prägst du die strategische Ausrichtung mit deiner fundierten Erfahrung und stellst sicher, dass Konzepte und Massnahmen sowohl wirtschaftlich tragfähig als auch optimal auf unsere Organisation abgestimmt sind.</p><p>Die aktive Gewinnung von Neukunden sowie der Ausbau unserer Marktposition und Marktanteile in den von dir verantworteten Value Streams motivieren dich jeden Tag. Dank deiner ausgeprägten Markt- und Vertriebskompetenz erkennst du Chancen frühzeitig und entwickelst daraus konkrete Wachstumspotenziale.</p><p>Gesucht ist eine unternehmerisch denkende, verbindliche Führungspersönlichkeit mit ausgeprägter Kundenorientierung. Mit deiner Erfahrung, deiner überzeugenden Persönlichkeit und deinem sicheren Auftreten bewegst du dich auf allen Stakeholder-Ebenen souverän und verhandlungssicher in mehreren Landessprachen. Du verstehst es, langfristige Beziehungen aufzubauen, unterschiedliche Interessen zusammenzuführen und gemeinsame Lösungen erfolgreich umzusetzen.</p><p>Du verfügst über einen Hochschulabschluss in Betriebswirtschaft, Wirtschaftsinformatik, Informatik oder einer vergleichbaren Qualifikation und bringst mehrjährige Erfahrungen im Verkauf sowohl im B2B als auch B2G mit. Du übernimmst gerne Verantwortung und teilst dein fundiertes betriebswirtschaftliches sowie technisches Wissen aktiv im Team. Durch deinen Beitrag förderst du die kontinuierliche Weiterentwicklung der Organisation und leistest einen entscheidenden Beitrag zu deren nachhaltigem Erfolg.</p>",
+     "tasksHtml": "",
+     "profileHtml": "",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Ein spannendes IT-Umfeld mit Menschen, die etwas bewegen wollen</li><li>Eine verantwortungsvolle Position mit viel Gestaltungsspielraum und unternehmerischer Freiheit</li><li>Die Möglichkeit, Kundenbeziehungen, Geschäftsentwicklung und die Weiterentwicklung der Organisation aktiv mitzugestalten</li><li>Direkte Einflussmöglichkeiten und Mitsprache bei strategischen und operativen Entscheidungen</li><li>Ein innovatives Umfeld mit anspruchsvollen und individuellen IT-Lösungen statt reiner Mainstream-Ansätze</li><li>Ein erfahrenes, motiviertes und familiäres Team mit aktivem Wissensaustausch</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von FELFEL und verschiedenen kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    },
+    {
+     "id": 5,
+     "title": "Customer Service Manager IT (80–100 %)",
+     "slug": "customer-service-manager-it",
+     "teaser": "Du möchtest nicht nur IT-Services betreuen, sondern Kunden begeistern, nachhaltige Beziehungen aufbauen und die digitale Zukunft von Schweizer KMU aktiv mitgestalten? Bei uns erwarten dich viel Eigenverantwortung, technologischer Gestaltungsspielraum und ein engagiertes Team, das gemeinsam etwas bewegen will.",
+     "branch": {
+      "id": 3,
+      "key": "it-services",
+      "title": "Services IT"
+     },
+     "employmentType": "festanstellung",
+     "workloadMin": 80,
+     "workloadMax": 100,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/17be44e3-2ee8-e041-f95a-057f0beb4538?jp=ABACUS",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.505Z",
+     "introHtml": "<p>Du möchtest nicht nur IT-Services betreuen, sondern Kunden begeistern, nachhaltige Beziehungen aufbauen und die digitale Zukunft von Schweizer KMU aktiv mitgestalten? Bei uns erwarten dich viel Eigenverantwortung, technologischer Gestaltungsspielraum und ein engagiertes Team, das gemeinsam etwas bewegen will.</p><p>Wir suchen per sofort oder nach Vereinbarung eine erfahrene Persönlichkeit, die IT-Kompetenz, Kundenorientierung und unternehmerisches Denken verbindet.</p>",
+     "tasksHtml": "<ul class=\"list-bullet\"><li>Eigenverantwortliche Betreuung und Weiterentwicklung eines bestehenden KMU-Kundenportfolios</li><li>Sicherstellung der Servicequalität, SLA-Einhaltung und professionelles Eskalationsmanagement</li><li>Koordination von Kundenanliegen zwischen Support, Engineering, Consulting und Sales</li><li>Durchführung von Service Reviews und kontinuierliche Optimierung der IT-Dienstleistungen</li><li>Technische Beratung, Identifikation von Cross- und Upselling-Potenzialen sowie Begleitung von Verkaufschancen bis zum Kundenentscheid</li><li>Strategische Weiterentwicklung der Kunden-IT unter Einbezug neuer Technologien</li></ul>",
+     "profileHtml": "<ul class=\"list-bullet\"><li>Abgeschlossene Ausbildung in Informatik, Wirtschaftsinformatik oder eine gleichwertige IT-Qualifikation</li><li>Mindestens fünf Jahre Berufserfahrung im IT Service Management, Service Delivery Management oder Technical Account Management</li><li>Mehrjährige Erfahrung bei einem IT-Service-Provider, MSP oder IT-Systemhaus mit eigenständiger B2B-Kunden- und Serviceverantwortung</li><li>Fundiertes technisches Verständnis von Microsoft 365, Cloud, Modern Workplace, IT-Infrastruktur, Cybersecurity und Managed Services</li><li>Praxiserfahrung mit ITIL-Prozessen, SLA- und KPI-Management sowie Incident-, Problem- und Change Management</li><li>Erfahrung in der technischen Verkaufsberatung und kommerziellen Kundenentwicklung</li><li>Unternehmerisches Denken, ausgeprägte Serviceorientierung und eine selbstständige, strukturierte Arbeitsweise</li><li>Kommunikationsstärke und souveränes Auftreten auf Geschäftsleitungsebene</li><li>Sehr gute Deutschkenntnisse in Wort und Schrift</li></ul><h3>Von Vorteil sind zudem</h3><ul class=\"list-bullet\"><li>Erfahrung im Schweizer KMU-Umfeld</li><li>ITIL-Zertifizierung oder weiterführende ITSM-Ausbildung</li><li>Erfahrung im IT-Projektmanagement und in der IT-Budgetplanung</li><li>Kenntnisse in Digitalisierung, KI und Prozessautomatisierung</li><li>Gute Englischkenntnisse</li></ul>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Viel Eigenverantwortung und ein vielseitiges Portfolio etablierter KMU Kunden</li><li>Ein umfassendes und innovatives IT Serviceportfolio</li><li>Gestaltungsmöglichkeiten rund um Digitalisierung, KI und Automatisierung</li><li>Innovatives Arbeiten statt Standardlösungen</li><li>Team mit viel Energie und Drive</li><li>Flexibles Arbeitsmodell mit hybriden Möglichkeiten und Option für Auslandarbeit</li><li>Freie Wahl deines Setups (Windows, Linux, Mac)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Übernahme Halbtax-Abo</li><li>Beteiligung am Mobile-Abo</li><li>Möglichkeit zum Ferienkauf</li><li>Vergünstigte Parkplätze in der Tiefgarage</li><li>Fitness- und Ruheraum vor Ort</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von Felfel und verschiedenen kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    },
+    {
+     "id": 4,
+     "title": "System Engineer Workplace / Client Management (80-100%)",
+     "slug": "system-engineer-workplace-client-management",
+     "teaser": "Im Team Smart Workplace verstärkst du unser Client Management und betreust Windows und Apple Geräte über den gesamten Lifecycle, in Cloud und Hybridumgebungen.",
+     "branch": {
+      "id": 3,
+      "key": "it-services",
+      "title": "Services IT"
+     },
+     "employmentType": "festanstellung",
+     "workloadMin": 80,
+     "workloadMax": 100,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/d5fcff7a-db74-7cd2-90c8-0b269791d010?jp=ABACUS",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.435Z",
+     "introHtml": "<p>Du willst Arbeitsplätze nicht nur verwalten, sondern Standards setzen, die sicher und zuverlässig funktionieren? Dann passt du zu uns. Die DV Bern entwickelt Software und betreibt IT Services für öffentliche Verwaltungen und Unternehmen aus regulierten Branchen. Im Team Smart Workplace verstärkst du unser Client Management und betreust Windows und Apple Geräte über den gesamten Lifecycle, in Cloud und Hybridumgebungen. Du arbeitest mit NinjaOne, Microsoft Intune und Microsoft Entra ID und setzt konsequent auf Standardisierung und Automatisierung. Unser Massstab ist eine hohe Servicequalität und die Zufriedenheit unserer Kundschaft.</p>",
+     "tasksHtml": "<ul class=\"list-bullet\"><li>Du betreibst das Client Management mit NinjaOne, Microsoft Intune und Microsoft Entra ID und entwickelst es weiter.</li><li>Du stellst Windows Geräte mit NinjaOne und Windows Autopilot bereit und verwaltest macOS und iOS über den Apple Business Manager.</li><li>Du steuerst Updates, Treiber und Firmware mit NinjaOne und Microsoft Intune und überwachst die Compliance.</li><li>Du konzipierst und pflegst Policies für Konfiguration, Compliance und Security, zum Beispiel BitLocker, Windows LAPS, Microsoft Defender und Security Baselines.</li><li>Du paketierst und verteilst Anwendungen (MSI, EXE, Microsoft 365 Apps) über den gesamten Lifecycle und automatisierst wiederkehrende Aufgaben mit PowerShell, NinjaOne und Microsoft Graph.</li><li>Du analysierst Störungen im 2nd und 3rd Level bis zur Ursache und bearbeitest Incidents, Problems und Changes in unserem ITSM Tool.</li><li>Du arbeitest eng mit Security und Network zusammen und übernimmst Pikettbereitschaft</li></ul>",
+     "profileHtml": "<ul class=\"list-bullet\"><li>Abgeschlossene Informatikausbildung EFZ oder vergleichbar, Weiterbildung HF oder FH von Vorteil</li><li>Mehrjährige Erfahrung im Client Management mit NinjaOne oder einer vergleichbaren RMM-Lösung sowie mit Microsoft Intune und Windows 11</li><li>Sehr gute Kenntnisse in Active Directory, Microsoft Entra ID (Hybrid Join, MFA), Group Policies und Patch Management</li><li>Erfahrung mit Endpoint Security, zum Beispiel Microsoft Defender, ESET, BitLocker und Windows LAPS</li><li>Erfahrung mit ITIL Prozessen und einem ITSM Tool</li><li>Ausgeprägte Dienstleistungsorientierung, analytische und selbstständige Arbeitsweise</li><li>Sehr gute Deutschkenntnisse (Muttersprache oder verhandlungssicher)</li><li>Makelloser Ruf und Bereitschaft zur Sicherheitsüberprüfung mit Strafregisterauszug</li></ul><p>Von Vorteil</p><ul class=\"list-bullet\"><li>Erfahrung mit Windows Autopilot</li><li>Erfahrung mit dem Apple Business Manager und der Verwaltung von Apple Geräten</li><li>Kenntnisse in Microsoft Graph und JSON</li><li>Zertifizierung Microsoft 365 Certified: Endpoint Administrator Associate (MD-102)</li><li>Gute Englischkenntnisse</li></ul>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Ein IT Umfeld mit Menschen, die gemeinsam etwas bewegen wollen</li><li>Vielseitige Aufgaben in einem modernen Technologieumfeld</li><li>Aktive Mitgestaltung bei der Weiterentwicklung unserer Client Management Produkte</li><li>Ein Team erfahrener Engineers mit aktivem Wissenstransfer</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes (Windows oder MacOS)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz in Bern</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit Verpflegung von Felfel und kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    },
+    {
+     "id": 3,
+     "title": "Senior System Engineer Microsoft / Citrix (80-100%)",
+     "slug": "senior-system-engineer-microsoft-citrix",
+     "teaser": "In unserem Team Smart Workplace verantwortest du den Betrieb und die Weiterentwicklung unserer Microsoft On-Premises-Plattform sowie unserer Citrix Virtual Apps und Desktops Umgebung.",
+     "branch": {
+      "id": 3,
+      "key": "it-services",
+      "title": "Services IT"
+     },
+     "employmentType": "festanstellung",
+     "workloadMin": 80,
+     "workloadMax": 100,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/b064b3f5-3ba7-9132-99df-6d3a1f30e837?jp=ABACUS",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.375Z",
+     "introHtml": "<p>Du bringst mehrere Jahre Erfahrung in Microsoft On-Premises-Umgebungen mit und willst mehr als nur Systeme betreiben? In unserem Team Smart Workplace verantwortest du den Betrieb und die Weiterentwicklung unserer Microsoft On-Premises-Plattform sowie unserer Citrix Virtual Apps und Desktops Umgebung. Du übernimmst technische Verantwortung, denkst Architektur ganzheitlich und setzt auf saubere Standards sowie reproduzierbare Automatisierung. Als technische Schlüsselfigur im Bereich IT Services bringst du Themen gemeinsam mit Network und Security nachhaltig voran.</p>",
+     "tasksHtml": "<ul class=\"list-bullet\"><li>Du konzipierst, setzt um und entwickelst anspruchsvolle Microsoft On-Prem Lösungen weiter, insbesondere Windows Server und Active Directory und Applikation Integration.</li><li>Du betreibst unsere Citrix Virtual Apps and Desktops Plattform inklusive Gateway und ADC und verantwortest deren Lifecycle.</li><li>Du leitest technische Projekte von Migrationen, Modernisierungen und Upgrades bis zur Inbetriebnahme und Übergabe in den Regelbetrieb.</li><li>Du analysierst komplexe Störungen im 2nd und 3rd Level, findest die Ursache und behebst sie nachhaltig.</li><li>Du treibst Automatisierung und Standardisierung voran und dokumentierst Lösungen, Standards und Betriebsprozesse.</li><li>Du teilst dein Wissen im Team und übernimmst Pikettbereitschaft (ca. alle 2 Monate).</li></ul>",
+     "profileHtml": "<ul class=\"list-bullet\"><li>Abgeschlossene Informatik Ausbildung (EFZ, HF, FH) oder gleichwertige Berufserfahrung</li><li>Mehrjährige Erfahrung als System Engineer in Microsoft On Premises Umgebungen</li><li>Sehr gute Kenntnisse in Windows Server und Active Directory</li><li>Fundierte Erfahrung mit Citrix Virtual Apps and Desktops Gateway und ADC</li><li>Ausgeprägte Dienstleistungsorientierung, hohe Selbstständigkeit und Eigenverantwortung</li><li>Sehr gute Deutschkenntnisse (Muttersprache oder verhandlungssicher)</li><li>Makelloser Ruf und Bereitschaft zur Sicherheitsüberprüfung mit Strafregisterauszug</li></ul><p>Von Vorteil</p><ul class=\"list-bullet\"><li>Erfahrung im Bereich Identity und Privileged Access Management (IAM/PAM)</li><li>Erfahrung mit ITIL-Prozessen (Incident, Problem, Change)</li><li>Automatisierung mit PowerShell und Configuration Management</li></ul>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Echte technische Verantwortung in einer komplexen On-Premises Plattform</li><li>Grosser Gestaltungsfreiraum und Mitsprache bei Architektur und Standards</li><li>Aktiver Wissenstransfer im Team erfahrener Senior Engineers</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes (Windows oder MacOS)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz in Bern</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit Verpflegung von Felfel und kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    },
+    {
+     "id": 2,
+     "title": "Senior Backend Java Entwickler:in mit DevOps-Know-how (80-100%)",
+     "slug": "senior-backend-java-entwickler-in-mit-devops-know-how",
+     "teaser": "Gemeinsam mit deinem Team setzt du fachliche Anforderungen in zuverlässige Geschäftslogik um, entwickelst Schnittstellen und automatisierst administrative Abläufe.",
+     "branch": {
+      "id": 2,
+      "key": "software",
+      "title": "Logiciels"
+     },
+     "employmentType": "festanstellung",
+     "workloadMin": 80,
+     "workloadMax": 100,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/69547497-1be9-64da-50bd-3a883e2e46a5?jp=ABACUS",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.299Z",
+     "introHtml": "<p>Gemeinsam mit deinem Team setzt du fachliche Anforderungen in zuverlässige Geschäftslogik um, entwickelst Schnittstellen und automatisierst administrative Abläufe. Du begleitest neue Funktionen von der Analyse und Konzeption über Code Reviews und automatisierte Tests bis zum Deployment. Dabei sorgst du mit deinem Team für stabile, sichere und leistungsfähige Anwendungen.</p><p>Mit deinem DevOps-Verständnis blickst du über den Code hinaus. Du entwickelst unsere CI/CD-Pipelines weiter, bringst dein Know-how in den Bereichen Containerisierung und Deployment ein und arbeitest eng mit Softwareentwicklung, Architektur und Betrieb zusammen. So gestaltest du unsere Entwicklungs- und Betriebsumgebung aktiv mit und übernimmst Verantwortung für deine Lösungen über den gesamten Lebenszyklus hinweg.</p><p>Bei uns bringst du deine Ideen ein, gestaltest technische Entscheidungen mit und prägst die Weiterentwicklung unserer Stipendienlösung «kiBon Stip» aktiv mit. Dich erwartet ein familiäres, motiviertes Team mit kurzen Entscheidungswegen, flexiblen Arbeitszeiten, hybriden Arbeitsmöglichkeiten und gezielten Weiterbildungsangeboten.</p>",
+     "tasksHtml": "",
+     "profileHtml": "<ul class=\"list-bullet\"><li>Mehrjährige Erfahrung in der Java-Backend-Entwicklung (Jakarta EE mit Quarkus) sowie fundierte Kenntnisse in relationalen Datenbanken (Postgres), SQL und Git</li><li>Eine fundierte Ausbildung in der Informatik (eidg. Fachausweis/-Diplom, HF, FH, Uni oder Vergleichbares)</li><li>Fundierte Kenntnisse in der Entwicklung komplexer Geschäftslogik, Schnittstellen und automatisierter Tests</li><li>Erfahrung mit CI/CD-Pipelines und modernen Entwicklungswerkzeugen</li><li>Fundierte Kenntnisse mit Cloud-Hosting, wie OpenShift oder Kubernetes</li><li>Erfahrung mit GitLab, Jira, Confluence, Sonar oder vergleichbaren Werkzeugen</li><li>Deutschkenntnisse auf mindestens B2-Niveau in Wort und Schrift</li><li>Ausgeprägte Eigeninitiative und hohe Lernbereitschaft</li><li>Kompetente und effiziente Vorgehensweise bei der Lösung von Herausforderungen</li><li>Sicheres Auftreten, verantwortungsvoll, belastbar und leistungsfähig</li><li>Makelloser Ruf</li></ul>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Gestaltungsspielraum, Verantwortung &amp; echter Impact</li><li>Innovatives Arbeiten statt Standardlösungen</li><li>Team mit viel Energie und Drive</li><li>Flexibles Arbeitsmodell mit hybriden Möglichkeiten und Option für Auslandarbeit</li><li>Freie Wahl deines Setups (Windows, Linux, Mac)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Übernahme Halbtax-Abo</li><li>Beteiligung am Mobile-Abo</li><li>Möglichkeit zum Ferienkauf</li><li>Vergünstigte Parkplätze in der Tiefgarage</li><li>Fitness- und Ruheraum vor Ort</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von Felfe und verschiedenen kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    },
+    {
+     "id": 1,
+     "title": "Bereichsleiter:in Software & Product Engineering und Mitglied der Geschäftsleitung",
+     "slug": "bereichsleiter-in-software-product-engineering-und-mitglied-der",
+     "teaser": "Du verantwortest unseren Bereich Software & Product Engineering mit rund 130 Mitarbeitenden und mehreren Führungsebenen. Gemeinsam mit deinem Führungsteam entwickelst du den Bereich strategisch und operativ weiter.",
+     "branch": {
+      "id": 2,
+      "key": "software",
+      "title": "Logiciels"
+     },
+     "employmentType": "festanstellung",
+     "workloadMin": null,
+     "workloadMax": null,
+     "location": "Bern",
+     "start": "nach Vereinbarung",
+     "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/e2975840-84e6-fe34-bc2c-bb7bac611af8?jp=ABACUS",
+     "expiresAt": null,
+     "publishedAt": "2026-12-05T12:33:30.237Z",
+     "introHtml": "<p>Du verantwortest unseren Bereich Software &amp; Product Engineering mit rund 130 Mitarbeitenden und mehreren Führungsebenen. Gemeinsam mit deinem Führungsteam entwickelst du den Bereich strategisch und operativ weiter. Dabei führst du unsere Organisation von projektorientierter Individualentwicklung bis hin zu skalierbaren Produkten, Plattformen und nachhaltigen Software-Services.</p><p>Über die technologische Weiterentwicklung hinaus denkst und handelst du unternehmerisch. Du verantwortest die wirtschaftliche Entwicklung deines Bereichs und verbindest Kundennutzen, Qualität, Ertragskraft und technologische Nachhaltigkeit zu einem überzeugenden Gesamtbild. Daraus entwickelst du erfolgreiche Angebote und Geschäftsmöglichkeiten. Mit deinem differenzierten Gespür für Markt und Kundenbedürfnisse positionierst du die DV Bern als starke Partnerin für die Industrialisierung von Softwarelösungen.</p><p>Als proaktive Führungspersönlichkeit schaffst du Orientierung und gewinnst Menschen durch Vertrauen, Klarheit und Verbindlichkeit für gemeinsame Ziele. Du entwickelst Führungskräfte und Talente weiter und prägst eine Kultur, in der Menschen Verantwortung übernehmen. Wertschätzung und ein hoher Anspruch an Qualität und Wirkung bilden für dich keinen Widerspruch: Du hörst zu, beziehst unterschiedliche Perspektiven ein, reflektierst dein eigenes Handeln und triffst gleichzeitig klare Entscheidungen.</p><p>Du verfügst über langjährige Führungserfahrung in einer grösseren Softwareorganisation und hast anspruchsvolle Transformationen erfolgreich gestaltet. Du kennst die Herausforderungen effizienter Softwareentwicklung und verstehst das Zusammenspiel von Technologie, Produktentwicklung, Betrieb und Markt. Mit deinem zeitgemässen Technologie- und Methodenwissen, beispielsweise im Bereich KI, verfolgst du neue Entwicklungen mit Neugier und einem klaren Blick auf ihren praktischen Nutzen.</p><p>Als Mitglied der Geschäftsleitung denkst und handelst du über den eigenen Verantwortungsbereich hinaus. Gemeinsam mit deinen GL-Kolleginnen und -Kollegen gestaltest du die Zukunft der DV Bern und trägst zum nachhaltigen Unternehmenserfolg bei.</p><p>Hast du Fragen oder benötigst weitere Infos? Wende dich an Luana Geier, Leiterin HR:031 378 24 06 oder <a href=\"mailto:luana.geier@dvbern.ch\">luana.geier@dvbern.ch</a></p>",
+     "tasksHtml": "",
+     "profileHtml": "",
+     "offerHtml": "",
+     "contact": {
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "email": null
+     },
+     "shareImage": null
+    }
+   ],
+   "team": [
+    {
+     "id": 19,
+     "name": "Alina Probst",
+     "function": "Buchhalter:in",
+     "branch": "hr-finance",
+     "photo": null
+    },
+    {
+     "id": 1,
+     "name": "Anna Muster",
+     "function": "Business Analyst:in",
+     "branch": "digital-consulting",
+     "photo": null
+    },
+    {
+     "id": 15,
+     "name": "Chiara Fiktiv",
+     "function": "Service Desk Mitarbeiter:in",
+     "branch": "it-services",
+     "photo": null
+    },
+    {
+     "id": 10,
+     "name": "David Beispiel",
+     "function": "Teamleiter:in Software",
+     "branch": "software",
+     "photo": null
+    },
+    {
+     "id": 6,
+     "name": "Elias Platzhalter",
+     "function": "Software Engineer",
+     "branch": "software",
+     "photo": null
+    },
+    {
+     "id": 16,
+     "name": "Fabian Exempel",
+     "function": "Lernende:r Plattformentwicklung",
+     "branch": "it-services",
+     "photo": null
+    },
+    {
+     "id": 8,
+     "name": "Jonas Exempel",
+     "function": "Frontend Entwickler:in",
+     "branch": "software",
+     "photo": null
+    },
+    {
+     "id": 13,
+     "name": "Julia Dummy",
+     "function": "Senior System Engineer",
+     "branch": "it-services",
+     "photo": null
+    },
+    {
+     "id": 11,
+     "name": "Laura Probst",
+     "function": "Lernende:r Applikationsentwicklung",
+     "branch": "software",
+     "photo": null
+    },
+    {
+     "id": 5,
+     "name": "Lea Dummy",
+     "function": "Leiter:in Digital Consulting",
+     "branch": "digital-consulting",
+     "photo": null
+    },
+    {
+     "id": 17,
+     "name": "Lena Muster",
+     "function": "HR Business Partner",
+     "branch": "hr-finance",
+     "photo": null
+    },
+    {
+     "id": 2,
+     "name": "Luca Beispiel",
+     "function": "Senior Consultant",
+     "branch": "digital-consulting",
+     "photo": null
+    },
+    {
+     "id": 14,
+     "name": "Marco Platzhalter",
+     "function": "Customer Service Manager IT",
+     "branch": "it-services",
+     "photo": null
+    },
+    {
+     "id": 3,
+     "name": "Mia Probst",
+     "function": "UX Designer:in",
+     "branch": "digital-consulting",
+     "photo": null
+    },
+    {
+     "id": 20,
+     "name": "Nicolas Testmann",
+     "function": "Assistent:in Geschäftsleitung",
+     "branch": "hr-finance",
+     "photo": null
+    },
+    {
+     "id": 9,
+     "name": "Nina Muster",
+     "function": "Testautomation Engineer",
+     "branch": "software",
+     "photo": null
+    },
+    {
+     "id": 4,
+     "name": "Noah Testmann",
+     "function": "Product Owner",
+     "branch": "digital-consulting",
+     "photo": null
+    },
+    {
+     "id": 7,
+     "name": "Sara Fiktiv",
+     "function": "Senior Java Entwickler:in",
+     "branch": "software",
+     "photo": null
+    },
+    {
+     "id": 12,
+     "name": "Simon Testmann",
+     "function": "System Engineer",
+     "branch": "it-services",
+     "photo": null
+    },
+    {
+     "id": 18,
+     "name": "Tim Beispiel",
+     "function": "Leiter:in HR",
+     "branch": "hr-finance",
+     "photo": null
+    }
+   ]
+  }
+ }
+}

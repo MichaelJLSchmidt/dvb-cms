@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DV Bern Web Components – Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="main.js" type="module"></script>
+    <style>
+      .note { padding: 24px var(--gutter); background: var(--card); font-size: 15px; }
+      .note code { background: #fff; padding: 2px 6px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <p class="note">
+      Plain HTML, no Angular app: these blocks are native Custom Elements (<code>dv-hero</code>, <code>dv-stats</code>, <code>dv-cta</code>, …)
+      loaded from <code>main.js</code> + <code>styles.css</code>. View the page source.
+    </p>
+
+    <dv-hero eyebrow="Web Components" heading="Ein Design-System, ohne Framework-Abhängigkeit." lead="Dieselben Komponenten wie auf der Website, eingebunden als HTML-Tags." variant="dawn"></dv-hero>
+
+    <dv-stats anchor="zahlen" heading="In Zahlen"></dv-stats>
+
+    <dv-faq heading="Häufige Fragen"></dv-faq>
+
+    <dv-cta heading="Bereit für den nächsten Schritt?" text="Lists and links are set as JavaScript properties."></dv-cta>
+
+    <script type="module">
+      await customElements.whenDefined('dv-stats');
+      Object.assign(document.querySelector('dv-stats'), {
+        items: [
+          { value: '50+', label: 'Jahre Erfahrung' },
+          { value: '300+', label: 'Mitarbeitende' },
+          { value: '12', label: 'Komponenten' },
+        ],
+      });
+      document.querySelector('dv-faq').items = [
+        { question: 'Was ist ein Web Component?', answer: 'Ein eigenes HTML-Element, das jeder Browser kennt, unabhängig von Angular, React oder einem CMS.' },
+        { question: 'Wo kommen die Komponenten her?', answer: 'Sie sind in Angular geschrieben und mit Angular Elements als Custom Elements exportiert.' },
+      ];
+      document.querySelector('dv-cta').link = { label: 'Zur Website', href: 'https://michaeljlschmidt.github.io/dvb-cms/de' };
+    </script>
+  </body>
+</html>

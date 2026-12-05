@@ -6,6 +6,9 @@ import { slugify } from '../fields/slug'
 type Data = Record<string, unknown>
 type TextRef = { get: () => string; set: (value: string) => void }
 
+/** Localized fields that hold URLs or ids, not prose. */
+const NOT_TRANSLATED = new Set(['slug', 'path', 'anchor', 'href'])
+
 const isObject = (value: unknown): value is Data => typeof value === 'object' && value !== null
 
 /** Collects every text node of a Lexical editor state. */
@@ -28,7 +31,7 @@ const collectRefs = (fields: Field[], data: Data, refs: TextRef[], insideLocaliz
     }
     const localized = insideLocalized || Boolean('localized' in field && field.localized)
     const value = data[field.name]
-    if (field.name === 'slug' || value === null || value === undefined) continue
+    if (NOT_TRANSLATED.has(field.name) || value === null || value === undefined) continue
 
     if ((field.type === 'text' || field.type === 'textarea') && localized && typeof value === 'string' && value.trim()) {
       refs.push({ get: () => data[field.name] as string, set: (v) => (data[field.name] = v) })

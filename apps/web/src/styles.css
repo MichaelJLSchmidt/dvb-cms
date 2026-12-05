@@ -1,0 +1,335 @@
+/* Art direction v2 «Neuer Morgen»: navy night, sunrise orange inside the dawn gradient, white paper for reading. */
+@import '@fontsource/funnel-display/400.css';
+@import '@fontsource/funnel-display/600.css';
+@import '@fontsource/funnel-display/700.css';
+@import '@fontsource/funnel-sans/400.css';
+@import '@fontsource/funnel-sans/500.css';
+@import '@fontsource/funnel-sans/600.css';
+
+:root {
+  /* colour */
+  --night: #031e2f;
+  --blue: #123f5c;
+  --mist: #6e93a8;
+  --paper: #fafaf8;
+  --peach: #ffd9b0;
+  --sun: #ffa100;
+  --ember: #ff6a3d;
+  --bg: var(--paper);
+  --ink: var(--night);
+  --soft: #516470;
+  --card: #f0f2f2;
+  --line: #e1e5e7;
+  --haze: #e6edf1;
+  --dawn:
+    radial-gradient(60% 70% at 82% 100%, #ffa100 0%, #ff6a3d 22%, rgba(255, 106, 61, 0) 62%),
+    radial-gradient(70% 80% at 10% 0%, #1d5577 0%, rgba(29, 85, 119, 0) 60%),
+    linear-gradient(160deg, #031e2f 0%, #0b2b42 55%, #123f5c 100%);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* type */
+  --display: 'Funnel Display', 'Aptos Display', 'Segoe UI', system-ui, sans-serif;
+  --text: 'Funnel Sans', 'Aptos', 'Segoe UI', system-ui, sans-serif;
+  /* motion */
+  --t1: 120ms;
+  --t2: 240ms;
+  --t3: 480ms;
+  --t4: 960ms;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --io: cubic-bezier(0.65, 0, 0.35, 1);
+  /* shape & space */
+  --radius: 22px;
+  --gutter: max(6vw, 16px);
+  --band: clamp(72px, 11vw, 160px);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 var(--text);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+  font-weight: 700;
+}
+h2 {
+  font-size: clamp(34px, 4.6vw, 56px);
+}
+h3 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+p {
+  margin: 0.7em 0;
+  max-width: 62ch;
+}
+a {
+  color: inherit;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 3px;
+}
+
+/* layout */
+.band {
+  padding-block: var(--band);
+  padding-inline: var(--gutter);
+}
+.band.tight {
+  padding-block: calc(var(--band) / 2);
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.lead {
+  font-size: clamp(18px, 1.6vw, 21px);
+  color: var(--soft);
+  max-width: 54ch;
+}
+.eyebrow {
+  font: 600 14px/1 var(--text);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  opacity: 0.13;
+  pointer-events: none;
+  z-index: 2;
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* rich text from the CMS */
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose ul {
+  padding-left: 0;
+  list-style: none;
+  margin: 1em 0;
+}
+.prose li {
+  position: relative;
+  padding-left: 28px;
+  margin: 10px 0;
+  max-width: 62ch;
+}
+.prose li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--blue), var(--sun));
+}
+.prose h3 {
+  margin: 1.6em 0 0.4em;
+  font-size: 19px;
+}
+
+/* buttons: a sunrise sheen sweeps across on hover */
+.btn {
+  font: 600 16px/1 var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 25px;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--paper)
+    linear-gradient(100deg, transparent 0%, transparent 40%, #ffd9b0 50%, transparent 60%, transparent 100%) 160% 0 /
+    250% 100% no-repeat;
+  color: var(--night);
+  transition:
+    background-position var(--t4) var(--out),
+    transform var(--t2) var(--out);
+}
+.btn:hover,
+.btn:focus-visible {
+  background-position: -60% 0;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn .ar {
+  transition: transform var(--t2) var(--out);
+}
+.btn:hover .ar {
+  transform: translateX(4px);
+}
+.btn.dark {
+  background-color: var(--night);
+  color: var(--paper);
+  background-image: linear-gradient(100deg, transparent 40%, rgba(255, 161, 0, 0.55) 50%, transparent 60%);
+}
+.btn.line {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.btn.line:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.ln {
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--sun), var(--ember)) 0 100% / 0 2px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--t3) var(--out);
+}
+.ln:hover,
+.ln:focus-visible {
+  background-size: 100% 2px;
+}
+
+/* scroll reveal (only when JS runs; see index.html) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--t4) var(--out) var(--delay, 0ms),
+    transform var(--t4) var(--out) var(--delay, 0ms);
+}
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* pulse: rings rising from the sun, "am Puls der Zeit" */
+.pulse {
+  position: absolute;
+  right: 18%;
+  bottom: 6%;
+  width: 0;
+  height: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.pulse i {
+  position: absolute;
+  left: -180px;
+  top: -180px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 217, 176, 0.55);
+  animation: ring 4.8s var(--out) infinite;
+  opacity: 0;
+}
+.pulse i:nth-child(2) {
+  animation-delay: 1.6s;
+}
+.pulse i:nth-child(3) {
+  animation-delay: 3.2s;
+}
+.pulse b {
+  position: absolute;
+  left: -260px;
+  top: -260px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 190, 90, 0.55) 0%, rgba(255, 106, 61, 0.18) 45%, rgba(255, 106, 61, 0) 70%);
+  animation: breathe 4.8s var(--io) infinite;
+}
+@keyframes ring {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .js .reveal {
+    transform: none;
+  }
+}
