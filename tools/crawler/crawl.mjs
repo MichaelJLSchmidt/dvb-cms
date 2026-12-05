@@ -192,7 +192,7 @@ function extractJobListInPage() {
       current = { title: text, department, teaser: '' };
     } else if (el.tagName === 'P' && current && !el.querySelector('a') && !current.teaser) {
       current.teaser = text;
-    } else if (el.tagName === 'A' && current && /jobportal\.abaservices\.ch\/job-advertisement|\/karriere\/jobs\/.+/.test(el.href)) {
+    } else if (el.tagName === 'A' && current && /mehr erfahren|en savoir plus/i.test(text) && /jobportal\.abaservices\.ch\/job-advertisement|\/karriere\/jobs\/.+/.test(el.href)) {
       jobs.push({
         ...current,
         workload: current.title.match(/\d{2,3}\s*[-–]\s*\d{2,3}\s*%|\d{2,3}\s*%/)?.[0]?.replace(/\s+/g, '') ?? null,
