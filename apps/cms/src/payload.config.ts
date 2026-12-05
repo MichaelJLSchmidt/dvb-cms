@@ -17,15 +17,18 @@ import { TeamMembers } from './collections/TeamMembers'
 import { Users } from './collections/Users'
 import { Glossary } from './globals/Glossary'
 import { Site } from './globals/Site'
+import { requestRebuild } from './hooks/triggerRebuild'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
-const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:4200'
+const serverUrl =
+  process.env.NEXT_PUBLIC_SERVER_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
+// On Vercel the site (web service) and the CMS share one domain; locally the Angular dev server runs on :4200.
+const frontendUrl = process.env.FRONTEND_URL || serverUrl || 'http://localhost:4200'
 
 export default buildConfig({
-  serverURL:
-    process.env.NEXT_PUBLIC_SERVER_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ''),
+  serverURL: serverUrl,
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
@@ -33,6 +36,21 @@ export default buildConfig({
   },
   collections: [Jobs, TeamMembers, Pages, Media, Branches, Users, Documents],
   globals: [Site, Glossary],
+  endpoints: [
+    {
+      // Vercel Cron (daily): rebuild the site so jobs past «Online bis» disappear.
+      path: '/nightly-rebuild',
+      method: 'get',
+      handler: async (req) => {
+        const secret = process.env.CRON_SECRET
+        if (!secret || req.headers.get('authorization') !== `Bearer ${secret}`) {
+          return Response.json({ error: 'Unauthorized' }, { status: 401 })
+        }
+        await requestRebuild('nightly')
+        return Response.json({ ok: true })
+      },
+    },
+  ],
   localization: {
     locales: [
       { code: 'de', label: 'Deutsch' },

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T12:33:53.804Z",
+ "generatedAt": "2026-12-05T12:48:47.800Z",
  "source": "http://localhost:3000",
  "locales": {
   "de": {
@@ -1262,5 +1262,6 @@
     }
    ]
   }
- }
+ },
+ "siteUrl": "https://michaeljlschmidt.github.io/dvb-cms"
 }

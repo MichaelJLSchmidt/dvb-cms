@@ -1,11 +1,16 @@
 /**
  * Build step: pulls published content from the Payload REST API and writes
  *   src/content/content.json   – everything the site renders
- * Without CMS_URL the committed snapshot is kept, so the site still builds.
+ * CMS_URL: the CMS to read from. On Vercel it defaults to the project's production domain,
+ * where the cms service answers /api (bindings don't resolve during builds, so it's the public URL).
+ * If the CMS can't be reached (no URL, or the very first deploy), the committed snapshot is used.
+ * SITE_URL: public base URL for canonical links and Google for Jobs.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const CMS_URL = (process.env.CMS_URL || '').replace(/\/$/, '')
+const productionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ''
+const CMS_URL = (process.env.CMS_URL || productionUrl).replace(/\/$/, '')
+const SITE_URL = (process.env.SITE_URL || productionUrl || 'https://michaeljlschmidt.github.io/dvb-cms').replace(/\/$/, '')
 const OUT = new URL('../src/content/content.json', import.meta.url)
 const LOCALES = ['de', 'fr']
 
@@ -79,14 +84,17 @@ const fetchLocale = async (locale) => {
   }
 }
 
+const snapshot = () => JSON.parse(readFileSync(OUT, 'utf8'))
+
 let content
-if (CMS_URL) {
+try {
+  if (!CMS_URL) throw new Error('CMS_URL not set')
   const locales = {}
   for (const l of LOCALES) locales[l] = await fetchLocale(l)
   content = { generatedAt: new Date().toISOString(), source: CMS_URL, locales }
-  writeFileSync(OUT, JSON.stringify(content, null, 1))
   console.log(`Content from ${CMS_URL}: ${LOCALES.map((l) => `${l} ${locales[l].pages.length} pages / ${locales[l].jobs.length} jobs`).join(', ')}`)
-} else {
-  content = JSON.parse(readFileSync(OUT, 'utf8'))
-  console.log(`CMS_URL not set: using the committed snapshot from ${content.generatedAt}`)
+} catch (error) {
+  content = snapshot()
+  console.warn(`CMS not reachable (${error.message}): using the committed snapshot from ${content.generatedAt}`)
 }
+writeFileSync(OUT, JSON.stringify({ ...content, siteUrl: SITE_URL }, null, 1))

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
+  "services": {
+    "cms": {
+      "root": "apps/cms",
+      "framework": "nextjs",
+      "buildCommand": "npm run ci"
+    },
+    "web": {
+      "root": "apps/web",
+      "framework": "angular",
+      "buildCommand": "npm run build:vercel",
+      "outputDirectory": "dist/web/browser"
+    }
+  },
+  "rewrites": [
+    { "source": "/admin", "destination": { "service": "cms" } },
+    { "source": "/admin/(.*)", "destination": { "service": "cms" } },
+    { "source": "/api/(.*)", "destination": { "service": "cms" } },
+    { "source": "/_next/(.*)", "destination": { "service": "cms" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ],
+  "crons": [{ "path": "/api/nightly-rebuild", "schedule": "30 1 * * *" }]
+}

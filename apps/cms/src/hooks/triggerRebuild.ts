@@ -1,10 +1,26 @@
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, GlobalAfterChangeHook } from 'payload'
 
 /**
- * Asks GitHub Actions to rebuild the static site (repository_dispatch).
- * Bursts of saves are fine: the deploy workflow cancels runs that are superseded.
+ * Rebuilds the static site after a publish. Two targets, whichever is configured:
+ * - VERCEL_DEPLOY_HOOK_URL: a Vercel Deploy Hook (site served by the `web` service)
+ * - GITHUB_DISPATCH_TOKEN + GITHUB_REPO: repository_dispatch for the GitHub Pages workflow
  */
 export const requestRebuild = async (reason: string): Promise<void> => {
+  await Promise.all([vercelDeployHook(reason), githubDispatch(reason)])
+}
+
+const vercelDeployHook = async (reason: string): Promise<void> => {
+  const hook = process.env.VERCEL_DEPLOY_HOOK_URL
+  if (!hook) return
+  try {
+    const res = await fetch(hook, { method: 'POST' })
+    if (!res.ok) console.error(`Deploy hook failed (${reason}): ${res.status}`)
+  } catch (error) {
+    console.error('Deploy hook failed', error)
+  }
+}
+
+const githubDispatch = async (reason: string): Promise<void> => {
   const token = process.env.GITHUB_DISPATCH_TOKEN
   const repo = process.env.GITHUB_REPO
   if (!token || !repo) return
