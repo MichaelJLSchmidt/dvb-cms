@@ -1,0 +1,207 @@
+{
+  "note": "DUMMY DATA. Fictional people for testing the Team page in Payload. Not real DV Bern employees.",
+  "branches": [
+    {
+      "key": "digital-consulting",
+      "label": "Digital Consulting"
+    },
+    {
+      "key": "software",
+      "label": "Software"
+    },
+    {
+      "key": "it-services",
+      "label": "IT-Services"
+    },
+    {
+      "key": "hr-finance",
+      "label": "HR & Finance"
+    }
+  ],
+  "page": {
+    "url": "https://www.dvbern.ch/de/uber-uns/team",
+    "structure": "Grid of all employees: name + function + optional image (placeholder image in art direction when missing). Filter by branch."
+  },
+  "members": [
+    {
+      "id": "dummy-01",
+      "name": "Anna Muster",
+      "function": "Business Analyst:in",
+      "branch": "digital-consulting",
+      "image": null,
+      "order": 1,
+      "dummy": true
+    },
+    {
+      "id": "dummy-02",
+      "name": "Luca Beispiel",
+      "function": "Senior Consultant",
+      "branch": "digital-consulting",
+      "image": "https://picsum.photos/seed/dvb-2/400/400",
+      "order": 2,
+      "dummy": true
+    },
+    {
+      "id": "dummy-03",
+      "name": "Mia Probst",
+      "function": "UX Designer:in",
+      "branch": "digital-consulting",
+      "image": "https://picsum.photos/seed/dvb-3/400/400",
+      "order": 3,
+      "dummy": true
+    },
+    {
+      "id": "dummy-04",
+      "name": "Noah Testmann",
+      "function": "Product Owner",
+      "branch": "digital-consulting",
+      "image": null,
+      "order": 4,
+      "dummy": true
+    },
+    {
+      "id": "dummy-05",
+      "name": "Lea Dummy",
+      "function": "Leiter:in Digital Consulting",
+      "branch": "digital-consulting",
+      "image": "https://picsum.photos/seed/dvb-5/400/400",
+      "order": 5,
+      "dummy": true
+    },
+    {
+      "id": "dummy-06",
+      "name": "Elias Platzhalter",
+      "function": "Software Engineer",
+      "branch": "software",
+      "image": "https://picsum.photos/seed/dvb-6/400/400",
+      "order": 6,
+      "dummy": true
+    },
+    {
+      "id": "dummy-07",
+      "name": "Sara Fiktiv",
+      "function": "Senior Java Entwickler:in",
+      "branch": "software",
+      "image": null,
+      "order": 7,
+      "dummy": true
+    },
+    {
+      "id": "dummy-08",
+      "name": "Jonas Exempel",
+      "function": "Frontend Entwickler:in",
+      "branch": "software",
+      "image": "https://picsum.photos/seed/dvb-8/400/400",
+      "order": 8,
+      "dummy": true
+    },
+    {
+      "id": "dummy-09",
+      "name": "Nina Muster",
+      "function": "Testautomation Engineer",
+      "branch": "software",
+      "image": "https://picsum.photos/seed/dvb-9/400/400",
+      "order": 9,
+      "dummy": true
+    },
+    {
+      "id": "dummy-10",
+      "name": "David Beispiel",
+      "function": "Teamleiter:in Software",
+      "branch": "software",
+      "image": null,
+      "order": 10,
+      "dummy": true
+    },
+    {
+      "id": "dummy-11",
+      "name": "Laura Probst",
+      "function": "Lernende:r Applikationsentwicklung",
+      "branch": "software",
+      "image": "https://picsum.photos/seed/dvb-11/400/400",
+      "order": 11,
+      "dummy": true
+    },
+    {
+      "id": "dummy-12",
+      "name": "Simon Testmann",
+      "function": "System Engineer",
+      "branch": "it-services",
+      "image": "https://picsum.photos/seed/dvb-12/400/400",
+      "order": 12,
+      "dummy": true
+    },
+    {
+      "id": "dummy-13",
+      "name": "Julia Dummy",
+      "function": "Senior System Engineer",
+      "branch": "it-services",
+      "image": null,
+      "order": 13,
+      "dummy": true
+    },
+    {
+      "id": "dummy-14",
+      "name": "Marco Platzhalter",
+      "function": "Customer Service Manager IT",
+      "branch": "it-services",
+      "image": "https://picsum.photos/seed/dvb-14/400/400",
+      "order": 14,
+      "dummy": true
+    },
+    {
+      "id": "dummy-15",
+      "name": "Chiara Fiktiv",
+      "function": "Service Desk Mitarbeiter:in",
+      "branch": "it-services",
+      "image": "https://picsum.photos/seed/dvb-15/400/400",
+      "order": 15,
+      "dummy": true
+    },
+    {
+      "id": "dummy-16",
+      "name": "Fabian Exempel",
+      "function": "Lernende:r Plattformentwicklung",
+      "branch": "it-services",
+      "image": null,
+      "order": 16,
+      "dummy": true
+    },
+    {
+      "id": "dummy-17",
+      "name": "Lena Muster",
+      "function": "HR Business Partner",
+      "branch": "hr-finance",
+      "image": "https://picsum.photos/seed/dvb-17/400/400",
+      "order": 17,
+      "dummy": true
+    },
+    {
+      "id": "dummy-18",
+      "name": "Tim Beispiel",
+      "function": "Leiter:in HR",
+      "branch": "hr-finance",
+      "image": "https://picsum.photos/seed/dvb-18/400/400",
+      "order": 18,
+      "dummy": true
+    },
+    {
+      "id": "dummy-19",
+      "name": "Alina Probst",
+      "function": "Buchhalter:in",
+      "branch": "hr-finance",
+      "image": null,
+      "order": 19,
+      "dummy": true
+    },
+    {
+      "id": "dummy-20",
+      "name": "Nicolas Testmann",
+      "function": "Assistent:in Geschäftsleitung",
+      "branch": "hr-finance",
+      "image": "https://picsum.photos/seed/dvb-20/400/400",
+      "order": 20,
+      "dummy": true
+    }
+  ]
+}
