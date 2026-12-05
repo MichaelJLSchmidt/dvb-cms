@@ -228,9 +228,23 @@ const seed = async (payload: Payload) => {
   payload.logger.info(`Seed done: ${team.length} team members, jobs and ${pages.length} pages.`)
 }
 
+/** Adds the dummy portraits if no image exists yet (e.g. when uploads failed on the first deploy). */
+const seedPhotos = async (payload: Payload) => {
+  if ((await payload.count({ collection: 'media' })).totalDocs > 0) return
+  const team = readJson<{ members: DummyMember[] }>('team/team.json').members
+  for (const m of team.filter((t) => t.image)) {
+    const { docs } = await payload.find({ collection: 'team-members', where: { name: { equals: m.name } }, limit: 1, depth: 0 })
+    if (!docs[0] || docs[0].photo) continue
+    const photo = await uploadImage(payload, m.image!, `Porträt ${m.name}`)
+    if (photo) await payload.update({ collection: 'team-members', id: docs[0].id, data: { photo }, context: { skipRebuild: true } })
+  }
+}
+
 const payload = await getPayload({ config })
-await seed(payload).catch((error) => {
-  console.error(JSON.stringify(error?.data ?? error?.message ?? error, null, 2))
-  process.exit(1)
-})
+await seed(payload)
+  .then(() => seedPhotos(payload))
+  .catch((error) => {
+    console.error(JSON.stringify(error?.data ?? error?.message ?? error, null, 2))
+    process.exit(1)
+  })
 process.exit(0)

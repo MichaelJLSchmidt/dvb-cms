@@ -249,6 +249,8 @@ export interface Job {
 export interface Document {
   id: number;
   html?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -306,6 +308,8 @@ export interface Media {
    * Kurz beschreiben, was zu sehen ist (für Screenreader und Google).
    */
   alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -943,6 +947,8 @@ export interface PagesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1031,6 +1037,8 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface DocumentsSelect<T extends boolean = true> {
   html?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
