@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 import { anyone, editableBy } from '../access'
 import { rebuildOnGlobalChange } from '../hooks/triggerRebuild'
+import { localeSwitcherField } from '../fields/localeSwitcher'
 
 export const Site: GlobalConfig = {
   slug: 'site',
@@ -9,6 +10,7 @@ export const Site: GlobalConfig = {
   access: { read: anyone, update: editableBy('marketing') },
   hooks: { afterChange: [rebuildOnGlobalChange] },
   fields: [
+    localeSwitcherField,
     { name: 'claim', label: 'Claim', type: 'text', localized: true },
     {
       name: 'contact',

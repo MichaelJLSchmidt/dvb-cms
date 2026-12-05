@@ -51,10 +51,17 @@ const branchRef = (b) => (b && typeof b === 'object' ? { id: b.id, key: b.key, t
 const fetchLocale = async (locale) => {
   const q = `locale=${locale}&fallback-locale=de&limit=500`
   const now = new Date().toISOString()
+  // Team dates are whole days: someone «online ab» today shows up, someone «offline ab» today is gone.
+  const endOfToday = `${now.slice(0, 10)}T23:59:59.999Z`
+  const teamWhere = [
+    `where[and][0][onlineFrom][less_than_equal]=${endOfToday}`,
+    `where[and][1][or][0][onlineUntil][exists]=false`,
+    `where[and][1][or][1][onlineUntil][greater_than]=${endOfToday}`,
+  ].join('&')
   const [pages, jobs, team, branches, site] = await Promise.all([
     get(`pages?${q}&depth=2&where[_status][equals]=published`),
     get(`jobs?${q}&depth=1&sort=-createdAt&where[_status][equals]=published&where[or][0][expiresAt][exists]=false&where[or][1][expiresAt][greater_than]=${now}`),
-    get(`team-members?${q}&depth=1&sort=name&where[visible][equals]=true`),
+    get(`team-members?${q}&depth=1&sort=name&${teamWhere}`),
     get(`branches?${q}&depth=0&sort=order`),
     get(`globals/site?locale=${locale}&fallback-locale=de&depth=0`),
   ])

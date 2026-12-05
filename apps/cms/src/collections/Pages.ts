@@ -3,6 +3,7 @@ import { editableBy, hiddenUnless, publishedOrLoggedIn } from '../access'
 import { pageBlocks } from '../blocks'
 import { rebuildOnDelete, rebuildOnPublish } from '../hooks/triggerRebuild'
 import { translateCheckbox, translateToFrench } from '../hooks/translateToFrench'
+import { localeSwitcherField } from '../fields/localeSwitcher'
 
 const PATH = /^[a-z0-9-]+(\/[a-z0-9-]+)*$/
 
@@ -24,6 +25,7 @@ export const Pages: CollectionConfig = {
   versions: { drafts: { autosave: false }, maxPerDoc: 20 },
   hooks: { afterChange: [translateToFrench, rebuildOnPublish], afterDelete: [rebuildOnDelete] },
   fields: [
+    localeSwitcherField,
     { name: 'title', label: 'Titel', type: 'text', required: true, localized: true },
     {
       name: 'path',

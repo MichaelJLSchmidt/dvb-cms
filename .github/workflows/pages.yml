@@ -2,7 +2,8 @@ name: Build site (GitHub Pages)
 
 # Rebuilds the static Angular site from the CMS:
 # - when an editor publishes in Payload (repository_dispatch "cms-publish")
-# - every night, so jobs past their «Online bis» date disappear
+# - every night, so jobs past their «Online bis» date disappear and team members
+#   appear / disappear on their «Online ab» / «Offline ab» dates
 # - on pushes to the site code, and by hand
 on:
   repository_dispatch:

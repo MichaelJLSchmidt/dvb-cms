@@ -99,7 +99,7 @@ const seed = async (payload: Payload) => {
     const photo = m.image ? await uploadImage(payload, m.image, `Porträt ${m.name}`) : undefined
     const doc = await payload.create({
       collection: 'team-members',
-      data: { name: m.name, function: m.function, branch: branchIds[m.branch], photo },
+      data: { name: m.name, function: m.function, branch: branchIds[m.branch], photo, onlineFrom: new Date().toISOString() },
       context: ctx,
     })
     if (m.branch === 'hr-finance' && /hr|personal|recruit/i.test(m.function)) hrContact ??= doc.id

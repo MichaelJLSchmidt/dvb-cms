@@ -5,6 +5,7 @@ import { slugField, slugify } from '../fields/slug'
 import { rebuildOnDelete, rebuildOnPublish } from '../hooks/triggerRebuild'
 import { translateCheckbox, translateToFrench } from '../hooks/translateToFrench'
 import { docxToHtml, htmlToLexical, splitJobHtml } from '../lib/jobDocument'
+import { localeSwitcherField } from '../fields/localeSwitcher'
 
 const SECTIONS = [
   { name: 'intro', label: 'Einleitung' },
@@ -85,6 +86,7 @@ export const Jobs: CollectionConfig = {
     afterDelete: [rebuildOnDelete],
   },
   fields: [
+    localeSwitcherField,
     {
       name: 'wordFile',
       label: 'Aus Word-Datei erstellen (optional)',

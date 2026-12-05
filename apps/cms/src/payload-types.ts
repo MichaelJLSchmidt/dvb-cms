@@ -294,7 +294,14 @@ export interface TeamMember {
    */
   photo?: (number | null) | Media;
   email?: string | null;
-  visible?: boolean | null;
+  /**
+   * Für neue Mitarbeitende den ersten Arbeitstag wählen: Die Person erscheint ab diesem Tag auf der Website.
+   */
+  onlineFrom: string;
+  /**
+   * Bei Austritt: Ab diesem Tag ist die Person nicht mehr auf der Website. Leer = bleibt online.
+   */
+  onlineUntil?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -752,7 +759,8 @@ export interface TeamMembersSelect<T extends boolean = true> {
   branch?: T;
   photo?: T;
   email?: T;
-  visible?: T;
+  onlineFrom?: T;
+  onlineUntil?: T;
   updatedAt?: T;
   createdAt?: T;
 }
