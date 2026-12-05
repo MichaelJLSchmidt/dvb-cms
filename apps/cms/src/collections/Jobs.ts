@@ -1,10 +1,10 @@
-import type { CollectionBeforeValidateHook, CollectionConfig, Field } from 'payload'
+import type { CollectionBeforeValidateHook, CollectionConfig, Field, PayloadRequest } from 'payload'
 import { lexicalHTMLField } from '@payloadcms/richtext-lexical'
 import { editableBy, hiddenUnless, publishedOrLoggedIn } from '../access'
 import { slugField, slugify } from '../fields/slug'
 import { rebuildOnDelete, rebuildOnPublish } from '../hooks/triggerRebuild'
 import { translateCheckbox, translateToFrench } from '../hooks/translateToFrench'
-import { htmlToLexical, splitJobHtml } from '../lib/jobDocument'
+import { docxToHtml, htmlToLexical, splitJobHtml } from '../lib/jobDocument'
 
 const SECTIONS = [
   { name: 'intro', label: 'Einleitung' },
@@ -18,22 +18,43 @@ const sectionFields: Field[] = SECTIONS.flatMap(({ name, label }) => [
   lexicalHTMLField({ htmlFieldName: `${name}Html`, lexicalFieldName: name }),
 ])
 
-/** When a Word file is newly attached, fills title, workload and the text sections from it (German only). */
+/** Converts the Word file freshly from storage when it has a public URL (Vercel Blob), else uses the HTML stored on upload. */
+const loadWordHtml = async (fileId: number | string, req: PayloadRequest): Promise<string | undefined> => {
+  const file = await req.payload.findByID({ collection: 'documents', id: fileId, depth: 0, req })
+  if (file?.url?.startsWith('http')) {
+    try {
+      const res = await fetch(file.url)
+      if (res.ok) return await docxToHtml(Buffer.from(await res.arrayBuffer()))
+    } catch (err) {
+      req.payload.logger.warn({ err, msg: 'Word-Datei konnte nicht geladen werden' })
+    }
+  }
+  return file?.html || undefined
+}
+
+/**
+ * Fills the job from an attached Word file (German only) when the file is new or the title is still empty.
+ * Works with the DV Bern template (Titel_Head / Titel1 styles) and plain Word headings.
+ */
 const importWordFile: CollectionBeforeValidateHook = async ({ data, originalDoc, req }) => {
   if (!data || req.locale === 'fr') return data
-  const fileId = typeof data.wordFile === 'object' ? data.wordFile?.id : data.wordFile
-  const previousId = typeof originalDoc?.wordFile === 'object' ? originalDoc?.wordFile?.id : originalDoc?.wordFile
-  if (!fileId || fileId === previousId) return data
+  const idOf = (v: unknown) => (v && typeof v === 'object' ? (v as { id: number | string }).id : (v as number | string | undefined))
+  const fileId = idOf(data.wordFile)
+  const isNewFile = fileId && fileId !== idOf(originalDoc?.wordFile)
+  if (!fileId || (!isNewFile && data.title)) return data
 
-  const file = await req.payload.findByID({ collection: 'documents', id: fileId, depth: 0, req })
-  if (!file?.html) return data
-  const sections = await splitJobHtml(file.html)
+  const html = await loadWordHtml(fileId, req)
+  if (!html) return data
+  const sections = await splitJobHtml(html)
 
   if (sections.title) {
     data.title = sections.title
     data.slug = slugify(sections.title) // collection hooks run after field hooks, so set it here
   }
   if (sections.workloadMin) Object.assign(data, { workloadMin: sections.workloadMin, workloadMax: sections.workloadMax })
+  for (const key of ['start', 'applyUrl', 'teaser'] as const) {
+    if (sections[key] && (isNewFile || !data[key])) data[key] = sections[key]
+  }
   for (const { name } of SECTIONS) {
     if (sections[name]) data[name] = await htmlToLexical(sections[name], req.payload.config)
   }
@@ -71,7 +92,7 @@ export const Jobs: CollectionConfig = {
       relationTo: 'documents',
       admin: {
         description:
-          'Inserat als .docx hochladen und speichern: Titel, Pensum und Abschnitte werden automatisch ausgefüllt. Überschriften wie «Deine Aufgaben», «Dein Profil», «Wir bieten» helfen.',
+          'Inserat als .docx hochladen und speichern: Titel, Pensum, Eintritt, Bewerbungslink und Abschnitte werden beim Speichern automatisch ausgefüllt. Überschriften wie «Deine Aufgaben», «Dein Profil», «Wir bieten» helfen.',
       },
     },
     { name: 'title', label: 'Titel', type: 'text', required: true, localized: true },

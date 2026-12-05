@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { readFile } from 'fs/promises'
-import mammoth from 'mammoth'
 import { editableBy } from '../access'
+import { docxToHtml } from '../lib/jobDocument'
 
 /** Word files used to create job postings. The text is extracted on upload. */
 export const Documents: CollectionConfig = {
@@ -31,8 +31,7 @@ export const Documents: CollectionConfig = {
         const file = req.file
         const buffer = file?.data?.length ? file.data : file?.tempFilePath ? await readFile(file.tempFilePath) : null
         if (buffer) {
-          const { value } = await mammoth.convertToHtml({ buffer })
-          data.html = value
+          data.html = await docxToHtml(buffer)
         }
         return data
       },

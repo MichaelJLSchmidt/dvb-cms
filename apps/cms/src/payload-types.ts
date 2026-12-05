@@ -142,7 +142,7 @@ export interface UserAuthOperations {
 export interface Job {
   id: number;
   /**
-   * Inserat als .docx hochladen und speichern: Titel, Pensum und Abschnitte werden automatisch ausgefüllt. Überschriften wie «Deine Aufgaben», «Dein Profil», «Wir bieten» helfen.
+   * Inserat als .docx hochladen und speichern: Titel, Pensum, Eintritt, Bewerbungslink und Abschnitte werden beim Speichern automatisch ausgefüllt. Überschriften wie «Deine Aufgaben», «Dein Profil», «Wir bieten» helfen.
    */
   wordFile?: (number | null) | Document;
   title: string;
