@@ -7,6 +7,9 @@ let revealer
 /** Pause between elements that come into view together, in ms. */
 const STAGGER = 120
 
+/** How long after a page arrives elements count as already on screen, in ms. */
+const CALM = 600
+
 /**
  * Fades [data-reveal] elements in when they scroll into view (CSS in styles/base.css).
  * Elements that arrive together follow each other in a short stagger.
@@ -14,13 +17,18 @@ const STAGGER = 120
  */
 export const reveal = (root = document) => {
   if (!('IntersectionObserver' in globalThis)) return
+  // after the first page of a visit, what is on screen when the page arrives (also where the
+  // browser restores the scroll position on «back») is shown at once; the page cross-fades in
+  const calmUntil = document.documentElement.classList.contains('vt') ? performance.now() + CALM : 0
   revealer ??= new IntersectionObserver(
     (entries) => {
+      const now = performance.now() < calmUntil
       let n = 0
       for (const entry of entries) {
         if (!entry.isIntersecting) continue
         const el = /** @type {HTMLElement} */ (entry.target)
-        if (n && !el.style.getPropertyValue('--delay')) el.style.setProperty('--delay', `${n * STAGGER}ms`)
+        if (now) el.classList.add('now')
+        else if (n && !el.style.getPropertyValue('--delay')) el.style.setProperty('--delay', `${n * STAGGER}ms`)
         n++
         el.classList.add('in')
         revealer?.unobserve(el)

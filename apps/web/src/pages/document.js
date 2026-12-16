@@ -13,6 +13,13 @@ import { href } from '../lib/url.js'
  */
 
 /**
+ * Runs before the first paint. `js`: motion may hide content until it reveals it (styles/base.css).
+ * `vt`: this is not the first page of the visit, so the page arrives calmly with the cross-fade
+ * between pages instead of replaying the full entrance (styles/transitions.css).
+ */
+const SCRIPT = `{const c=document.documentElement.classList;c.add('js');try{sessionStorage.getItem('dv')?c.add('vt'):sessionStorage.setItem('dv','1')}catch{}}`
+
+/**
  * The HTML document around a page: SEO head, header, main, footer.
  * @param {PageContext} ctx
  * @param {{ seo: Seo, body: import('../lib/html.js').SafeHtml, zone?: 'light' | 'dark' }} page
@@ -45,8 +52,9 @@ export const document = ({ locale, content, assets }, { seo, body, zone = 'light
         <link rel="icon" type="image/svg+xml" href="${href('/favicon.svg')}" />
         ${assets.fonts.map((font) => html`<link rel="preload" href="${href(`/${font}`)}" as="font" type="font/woff2" crossorigin />`)}
         <link rel="stylesheet" href="${href(`/${assets.css}`)}" />
+        <link rel="expect" href="#main" blocking="render" />
         <script>
-          document.documentElement.classList.add('js')
+          ${raw(SCRIPT)}
         </script>
         <script type="module" src="${href(`/${assets.js}`)}"></script>
         ${
