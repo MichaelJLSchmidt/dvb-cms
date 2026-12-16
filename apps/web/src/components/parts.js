@@ -18,6 +18,13 @@ export const sectionHead = ({ eyebrow, heading, lead }) =>
   </header>`
 
 /**
+ * Label and headline for blocks that set their own layout (no lead beside the headline).
+ * @param {{ eyebrow?: string | null, heading?: string | null }} props
+ */
+export const sectionTitle = ({ eyebrow, heading }) =>
+  html`${eyebrow && html`<p class="label">${eyebrow}</p>`} ${heading && html`<h2>${beats(heading)}</h2>`}`
+
+/**
  * Button from a CMS link; nothing when the link has no label.
  * @param {{ label?: string | null, href?: string | null } | null | undefined} target
  * @param {'' | 'line'} [style]

@@ -21,3 +21,14 @@ export const plainText = (htmlText, max = 160) =>
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, max)
+
+/** «1. Dezember 2026» / «1 décembre 2026». @param {string} iso @param {string} locale */
+export const longDate = (iso, locale) =>
+  new Intl.DateTimeFormat(locale === 'fr' ? 'fr-CH' : 'de-CH', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Zurich' }).format(new Date(iso))
+
+/** «1,2 MB». @param {number | null | undefined} bytes */
+export const fileSize = (bytes) => {
+  if (!bytes) return ''
+  const mb = bytes / 1024 / 1024
+  return mb >= 1 ? `${mb.toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`
+}

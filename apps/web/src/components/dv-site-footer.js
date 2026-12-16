@@ -32,7 +32,7 @@ export class DvSiteFooter extends DvElement {
           ${phone && html`<a class="ln" href="tel:${phone.replaceAll(' ', '')}">${phone}</a><br />`}
           ${email && html`<a class="ln" href="mailto:${email}">${email}</a>`}
         </p>
-        <nav aria-label="${s.footerNav}">
+        <nav class="main" aria-label="${s.footerNav}">
           ${content.nav(locale).map((p) => html`<a class="nl" href="${href(content.pageUrl(locale, p))}">${roll(p.title)}</a>`)}
           ${site.social.map((x) => html`<a class="nl" ${attrs(link(x.href))}>${roll(x.label)}</a>`)}
         </nav>
@@ -41,7 +41,12 @@ export class DvSiteFooter extends DvElement {
           <li>Great Place to Work®</li>
         </ul>
       </div>
-      <p class="note">${s.testNote}</p>
+      <div class="bottom">
+        <nav class="legal" aria-label="${s.legal}">
+          ${content.footer(locale).map((p) => html`<a href="${href(content.pageUrl(locale, p))}">${p.title}</a>`)}
+        </nav>
+        <p class="note">${s.testNote}</p>
+      </div>
     </div>`
   }
 }

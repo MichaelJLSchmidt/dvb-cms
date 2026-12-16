@@ -5,6 +5,7 @@ import * as migration_20261205_141457_team_drop_visible from './20261205_141457_
 import * as migration_20261216_105919_art_direction_v3_blocks from './20261216_105919_art_direction_v3_blocks';
 import * as migration_20261216_121357_story_and_hero_tags from './20261216_121357_story_and_hero_tags';
 import * as migration_20261216_125255_support_contacts_nav from './20261216_125255_support_contacts_nav';
+import * as migration_20261216_140940_content_inventory from './20261216_140940_content_inventory';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261216_125255_support_contacts_nav.up,
     down: migration_20261216_125255_support_contacts_nav.down,
-    name: '20261216_125255_support_contacts_nav'
+    name: '20261216_125255_support_contacts_nav',
+  },
+  {
+    up: migration_20261216_140940_content_inventory.up,
+    down: migration_20261216_140940_content_inventory.down,
+    name: '20261216_140940_content_inventory'
   },
 ];

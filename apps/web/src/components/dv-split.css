@@ -1,0 +1,40 @@
+dv-split {
+  display: block;
+  padding: var(--band) var(--gutter);
+}
+dv-split .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 48px clamp(40px, 7vw, 120px);
+  align-items: center;
+}
+dv-split[image-side] figure {
+  order: -1;
+}
+dv-split .copy .btn {
+  margin-top: 28px;
+}
+dv-split figure {
+  margin: 0;
+}
+dv-split img {
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+@media (max-width: 820px) {
+  dv-split .wrap {
+    grid-template-columns: 1fr;
+  }
+  dv-split[image-side] figure {
+    order: 0;
+  }
+}
+dv-split .label {
+  margin-bottom: 24px;
+}
+dv-split h2 {
+  margin-bottom: 28px;
+}

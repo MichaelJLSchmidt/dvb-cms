@@ -15,7 +15,10 @@ import { Content } from '../src/lib/content.js'
 import { LOCALES } from '../src/lib/i18n.js'
 import { href, setBase } from '../src/lib/url.js'
 import { cmsPage } from '../src/pages/cms-page.js'
+import { document } from '../src/pages/document.js'
+import { renderBlocks } from '../src/components/blocks.js'
 import { jobPage } from '../src/pages/job-page.js'
+import { postPage } from '../src/pages/post-page.js'
 import { notFoundPage } from '../src/pages/not-found.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -69,10 +72,24 @@ for (const locale of LOCALES) {
     await write(path, cmsPage(ctx, page))
     urls.push(path)
   }
+  for (const post of content.posts(locale)) {
+    const path = content.postUrl(locale, post)
+    await write(path, postPage(ctx, post))
+    urls.push(path)
+  }
   for (const job of content.locale(locale).jobs) {
     const path = content.jobUrl(locale, job)
     await write(path, jobPage(ctx, job))
     urls.push(path)
+  }
+}
+// block previews for the CMS (scripts/block-previews.mjs), never part of the published site
+if (process.env['PREVIEWS']) {
+  const { blockSamples } = await import('./block-samples.js')
+  const ctx = { locale: /** @type {const} */ ('de'), content, assets }
+  for (const [slug, { block, zone }] of Object.entries(blockSamples(content))) {
+    const body = renderBlocks([/** @type {any} */ ({ id: slug, ...block })], ctx)
+    await write(`/_blocks/${slug}`, document(ctx, { seo: { title: slug, path: `/_blocks/${slug}`, alternates: {} }, body, zone }))
   }
 }
 await write('/404.html', notFoundPage({ locale: 'de', content, assets }))

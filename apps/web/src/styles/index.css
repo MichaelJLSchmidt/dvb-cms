@@ -12,6 +12,14 @@
 @import '../components/dv-site-footer.css';
 @import '../components/dv-hero.css';
 @import '../components/dv-text.css';
+@import '../components/dv-split.css';
+@import '../components/dv-gallery.css';
+@import '../components/dv-video.css';
+@import '../components/dv-quote.css';
+@import '../components/dv-posts.css';
+@import '../components/dv-downloads.css';
+@import '../components/dv-form.css';
+@import '../components/dv-breadcrumb.css';
 @import '../components/dv-media.css';
 @import '../components/dv-stats.css';
 @import '../components/dv-logos.css';

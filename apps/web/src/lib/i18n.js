@@ -7,6 +7,9 @@ export const LOCALES = ['de', 'fr']
 /** URL segment under which job pages live, per language. @type {Record<Locale, string>} */
 export const JOB_BASE = { de: 'karriere/jobs', fr: 'carriere/postes-vacants' }
 
+/** URL segment under which insights (posts) live. */
+export const POST_BASE = 'insights'
+
 const de = {
   skip: 'Zum Inhalt springen',
   menu: 'Menü',
@@ -44,6 +47,23 @@ const de = {
   localTime: 'Ortszeit Bern',
   testNote: 'Testumgebung mit Payload CMS · Inhalte von dvbern.ch, Team = Beispieldaten',
   switchTo: 'Français',
+  breadcrumb: 'Sie sind hier',
+  categories: { news: 'News', referenz: 'Referenz', produkt: 'Produkt', fachbeitrag: 'Fachbeitrag' },
+  filterPosts: 'Beiträge nach Art filtern',
+  noPosts: 'Noch keine Beiträge.',
+  allPosts: 'Alle Insights',
+  morePosts: 'Weiterlesen. Mehr aus unseren Projekten.',
+  customer: 'Kunde',
+  download: 'Herunterladen',
+  playVideo: 'Video abspielen',
+  videoNote: 'Das Video wird von {host} geladen.',
+  prev: 'Zurück',
+  next: 'Weiter',
+  required: 'Pflichtfeld',
+  sending: 'Wird gesendet …',
+  sendError: 'Das hat nicht geklappt. Bitte später nochmals versuchen oder uns direkt anrufen.',
+  legal: 'Rechtliches',
+  submenu: 'Untermenü',
 }
 
 /** @type {typeof de} */
@@ -83,6 +103,23 @@ const fr = {
   localTime: 'Heure locale à Berne',
   testNote: 'Environnement de test avec Payload CMS · contenus de dvbern.ch, équipe = données fictives',
   switchTo: 'Deutsch',
+  breadcrumb: 'Vous êtes ici',
+  categories: { news: 'Actualité', referenz: 'Référence', produkt: 'Produit', fachbeitrag: 'Article' },
+  filterPosts: 'Filtrer les contributions par type',
+  noPosts: 'Pas encore de contributions.',
+  allPosts: 'Tous les insights',
+  morePosts: 'Continuer. D’autres projets et actualités.',
+  customer: 'Client',
+  download: 'Télécharger',
+  playVideo: 'Lire la vidéo',
+  videoNote: 'La vidéo est chargée depuis {host}.',
+  prev: 'Précédent',
+  next: 'Suivant',
+  required: 'Champ obligatoire',
+  sending: 'Envoi en cours …',
+  sendError: 'L’envoi n’a pas fonctionné. Veuillez réessayer plus tard ou nous appeler directement.',
+  legal: 'Mentions légales',
+  submenu: 'Sous-menu',
 }
 
 /** @typedef {typeof de} Strings */

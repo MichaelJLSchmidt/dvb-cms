@@ -7,7 +7,8 @@
     "build:pages": "npm run content && BASE_PATH=/dvb-cms/ node build/build.js",
     "dev": "node build/serve.js",
     "check": "tsc -p jsconfig.json",
-    "format": "prettier --write \"src/**/*.{js,css,html}\" \"build/*.js\" \"scripts/*.mjs\""
+    "format": "prettier --write \"src/**/*.{js,css,html}\" \"build/*.js\" \"scripts/*.mjs\"",
+    "previews": "node scripts/block-previews.mjs"
   },
   "private": true,
   "dependencies": {
