@@ -8,7 +8,8 @@ import { logo } from './dv-logo.js'
 
 /**
  * Floats over the page; gets a frosted background once the page scrolls. On small screens
- * the navigation folds into a menu. Prerendered only (needs the content).
+ * the navigation folds into a menu. Pages marked «als Button hervorheben» in the CMS (e.g. Support)
+ * stand beside the menu as buttons and stay visible on phones. Prerendered only (needs the content).
  */
 export class DvSiteHeader extends DvElement {
   static tag = 'dv-site-header'
@@ -17,27 +18,33 @@ export class DvSiteHeader extends DvElement {
   static render({ alternate = '/', current = '' }, { locale, content }) {
     const s = t(locale)
     const other = locale === 'de' ? 'fr' : 'de'
-    const contactPage = content?.nav(locale).find((p) => /kontakt|contact/.test(p.path))
-    const nav = content?.nav(locale).filter((p) => p !== contactPage) ?? []
+    const pages = content?.nav(locale) ?? []
+    /** @param {import('../lib/types.js').Page} p */
+    const url = (p) => content?.pageUrl(locale, p) ?? ''
+    /** @param {string} u */
+    const currentAttr = (u) =>
+      current === u || current.startsWith(`${u}/`) ? html` aria-current="page"` : ''
     return html`<a class="skip btn" href="#main">${s.skip}</a>
       <div class="bar">
         <a class="home" href="${href(`/${locale}`)}">${logo('DV Bern – Startseite')}</a>
-        <button class="burger" type="button" aria-expanded="false" aria-controls="nav">
-          <span class="visually-hidden">${s.menu}</span><i></i><i></i>
-        </button>
         <nav id="nav" aria-label="${s.mainNav}">
-          ${nav.map((p) => {
-            const url = content?.pageUrl(locale, p) ?? ''
-            const active = current === url || current.startsWith(`${url}/`)
-            return html`<a class="nl" href="${href(url)}" ${active ? html` aria-current="page"` : ''}
-              >${roll(p.title)}</a
-            >`
-          })}
+          ${pages
+            .filter((p) => !p.navHighlight)
+            .map(
+              (p) => html`<a class="nl" href="${href(url(p))}" ${currentAttr(url(p))}>${roll(p.title)}</a>`,
+            )}
           <a class="lang" href="${href(alternate)}" hreflang="${other}" lang="${other}"
             >${other.toUpperCase()}<span class="visually-hidden"> – ${s.switchTo}</span></a
           >
-          ${contactPage && html`<a class="btn" href="${href(content?.pageUrl(locale, contactPage))}">${roll(contactPage.title)}</a>`}
         </nav>
+        ${pages
+          .filter((p) => p.navHighlight)
+          .map(
+            (p) => html`<a class="btn" href="${href(url(p))}" ${currentAttr(url(p))}>${roll(p.title)}</a>`,
+          )}
+        <button class="burger" type="button" aria-expanded="false" aria-controls="nav">
+          <span class="visually-hidden">${s.menu}</span><i></i><i></i>
+        </button>
       </div>`
   }
 

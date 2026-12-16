@@ -69,9 +69,10 @@ Measured on identia.com (live, 16 Dec 2026) and rebuilt with CSS and a few lines
 | Hero | A card full of amber light (WebGL, drifting, follows the pointer). Paper-white seams grow outward from one junction, ring by ring, then mono tags appear in the facets; the junctions keep drifting. The headline rises word by word. |
 | Hero on scroll | The card eases back (scale 0.94, rounder corners) as it leaves, via a CSS scroll-driven animation. |
 | Scroll story (`dv-story`) | Dark, pinned while it scrolls past. A network grows around an amber hexagon core, one step per screen; the current step burns amber, earlier ones turn white; the step bar fills with the scroll. The core pulses. |
+| Scrolling | The wheel glides (Lenis, `lerp` 0.1); touch stays native; anchors glide below the header. |
 | Details | Line drawings draw themselves, then loop slowly; figures count up once; the footer clock ticks in Bern time. |
 
-Everything is visible without JavaScript and stops under `prefers-reduced-motion`. No animation library: identia uses GSAP, Lenis and Lottie; we get the same feel with CSS transitions, one scroll listener and SVG.
+Everything is visible without JavaScript and stops under `prefers-reduced-motion`. One small library: identia uses GSAP, Lenis and Lottie; we use only Lenis (MIT, ~4 KB gzip) for the gliding wheel scroll, and get the rest with CSS transitions, one scroll listener and SVG.
 
 ## Line drawings
 

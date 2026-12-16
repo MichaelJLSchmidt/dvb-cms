@@ -61,6 +61,9 @@ const art = (defaultValue?: string): Field => ({
   ],
 })
 
+/** Array rows show their name or title instead of «Eintrag 01». */
+const rowLabels = { initCollapsed: true, components: { RowLabel: '/components/RowLabel#NameRowLabel' } }
+
 const block = (slug: string, singular: string, fields: Field[], description?: string): Block => ({
   slug,
   labels: { singular, plural: singular },
@@ -127,6 +130,7 @@ export const CardGrid = block('cardGrid', 'Kacheln', [
     name: 'cards',
     label: 'Kacheln',
     type: 'array',
+    admin: rowLabels,
     fields: [
       { name: 'title', label: 'Titel', type: 'text', required: true, localized: true },
       { name: 'text', label: 'Text', type: 'textarea', localized: true },
@@ -174,6 +178,7 @@ export const Faq = block('faq', 'Fragen & Antworten', [
     name: 'items',
     label: 'Fragen',
     type: 'array',
+    admin: rowLabels,
     fields: [
       { name: 'question', label: 'Frage', type: 'text', required: true, localized: true },
       { name: 'answer', label: 'Antwort', type: 'textarea', required: true, localized: true },
@@ -242,6 +247,7 @@ export const Numbered = block('numbered', 'Nummerierte Liste', [
     name: 'items',
     label: 'Einträge',
     type: 'array',
+    admin: rowLabels,
     fields: [
       { name: 'title', label: 'Titel', type: 'text', required: true, localized: true },
       { name: 'text', label: 'Text', type: 'textarea', localized: true },
@@ -261,6 +267,7 @@ export const Story = block(
       name: 'steps',
       label: 'Schritte',
       type: 'array',
+      admin: rowLabels,
       minRows: 2,
       maxRows: 4,
       fields: [
@@ -279,6 +286,64 @@ export const Story = block(
   'Beim Scrollen bleibt die Grafik stehen und baut sich Schritt für Schritt auf.',
 )
 
+export const Contacts = block(
+  'contacts',
+  'Ansprechstellen (z. B. Support)',
+  [
+    eyebrow,
+    heading(),
+    { name: 'lead', label: 'Lead', type: 'textarea', localized: true },
+    {
+      name: 'items',
+      label: 'Ansprechstellen',
+      labels: { singular: 'Ansprechstelle', plural: 'Ansprechstellen' },
+      type: 'array',
+      minRows: 1,
+      admin: rowLabels,
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'name', label: 'Name (z. B. Produkt)', type: 'text', required: true },
+            {
+              name: 'anchor',
+              label: 'Anker',
+              type: 'text',
+              admin: { description: 'Für Direktlinks, z. B. «kibon» → /de/support#kibon' },
+            },
+          ],
+        },
+        { name: 'text', label: 'Beschreibung', type: 'textarea', localized: true },
+        { name: 'hours', label: 'Erreichbarkeit', type: 'text', localized: true },
+        {
+          type: 'row',
+          fields: [
+            { name: 'phone', label: 'Telefon', type: 'text' },
+            { name: 'email', label: 'E-Mail', type: 'email' },
+          ],
+        },
+        { name: 'note', label: 'Hinweis', type: 'textarea', localized: true },
+        {
+          name: 'links',
+          label: 'Buttons',
+          type: 'array',
+          maxRows: 3,
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'label', label: 'Text', type: 'text', required: true, localized: true },
+                { name: 'href', label: 'Link', type: 'text', required: true, localized: true },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  'Teams mit Erreichbarkeit, Telefon, E-Mail und Buttons. Mit mehreren Einträgen als Reiter.',
+)
+
 export const pageBlocks: Block[] = [
-  Hero, Text, MediaBlock, Stats, Logos, CardGrid, Feature, Story, Numbered, Reference, JobList, JobTeaser, TeamGrid, Faq, Contact, Cta,
+  Hero, Text, MediaBlock, Stats, Logos, CardGrid, Feature, Story, Numbered, Reference, JobList, JobTeaser, TeamGrid, Faq, Contacts, Contact, Cta,
 ]

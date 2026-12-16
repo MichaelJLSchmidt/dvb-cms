@@ -1,6 +1,7 @@
 /* Site stylesheet: tokens, base, then one file per component. Bundled by build/build.js. */
 @import '@fontsource-variable/hanken-grotesk/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
+@import 'lenis/dist/lenis.css';
 @import './tokens.css';
 @import './base.css';
 @import '../components/filter.css';
@@ -23,6 +24,7 @@
 @import '../components/dv-job-teaser.css';
 @import '../components/dv-team-grid.css';
 @import '../components/dv-faq.css';
+@import '../components/dv-contacts.css';
 @import '../components/dv-contact.css';
 @import '../components/dv-cta.css';
 @import '../pages/pages.css';

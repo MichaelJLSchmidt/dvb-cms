@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T12:15:41.387Z",
+ "generatedAt": "2026-12-16T12:57:14.577Z",
  "source": "http://localhost:3000",
  "locales": {
   "de": {
@@ -9,8 +9,8 @@
      "address": "DV Bern AG\nNussbaumstrasse 21\n3006 Bern",
      "phone": "+41 31 378 24 24",
      "email": "info@dvbern.ch",
-     "supportPhone": "+41 31 378 24 26",
-     "supportUrl": "https://www.dvbern.ch/de/support"
+     "supportPhone": "+41 31 378 24 22",
+     "supportUrl": "/de/support"
     },
     "benefits": [
      "Homeoffice und flexible Arbeitszeiten",
@@ -51,11 +51,175 @@
    ],
    "pages": [
     {
+     "id": 6,
+     "title": "Support",
+     "path": "support",
+     "showInNav": true,
+     "navOrder": 5,
+     "navHighlight": true,
+     "meta": {
+      "title": "Support – DV Bern",
+      "description": "Sie brauchen den DV Bern Support? Unsere Support-Teams sind für Sie da und helfen bei Fragen und Problemen weiter.",
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b2289cdfa4e5103a223821f",
+       "variant": "dawn",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "hero",
+       "eyebrow": "Support",
+       "heading": "Support. Wir sind für Sie da.",
+       "lead": "Von Montag bis Freitag erreichen Sie unsere Support-Teams direkt: per Telefon, E-Mail oder Fernwartung. Wählen Sie unten Ihr Produkt.",
+       "primary": {
+        "label": "Ticket erfassen",
+        "href": "https://www.dvbern.ch/de/ticketing"
+       },
+       "secondary": {
+        "label": "Fernwartung starten",
+        "href": "https://get.teamviewer.com/dvbv11"
+       },
+       "tags": "Service Desk, Fernwartung, kiBon, CR-Business, kitAdmin"
+      },
+      {
+       "id": "6b2289cdfa4e5103a223822c",
+       "anchor": "teams",
+       "blockName": null,
+       "items": [
+        {
+         "id": "6b2289cdfa4e5103a2238222",
+         "name": "IT-Services",
+         "anchor": "it-services",
+         "phone": "+41 31 378 24 22",
+         "email": "service.desk@dvbern.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238220",
+           "label": "Fernwartung starten",
+           "href": "https://get.teamviewer.com/dvbv11"
+          },
+          {
+           "id": "6b2289cdfa4e5103a2238221",
+           "label": "Ticket erfassen",
+           "href": "https://www.dvbern.ch/de/ticketing"
+          }
+         ],
+         "text": "Unser Service Desk hilft bei Fragen und Störungen rund um Arbeitsplatz, Cloud, Vor-Ort-Support, Security und Kommunikation.",
+         "hours": "Montag bis Freitag, 7.30–17.30 Uhr durchgehend",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238224",
+         "name": "CR-Business",
+         "anchor": "cr-business",
+         "phone": "+41 31 378 24 26",
+         "email": "support.crbusiness@dvbern.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238223",
+           "label": "Wartungsfenster",
+           "href": "https://www.dvbern.ch/de/support/crb-wartungsfenster"
+          }
+         ],
+         "text": "Wir arbeiten eng mit unseren Kunden, den Handelsregisterämtern, zusammen und helfen bei technischen, fachlichen und allgemeinen Anliegen.",
+         "hours": "Montag bis Freitag, 7.30–17.00 Uhr durchgehend",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238226",
+         "name": "kitAdmin",
+         "anchor": "kitadmin",
+         "phone": "+41 31 378 24 36",
+         "email": "support@kitadmin.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238225",
+           "label": "Fernwartung starten",
+           "href": "https://get.teamviewer.com/dvbv11"
+          }
+         ],
+         "text": "Für technische und organisatorische Fragen rund um die Kinderbetreuung, mit viel Know-how aus der Branche.",
+         "hours": "Montag bis Freitag, 8.00–12.00 und 13.00–17.00 Uhr",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238227",
+         "name": "ConTracker",
+         "anchor": "contracker",
+         "phone": "+41 31 378 24 19",
+         "email": "eProcurement@dvbern.ch",
+         "links": [],
+         "text": "Unser eProcurement-Team hilft bei fachlichen und technischen Fragen zu ConTracker, mit langjährigem Know-how im Vertragsmanagement.",
+         "hours": "Montag bis Freitag, 8.00–12.00 und 13.00–17.00 Uhr",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238229",
+         "name": "DecisionAdvisor",
+         "anchor": "decisionadvisor",
+         "phone": "+41 31 378 24 19",
+         "email": "eProcurement@dvbern.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238228",
+           "label": "decisionadvisor.ch",
+           "href": "https://decisionadvisor.ch/"
+          }
+         ],
+         "text": "Unser eProcurement-Team hilft bei fachlichen und technischen Fragen zu DecisionAdvisor, mit langjährigem Know-how im Beschaffungswesen.",
+         "hours": "Montag bis Freitag, 8.00–12.00 und 13.00–17.00 Uhr",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a223822b",
+         "name": "kiBon",
+         "anchor": "kibon",
+         "phone": "+41 31 378 24 33",
+         "email": "support@kibon.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a223822a",
+           "label": "Fernwartung starten",
+           "href": "https://get.teamviewer.com/dvbv11"
+          }
+         ],
+         "text": "Für technische Fragen zum Betreuungsgutscheinsystem kiBon, für die verantwortlichen Stellen der Kantone (gemäss Vertrag).",
+         "hours": "Montag bis Freitag, 8.00–12.00 und 13.00–16.30 Uhr",
+         "note": "Sie stellen einen Antrag? Bitte wenden Sie sich an die zuständige Stelle Ihrer Gemeinde oder Ihres Kantons."
+        }
+       ],
+       "blockType": "contacts",
+       "eyebrow": "Ansprechstellen",
+       "heading": "Ihr Produkt. Ihr Support-Team.",
+       "lead": "Jedes Produkt hat sein eigenes Team, das Ihre Fachsprache spricht."
+      },
+      {
+       "id": "6b2289cdfa4e5103a223822d",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "cta",
+       "eyebrow": "Sicherheit",
+       "heading": "Sicherheitsvorfall? Melden Sie ihn sofort.",
+       "text": "Vermuten Sie, dass eines unserer Produkte oder Services gefährdet ist? Melden Sie es uns umgehend. Herzlichen Dank!",
+       "link": {
+        "label": "Vorfall melden",
+        "href": "mailto:datenschutz@dvbern.ch"
+       },
+       "secondary": {
+        "label": null,
+        "href": null
+       }
+      }
+     ]
+    },
+    {
      "id": 5,
      "title": "Kontakt",
      "path": "kontakt",
      "showInNav": true,
      "navOrder": 90,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -79,6 +243,7 @@
      "path": "ueber-uns/team",
      "showInNav": true,
      "navOrder": 60,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -119,6 +284,7 @@
      "path": "karriere/jobs",
      "showInNav": false,
      "navOrder": 10,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -141,6 +307,7 @@
      "path": "karriere",
      "showInNav": true,
      "navOrder": 50,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -199,6 +366,7 @@
      "path": "",
      "showInNav": false,
      "navOrder": 10,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -835,8 +1003,8 @@
      "address": "DV Bern AG\nNussbaumstrasse 21\n3006 Bern",
      "phone": "+41 31 378 24 24",
      "email": "info@dvbern.ch",
-     "supportPhone": "+41 31 378 24 26",
-     "supportUrl": "https://www.dvbern.ch/de/support"
+     "supportPhone": "+41 31 378 24 22",
+     "supportUrl": "/de/support"
     },
     "benefits": [
      "Homeoffice und flexible Arbeitszeiten",
@@ -877,11 +1045,175 @@
    ],
    "pages": [
     {
+     "id": 6,
+     "title": "Aide",
+     "path": "aide",
+     "showInNav": true,
+     "navOrder": 5,
+     "navHighlight": true,
+     "meta": {
+      "title": "Aide – DV Bern",
+      "description": "Vous avez besoin du support de DV Bern ? Nos équipes d’assistance sont là pour répondre à vos questions et résoudre vos problèmes.",
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b2289cdfa4e5103a223821f",
+       "variant": "dawn",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "hero",
+       "eyebrow": "Aide",
+       "heading": "Aide. Nous sommes là pour vous.",
+       "lead": "Du lundi au vendredi, nos équipes d’assistance vous répondent directement : par téléphone, par e-mail ou à distance. Choisissez votre produit ci-dessous.",
+       "primary": {
+        "label": "Créer un ticket",
+        "href": "https://www.dvbern.ch/fr/aide/it-services-tab/382"
+       },
+       "secondary": {
+        "label": "Soutien à distance",
+        "href": "https://get.teamviewer.com/dvbv11"
+       },
+       "tags": "Service Desk, À distance, kiBon, CR-Business, kitAdmin"
+      },
+      {
+       "id": "6b2289cdfa4e5103a223822c",
+       "anchor": "teams",
+       "blockName": null,
+       "items": [
+        {
+         "id": "6b2289cdfa4e5103a2238222",
+         "name": "IT-Services",
+         "anchor": "it-services",
+         "phone": "+41 31 378 24 22",
+         "email": "service.desk@dvbern.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238220",
+           "label": "Soutien à distance",
+           "href": "https://get.teamviewer.com/dvbv11"
+          },
+          {
+           "id": "6b2289cdfa4e5103a2238221",
+           "label": "Créer un ticket",
+           "href": "https://www.dvbern.ch/fr/aide/it-services-tab/382"
+          }
+         ],
+         "text": "Notre Service Desk vous aide pour toute question ou panne concernant le poste de travail, le cloud, l’assistance sur site, la sécurité et la communication.",
+         "hours": "Du lundi au vendredi, 7h30–17h30 sans interruption",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238224",
+         "name": "CR-Business",
+         "anchor": "cr-business",
+         "phone": "+41 31 378 24 26",
+         "email": "support.crbusiness@dvbern.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238223",
+           "label": "Disponibilité",
+           "href": "https://www.dvbern.ch/fr/aide/crb-fenetre-de-maintenance"
+          }
+         ],
+         "text": "Nous travaillons en contact étroit avec notre clientèle, les offices du registre du commerce, et répondons à toute question technique, métier ou générale.",
+         "hours": "Du lundi au vendredi, 7h30–17h00 sans interruption",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238226",
+         "name": "kitAdmin",
+         "anchor": "kitadmin",
+         "phone": "+41 31 378 24 36",
+         "email": "support@kitadmin.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238225",
+           "label": "Soutien à distance",
+           "href": "https://get.teamviewer.com/dvbv11"
+          }
+         ],
+         "text": "Pour vos questions techniques et organisationnelles dans le domaine de la garde d’enfants, avec un grand savoir-faire du secteur.",
+         "hours": "Du lundi au vendredi, 8h00–12h00 et 13h00–17h00",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238227",
+         "name": "ConTracker",
+         "anchor": "contracker",
+         "phone": "+41 31 378 24 19",
+         "email": "eProcurement@dvbern.ch",
+         "links": [],
+         "text": "Notre équipe eProcurement répond à vos questions métier et techniques sur ConTracker, avec un savoir-faire de longue date en gestion des contrats.",
+         "hours": "Du lundi au vendredi, 8h00–12h00 et 13h00–17h00",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238229",
+         "name": "DecisionAdvisor",
+         "anchor": "decisionadvisor",
+         "phone": "+41 31 378 24 19",
+         "email": "eProcurement@dvbern.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238228",
+           "label": "decisionadvisor.ch",
+           "href": "https://decisionadvisor.ch/"
+          }
+         ],
+         "text": "Notre équipe eProcurement répond à vos questions métier et techniques sur DecisionAdvisor, avec un savoir-faire de longue date dans les marchés publics.",
+         "hours": "Du lundi au vendredi, 8h00–12h00 et 13h00–17h00",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a223822b",
+         "name": "kiBon",
+         "anchor": "kibon",
+         "phone": "+41 31 378 24 33",
+         "email": "support@kibon.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a223822a",
+           "label": "Soutien à distance",
+           "href": "https://get.teamviewer.com/dvbv11"
+          }
+         ],
+         "text": "Pour les questions techniques sur le système de bons de garde kiBon, à l’intention des services responsables des cantons (selon contrat).",
+         "hours": "Du lundi au vendredi, 8h00–12h00 et 13h00–16h30",
+         "note": "Vous déposez une demande ? Veuillez vous adresser au service responsable de votre commune ou de votre canton."
+        }
+       ],
+       "blockType": "contacts",
+       "eyebrow": "Interlocuteurs",
+       "heading": "Votre produit. Votre équipe d’assistance.",
+       "lead": "Chaque produit a sa propre équipe, qui parle votre langue métier."
+      },
+      {
+       "id": "6b2289cdfa4e5103a223822d",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "cta",
+       "eyebrow": "Sécurité",
+       "heading": "Incident de sécurité ? Signalez-le immédiatement.",
+       "text": "Vous pensez qu’un de nos produits ou services est menacé ? Signalez-le-nous sans attendre. Merci beaucoup !",
+       "link": {
+        "label": "Signaler un incident",
+        "href": "mailto:datenschutz@dvbern.ch"
+       },
+       "secondary": {
+        "label": null,
+        "href": null
+       }
+      }
+     ]
+    },
+    {
      "id": 5,
      "title": "Contact",
      "path": "contact",
      "showInNav": true,
      "navOrder": 90,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -894,8 +1226,8 @@
        "anchor": null,
        "blockName": null,
        "blockType": "contact",
-       "heading": "Sprechen wir miteinander.",
-       "text": "Wir freuen uns auf deine Nachricht."
+       "heading": "Parlons-en.",
+       "text": "Nous nous réjouissons de ton message."
       }
      ]
     },
@@ -905,6 +1237,7 @@
      "path": "a-propos/equipe",
      "showInNav": true,
      "navOrder": 60,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -917,8 +1250,8 @@
        "anchor": null,
        "blockName": null,
        "blockType": "hero",
-       "eyebrow": "Über uns",
-       "heading": "Die Menschen hinter Digital Value.",
+       "eyebrow": "À propos",
+       "heading": "Les personnes derrière Digital Value.",
        "lead": null,
        "primary": {
         "label": null,
@@ -945,6 +1278,7 @@
      "path": "carriere/postes-vacants",
      "showInNav": false,
      "navOrder": 10,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -956,7 +1290,7 @@
        "anchor": null,
        "blockName": null,
        "blockType": "jobList",
-       "heading": "Offene Stellen",
+       "heading": "Postes vacants",
        "branches": []
       }
      ]
@@ -967,6 +1301,7 @@
      "path": "carriere",
      "showInNav": true,
      "navOrder": 50,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -979,12 +1314,12 @@
        "anchor": null,
        "blockName": null,
        "blockType": "hero",
-       "eyebrow": "Karriere",
-       "heading": "Was morgen digital möglich ist, gestalten wir heute. Gemeinsam mit dir.",
-       "lead": "Technologie verändert die Welt. Wir gestalten diesen Wandel mit, und vielleicht schon bald gemeinsam mit dir.",
+       "eyebrow": "Carrière",
+       "heading": "Ce qui sera possible demain dans le numérique, nous le façonnons aujourd’hui. Avec toi.",
+       "lead": "La technologie change le monde. Nous accompagnons ce changement, et peut-être bientôt avec toi.",
        "primary": {
-        "label": "Offene Stellen",
-        "href": "/de/karriere/jobs"
+        "label": "Postes vacants",
+        "href": "/fr/carriere/postes-vacants"
        },
        "secondary": {
         "label": null,
@@ -997,7 +1332,7 @@
        "anchor": "stellen",
        "blockName": null,
        "blockType": "jobList",
-       "heading": "Offene Stellen",
+       "heading": "Postes vacants",
        "branches": []
       },
       {
@@ -1006,11 +1341,11 @@
        "blockName": null,
        "blockType": "cta",
        "eyebrow": null,
-       "heading": "Keine passende Stelle?",
-       "text": "Schick uns deine Spontanbewerbung.",
+       "heading": "Pas de poste qui te corresponde ?",
+       "text": "Envoie-nous ta candidature spontanée.",
        "link": {
-        "label": "Kontakt aufnehmen",
-        "href": "/de/kontakt"
+        "label": "Nous contacter",
+        "href": "/fr/contact"
        },
        "secondary": {
         "label": null,
@@ -1025,6 +1360,7 @@
      "path": "",
      "showInNav": false,
      "navOrder": 10,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,

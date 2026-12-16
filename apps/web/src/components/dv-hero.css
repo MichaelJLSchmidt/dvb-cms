@@ -166,7 +166,10 @@ dv-hero[variant='paper'] .lead {
   dv-hero .card {
     min-height: calc(100svh - 100px);
   }
-  /* on phones the seams stay, the tags would crowd the headline */
+  /* on phones the seams stay but step back behind the text; the tags would crowd the headline */
+  dv-hero .cells {
+    opacity: 0.5;
+  }
   dv-hero .tag {
     display: none;
   }

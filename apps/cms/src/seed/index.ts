@@ -1,6 +1,7 @@
 /**
  * Fills an empty database with the crawled jobs, the dummy team and starter pages.
  * Idempotent: does nothing when branches already exist. Run with `npm run seed`.
+ * Afterwards, small upgrade steps bring older databases up to date (home page, support page, French starter texts).
  */
 import { existsSync, readFileSync } from 'fs'
 import path from 'path'
@@ -10,6 +11,8 @@ import { getPayload, type Payload } from 'payload'
 import config from '../payload.config'
 import { htmlToLexical, splitJobHtml } from '../lib/jobDocument'
 import { homeDe, homeFr, overlay, upgradeHomePage } from './homepage'
+import { ensureSupportPage } from './support'
+import { translateStarterPages } from './french'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const CONTENT = path.resolve(dirname, '../../../../content')
@@ -85,8 +88,8 @@ const seed = async (payload: Payload) => {
         address: 'DV Bern AG\nNussbaumstrasse 21\n3006 Bern',
         phone: '+41 31 378 24 24',
         email: 'info@dvbern.ch',
-        supportPhone: '+41 31 378 24 26',
-        supportUrl: 'https://www.dvbern.ch/de/support',
+        supportPhone: '+41 31 378 24 22',
+        supportUrl: '/de/support',
       },
       benefits: BENEFITS.map((text) => ({ text })),
       social: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/company/dv-bern-ag' }],
@@ -215,6 +218,8 @@ const payload = await getPayload({ config })
 await seed(payload)
   .then(() => seedPhotos(payload))
   .then(() => upgradeHomePage(payload))
+  .then(() => ensureSupportPage(payload))
+  .then(() => translateStarterPages(payload))
   .catch((error) => {
     console.error(JSON.stringify(error?.data ?? error?.message ?? error, null, 2))
     process.exit(1)

@@ -12,13 +12,14 @@
   "private": true,
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^5.3.1",
-    "@fontsource-variable/jetbrains-mono": "^5.3.1"
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "lenis": "^1.3.30"
   },
   "devDependencies": {
+    "@types/node": "^22.12.0",
     "esbuild": "^0.28.2",
     "prettier": "^3.8.1",
-    "typescript": "^5.9.3",
-    "@types/node": "^22.12.0"
+    "typescript": "^5.9.3"
   },
   "description": "DV Bern site: native Web Components, prerendered to static HTML from Payload. No framework.",
   "type": "module"

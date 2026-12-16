@@ -21,7 +21,8 @@
 .chips button:hover {
   box-shadow: inset 0 0 0 1px var(--soft);
 }
-.chips button[aria-pressed='true'] {
+.chips button[aria-pressed='true'],
+.chips button[aria-selected='true'] {
   background: var(--ink);
   color: var(--bg);
   box-shadow: none;

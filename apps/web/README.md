@@ -23,7 +23,7 @@ src/main.js + styles/index.css ──► esbuild ──► dist/assets/main-[has
 - **Templating** is `lib/html.js`: a tagged template that escapes by default; trusted CMS rich text goes through `raw()`.
 - **Motion** (`lib/motion.js`): `[data-reveal]` fades in on scroll; `[data-zone="dark"]` sections turn the whole page dark while they are in view (theme colours are registered custom properties, so the change animates). Everything is visible without JavaScript and respects reduced motion.
 - **Links** from the CMS are written from the site root (`/de/kontakt`); `lib/url.js` adds the base path.
-- Plain JavaScript with JSDoc types (`npm run check`), no transpiler. Runtime dependencies: none. Build: esbuild. Fonts: Fontsource (self-hosted).
+- Plain JavaScript with JSDoc types (`npm run check`), no transpiler. Runtime dependency: only Lenis (smooth wheel scrolling, MIT). Build: esbuild. Fonts: Fontsource (self-hosted).
 
 ## Files
 

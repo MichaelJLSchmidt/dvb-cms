@@ -88,6 +88,7 @@ const fetchLocale = async (locale) => {
         path: p.path || '',
         showInNav: !!p.showInNav,
         navOrder: p.navOrder ?? 10,
+        navHighlight: !!p.navHighlight,
         meta: {
           title: p.meta?.title || null,
           description: p.meta?.description || null,

@@ -2,6 +2,7 @@
 import { html } from '../lib/html.js'
 import { DvCardGrid } from './dv-card-grid.js'
 import { DvContact } from './dv-contact.js'
+import { DvContacts } from './dv-contacts.js'
 import { DvCta } from './dv-cta.js'
 import { renderElement } from './dv-element.js'
 import { DvFaq } from './dv-faq.js'
@@ -34,6 +35,7 @@ export const BLOCKS = {
   jobTeaser: DvJobTeaser,
   teamGrid: DvTeamGrid,
   faq: DvFaq,
+  contacts: DvContacts,
   contact: DvContact,
   cta: DvCta,
 }

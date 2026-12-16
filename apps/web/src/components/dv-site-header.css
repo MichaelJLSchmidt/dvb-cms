@@ -16,7 +16,6 @@ dv-site-header[open] {
 dv-site-header .bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 24px;
   max-width: calc(var(--max) + 2 * var(--gutter));
   margin: 0 auto;
@@ -24,6 +23,7 @@ dv-site-header .bar {
 }
 dv-site-header .home {
   display: inline-flex;
+  margin-right: auto;
   height: 30px;
 }
 dv-site-header nav {
@@ -40,11 +40,11 @@ dv-site-header .nl {
   transition: opacity var(--t2) var(--out);
 }
 dv-site-header .nl:hover,
-dv-site-header [aria-current] {
+dv-site-header .nl[aria-current] {
   opacity: 1;
 }
 /* current page: a small amber dot under the link */
-dv-site-header [aria-current]::after {
+dv-site-header .nl[aria-current]::after {
   content: '';
   position: absolute;
   left: 50%;
@@ -63,7 +63,8 @@ dv-site-header .lang {
   border-radius: 14px;
   box-shadow: inset 0 0 0 1px var(--line);
 }
-dv-site-header nav .btn {
+/* the highlighted page (Support): always visible, also beside the menu button on phones */
+dv-site-header .bar > .btn {
   min-height: 40px;
   font-size: 14.5px;
 }
@@ -107,6 +108,13 @@ dv-site-header[open] .burger i:last-of-type {
   transform: translateY(-3.5px) rotate(-45deg);
 }
 @media (max-width: 860px) {
+  dv-site-header .bar {
+    gap: 8px;
+  }
+  dv-site-header .bar > .btn {
+    min-height: 38px;
+    padding: 0 16px 0 14px;
+  }
   dv-site-header .burger {
     display: block;
   }

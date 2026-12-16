@@ -356,6 +356,8 @@ export interface Media {
   };
 }
 /**
+ * Neue Seite: «Seite erstellen», Titel und Adresse setzen, Blöcke hinzufügen, veröffentlichen. Die Website ist etwa eine Minute später aktualisiert.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
@@ -368,6 +370,10 @@ export interface Page {
   path?: string | null;
   showInNav?: boolean | null;
   navOrder?: number | null;
+  /**
+   * Für die wichtigste Seite, z. B. Support. Bleibt auf dem Handy neben dem Menü sichtbar.
+   */
+  navHighlight?: boolean | null;
   layout?:
     | (
         | {
@@ -694,6 +700,46 @@ export interface Page {
           }
         | {
             /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            lead?: string | null;
+            items?:
+              | {
+                  name: string;
+                  /**
+                   * Für Direktlinks, z. B. «kibon» → /de/support#kibon
+                   */
+                  anchor?: string | null;
+                  text?: string | null;
+                  hours?: string | null;
+                  phone?: string | null;
+                  email?: string | null;
+                  note?: string | null;
+                  links?:
+                    | {
+                        label: string;
+                        href: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contacts';
+          }
+        | {
+            /**
              * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
              */
             heading?: string | null;
@@ -932,6 +978,7 @@ export interface PagesSelect<T extends boolean = true> {
   path?: T;
   showInNav?: T;
   navOrder?: T;
+  navHighlight?: T;
   layout?:
     | T
     | {
@@ -1140,6 +1187,35 @@ export interface PagesSelect<T extends boolean = true> {
                 | {
                     question?: T;
                     answer?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contacts?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              items?:
+                | T
+                | {
+                    name?: T;
+                    anchor?: T;
+                    text?: T;
+                    hours?: T;
+                    phone?: T;
+                    email?: T;
+                    note?: T;
+                    links?:
+                      | T
+                      | {
+                          label?: T;
+                          href?: T;
+                          id?: T;
+                        };
                     id?: T;
                   };
               anchor?: T;

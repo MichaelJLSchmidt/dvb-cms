@@ -10,8 +10,9 @@ html {
   -webkit-text-size-adjust: 100%;
   background: var(--bg);
 }
+/* native smooth anchors where Lenis (lib/smooth-scroll.js) does not run, e.g. touch devices before it loads */
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html:not(.lenis) {
     scroll-behavior: smooth;
   }
 }

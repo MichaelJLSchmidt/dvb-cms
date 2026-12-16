@@ -7,7 +7,7 @@
  * @typedef {{ label?: string | null, href?: string | null }} Link
  * @typedef {{ id: number, key: string, title: string }} Branch
  * @typedef {{ id: string, blockType: string, anchor?: string | null, [field: string]: any }} Block
- * @typedef {{ id: number, title: string, path: string, showInNav: boolean, navOrder: number,
+ * @typedef {{ id: number, title: string, path: string, showInNav: boolean, navOrder: number, navHighlight?: boolean,
  *   meta: { title: string | null, description: string | null, image: Image | null }, layout: Block[] }} Page
  * @typedef {{ id: number, title: string, slug: string, teaser: string | null, branch: Branch | null,
  *   employmentType: 'festanstellung' | 'lehrstelle' | 'praktikum', workloadMin: number | null, workloadMax: number | null,
