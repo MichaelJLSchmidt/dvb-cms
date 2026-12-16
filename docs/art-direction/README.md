@@ -69,7 +69,7 @@ Measured on identia.com (live, 16 Dec 2026) and rebuilt with CSS and a few lines
 | Hero | A card full of amber light (WebGL, drifting, follows the pointer). Paper-white seams grow outward from one junction, ring by ring, then mono tags appear in the facets; the junctions keep drifting. The headline rises word by word. |
 | Hero on scroll | The card eases back (scale 0.94, rounder corners) as it leaves, via a CSS scroll-driven animation. |
 | Scroll story (`dv-story`) | Dark, pinned while it scrolls past. A network grows around an amber hexagon core, one step per screen; the current step burns amber, earlier ones turn white; the step bar fills with the scroll. The core pulses. |
-| Between pages | The old page fades out (180 ms), the new one fades in with an 8 px rise (420 ms); the header stays still (cross-document view transitions, CSS only). The hero entrance plays on the first page of a visit only; after that pages arrive composed, and what is already on screen is not revealed again. Browsers without view transitions simply change pages. |
+| Between pages | One plain cross-fade (380 ms, cross-document view transitions, CSS only). The header and the hero card stay in place; the amber light carries on from page to page (one clock per visit, and the new page starts from a small picture of the old light). The hero entrance plays on the first page of a visit only; after that pages arrive composed, and what is already on screen is not revealed again. Browsers without view transitions simply change pages. |
 | Scrolling | The wheel glides (Lenis, `lerp` 0.1); touch stays native; anchors glide below the header. |
 | Details | Line drawings draw themselves, then loop slowly; figures count up once; the footer clock ticks in Bern time. |
 
