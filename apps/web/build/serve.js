@@ -14,7 +14,15 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
 const port = Number(process.env['PORT'] ?? 4200)
 /** @type {Record<string, string>} */
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.json': 'application/json' }
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.xml': 'application/xml',
+  '.json': 'application/json',
+}
 
 const rebuild = () => spawn(process.execPath, [join(root, 'build/build.js')], { stdio: 'inherit' })
 
@@ -26,7 +34,10 @@ watch(join(root, 'src'), { recursive: true }, () => {
 })
 
 createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '')
+  const path = normalize(decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname)).replace(
+    /^(\.\.[/\\])+/,
+    '',
+  )
   const candidates = extname(path) ? [path] : [join(path, 'index.html'), `${path}.html`]
   for (const candidate of candidates) {
     try {

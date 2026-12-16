@@ -388,6 +388,10 @@ export interface Page {
               label?: string | null;
               href?: string | null;
             };
+            /**
+             * Bis zu fünf kurze Begriffe, durch Komma getrennt, z. B. «Bern, ISO 27001, KI». Nur bei Bernstein und Nacht.
+             */
+            tags?: string | null;
             variant?: ('dawn' | 'night' | 'paper') | null;
             /**
              * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
@@ -533,6 +537,35 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'feature';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading: string;
+            lead?: string | null;
+            steps?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  /**
+                   * Zwei oder drei Begriffe, durch Komma getrennt. Sie erscheinen als Punkte im Netz.
+                   */
+                  nodes?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'story';
           }
         | {
             /**
@@ -920,6 +953,7 @@ export interface PagesSelect<T extends boolean = true> {
                     label?: T;
                     href?: T;
                   };
+              tags?: T;
               variant?: T;
               anchor?: T;
               id?: T;
@@ -1010,6 +1044,24 @@ export interface PagesSelect<T extends boolean = true> {
               art?: T;
               tone?: T;
               flip?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        story?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              steps?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    nodes?: T;
+                    id?: T;
+                  };
               anchor?: T;
               id?: T;
               blockName?: T;

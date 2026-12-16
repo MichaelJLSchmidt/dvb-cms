@@ -16,4 +16,8 @@ export const initials = (name) =>
 
 /** Plain text from CMS HTML, e.g. for meta descriptions. @param {string} htmlText @param {number} [max] */
 export const plainText = (htmlText, max = 160) =>
-  htmlText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max)
+  htmlText
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, max)

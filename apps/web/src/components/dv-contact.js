@@ -21,10 +21,34 @@ export class DvContact extends DvElement {
         ${text && html`<p class="lead">${text}</p>`}
       </div>
       <dl${reveal(120)}>
-        ${c.address && html`<div><dt>${s.address}</dt><dd class="addr">${c.address}</dd></div>`}
-        ${c.phone && html`<div><dt>${s.phone}</dt><dd><a class="ln" href="${tel(c.phone)}">${c.phone}</a></dd></div>`}
-        ${c.email && html`<div><dt>${s.email}</dt><dd><a class="ln" href="mailto:${c.email}">${c.email}</a></dd></div>`}
-        ${c.supportPhone && html`<div><dt>${s.support}</dt><dd><a class="ln" href="${tel(c.supportPhone)}">${c.supportPhone}</a></dd></div>`}
+        ${
+          c.address &&
+          html`<div>
+            <dt>${s.address}</dt>
+            <dd class="addr">${c.address}</dd>
+          </div>`
+        }
+        ${
+          c.phone &&
+          html`<div>
+            <dt>${s.phone}</dt>
+            <dd><a class="ln" href="${tel(c.phone)}">${c.phone}</a></dd>
+          </div>`
+        }
+        ${
+          c.email &&
+          html`<div>
+            <dt>${s.email}</dt>
+            <dd><a class="ln" href="mailto:${c.email}">${c.email}</a></dd>
+          </div>`
+        }
+        ${
+          c.supportPhone &&
+          html`<div>
+            <dt>${s.support}</dt>
+            <dd><a class="ln" href="${tel(c.supportPhone)}">${c.supportPhone}</a></dd>
+          </div>`
+        }
       </dl>
     </div>`
   }

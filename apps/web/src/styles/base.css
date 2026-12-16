@@ -205,16 +205,11 @@ img {
   height: 8px;
   border-radius: 50%;
   background: var(--amber-500);
-  transition: transform var(--t4) var(--out);
-  z-index: -1;
-}
-.btn:hover,
-.btn:focus-visible {
-  color: var(--ink-900);
+  transition: transform var(--t3) var(--out);
 }
 .btn:hover::before,
 .btn:focus-visible::before {
-  transform: scale(60);
+  transform: scale(1.35);
 }
 .btn:active {
   transform: scale(0.98);
@@ -229,9 +224,6 @@ img {
   --btn-bg: transparent;
   --btn-fg: var(--ink);
   box-shadow: inset 0 0 0 1px var(--line);
-}
-.btn.line:hover {
-  color: var(--ink-900);
 }
 .ln {
   text-decoration: none;
@@ -273,13 +265,31 @@ a:hover .more .ar {
   color: var(--ink-900);
 }
 
-/* scroll reveal, only when JavaScript runs (lib/motion.js) */
+/* letters roll up one after another on hover (lib/roll.js); the copy below comes from the text shadow */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  white-space: pre;
+  line-height: 1.25;
+  vertical-align: bottom;
+}
+.roll > span {
+  display: inline-block;
+  text-shadow: 0 1lh currentColor;
+  transition: transform 600ms var(--roll) calc(var(--c) * 18ms);
+}
+:is(a, button, .btn):is(:hover, :focus-visible) .roll > span,
+a:hover .btn .roll > span {
+  transform: translateY(-1lh);
+}
+
+/* scroll reveal, only when JavaScript runs (lib/motion.js): a soft fade and a short rise */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(14px);
   transition:
-    opacity var(--t4) var(--out) var(--delay, 0ms),
-    transform var(--t4) var(--out) var(--delay, 0ms);
+    opacity 900ms var(--fade) var(--delay, 0ms),
+    transform 900ms var(--fade) var(--delay, 0ms);
 }
 .js [data-reveal].in {
   opacity: 1;

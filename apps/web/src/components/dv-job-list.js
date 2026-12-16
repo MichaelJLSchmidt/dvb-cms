@@ -16,7 +16,9 @@ export class DvJobList extends DvElement {
     if (!content) return ''
     const s = t(locale)
     const { jobs: all, branches: allBranches } = content.locale(locale)
-    const only = (branches ?? []).map((/** @type {number | { id: number }} */ b) => (typeof b === 'number' ? b : b.id))
+    const only = (branches ?? []).map((/** @type {number | { id: number }} */ b) =>
+      typeof b === 'number' ? b : b.id,
+    )
     const jobs = all.filter((j) => !only.length || (j.branch && only.includes(j.branch.id)))
     const keys = new Set(jobs.map((j) => j.branch?.key))
     const options = allBranches.filter((b) => keys.has(b.key))

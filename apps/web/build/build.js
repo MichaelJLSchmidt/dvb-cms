@@ -87,9 +87,14 @@ await write(
 const demo = await readFile(`${root}/src/pages/elements-demo.html`, 'utf8')
 await write(
   '/elements',
-  demo.replaceAll('{{base}}', href('/')).replaceAll('{{css}}', href(`/${assets.css}`)).replaceAll('{{js}}', href(`/${assets.js}`)),
+  demo
+    .replaceAll('{{base}}', href('/'))
+    .replaceAll('{{css}}', href(`/${assets.css}`))
+    .replaceAll('{{js}}', href(`/${assets.js}`)),
 )
 await cp(`${root}/public`, dist, { recursive: true })
 await writeFile(`${dist}/.nojekyll`, '')
 
-console.log(`Built ${urls.length} pages in ${Math.round(performance.now() - started)} ms → dist/ (${assets.js}, ${assets.css})`)
+console.log(
+  `Built ${urls.length} pages in ${Math.round(performance.now() - started)} ms → dist/ (${assets.js}, ${assets.css})`,
+)

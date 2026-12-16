@@ -10,18 +10,20 @@ It tells the WHY, «People. Passion. Digital value for a new tomorrow.»: the gl
 
 ## Reference: identia.com, what we took and what we did not
 
-The site could not be opened from the build sandbox. The analysis is based on the page text of identia.com (home, platform, about) and the builder's published case study (Contra, Pony Studio design, Webflow build).
+First analysed from page text and the builder's case study, then studied live in Chrome on 16 Dec 2026 (Webflow, GSAP + ScrollTrigger, Lenis smooth scroll, Lottie; fonts Saans and Geist Mono; light background #f1eeee, dark #000).
 
 | Taken over (design language) | Made our own for DV Bern |
 |---|---|
 | Light, airy pages with warm orange/amber gradients; a WebGL gradient that drifts behind the closing call to action | One amber glow per page (hero or closing CTA), WebGL with CSS fallback, leaning towards the pointer |
-| Background shifts light → dark → light while scrolling | `[data-zone="dark"]` sections turn the whole page dark (registered CSS colour properties, 900 ms) |
+| Background shifts light → dark → light while scrolling | `[data-zone="dark"]` sections turn the whole page dark (registered CSS colour properties, 550 ms) |
 | Two-beat headlines: «Use cases. Where resolved identity changes the decision.» | «Thema. Aussage.»: first beat muted, second in ink, written by editors as two sentences |
 | Proof strip of four figures, logo row of customers | 49 years, 200+ people, ISO 27001, 3 areas; real public-sector customers named on dvbern.ch |
 | Three capability cards, numbered «who we serve» list with line illustrations animated in code | Three areas (Consulting, Software, IT-Services) and five sectors, with our own five line drawings |
 | FAQ, closing CTA with eyebrow and two buttons, dense footer | Same structure; footer with live Bern clock and certifications |
+| Hero card: a photo split into facets (video), mono tags with a pointed end | The amber light split by drifting seams drawn in code; tags such as «Bern», «ISO 27001» set in the CMS |
+| Pinned identity graph that builds in four steps (Lottie) | `dv-story`: our own network of terms per step around an amber core, in SVG |
 
-Not taken: Identia's logo, images, copy, colours as values, hexagon motif and fonts.
+Not taken: Identia's logo, images, videos, copy, code, colour values and fonts. The hexagon appears only once, as the core of the scroll story.
 
 ## Colour
 
@@ -57,13 +59,19 @@ Rules: amber is light, not paint. It appears as the glow, as small dots and as t
 
 ## Motion
 
-From the first second, but calm: easing `cubic-bezier(.16,1,.3,1)`, durations 120/240/480/960 ms.
+Measured on identia.com (live, 16 Dec 2026) and rebuilt with CSS and a few lines of plain JS. Calm, from the first second.
 
-- Hero headline rises word by word; lead and buttons follow.
-- Amber glow drifts (WebGL shader, half resolution, paused off-screen).
-- Sections fade up as they enter; line drawings draw themselves, then loop slowly (orbit, typing lines, signal through a network, pulse, a block settling).
-- Figures count up once. The page turns dark and back with dark sections. Footer clock ticks in Bern time.
-- Everything is visible without JavaScript and stops under `prefers-reduced-motion`.
+| What | How |
+|---|---|
+| Reveal | Fade in and rise 14 px, 900 ms `cubic-bezier(.33,1,.68,1)`; elements arriving together follow 120 ms apart. |
+| Light ↔ dark | When a dark section reaches mid-screen, the theme colours (registered custom properties) cross-fade over 550 ms ease-in-out. |
+| Link and button hover | Letters roll up one after another: a copy sits one line below (text shadow), 600 ms `cubic-bezier(.65,.05,0,1)`, 18 ms per letter. |
+| Hero | A card full of amber light (WebGL, drifting, follows the pointer). Paper-white seams grow outward from one junction, ring by ring, then mono tags appear in the facets; the junctions keep drifting. The headline rises word by word. |
+| Hero on scroll | The card eases back (scale 0.94, rounder corners) as it leaves, via a CSS scroll-driven animation. |
+| Scroll story (`dv-story`) | Dark, pinned while it scrolls past. A network grows around an amber hexagon core, one step per screen; the current step burns amber, earlier ones turn white; the step bar fills with the scroll. The core pulses. |
+| Details | Line drawings draw themselves, then loop slowly; figures count up once; the footer clock ticks in Bern time. |
+
+Everything is visible without JavaScript and stops under `prefers-reduced-motion`. No animation library: identia uses GSAP, Lenis and Lottie; we get the same feel with CSS transitions, one scroll listener and SVG.
 
 ## Line drawings
 

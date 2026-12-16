@@ -2,7 +2,12 @@
 import { html } from '../lib/html.js'
 import { DvElement, define } from './dv-element.js'
 
-const format = new Intl.DateTimeFormat('de-CH', { timeZone: 'Europe/Zurich', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+const format = new Intl.DateTimeFormat('de-CH', {
+  timeZone: 'Europe/Zurich',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+})
 
 /** Live local time in Bern, ticking: «am Puls der Zeit». Empty until the browser fills it in. */
 export class DvClock extends DvElement {
@@ -10,7 +15,8 @@ export class DvClock extends DvElement {
 
   /** @param {{ label?: string }} props */
   static render({ label = '' }) {
-    return html`<span class="dot" aria-hidden="true"></span><span class="visually-hidden">${label}</span><time></time>`
+    return html`<span class="dot" aria-hidden="true"></span><span class="visually-hidden">${label}</span
+      ><time></time>`
   }
 
   /** @type {ReturnType<typeof setInterval> | undefined} */

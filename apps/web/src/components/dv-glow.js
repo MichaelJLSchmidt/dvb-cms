@@ -17,6 +17,7 @@ uniform vec2 res;
 uniform float time;
 uniform vec2 pointer;
 uniform float dark;
+uniform float field;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -40,12 +41,16 @@ void main() {
   vec2 r = vec2(fbm(p * 1.7 + q * 1.7 + vec2(1.7, 9.2) + t * 1.2), fbm(p * 1.7 + q * 1.7 + vec2(8.3, 2.8) - t));
   float f = fbm(p * 1.1 + r * 1.9);
 
-  // the light source sits below the bottom edge and follows the pointer a little
+  // rising: the light source sits below the bottom edge and follows the pointer a little
   vec2 source = vec2(.62 + (pointer.x - .5) * .1, -.1 + (pointer.y - .5) * .06);
   vec2 d = (uv - source) * vec2(aspect * .72, 1.18);
-  float heat = clamp((1. - smoothstep(0., 1.08, length(d))) * (.5 + .95 * f), 0., 1.);
+  float rising = (1. - smoothstep(0., 1.08, length(d))) * (.5 + .95 * f);
+  // field: the light fills the card, cool on the left, burning towards the top right
+  float side = uv.x * .95 + uv.y * .22 - .12 + (pointer.x - .5) * .08;
+  float spread = side + (f - .5) * .7;
+  float heat = clamp(mix(rising, spread, field), 0., 1.);
 
-  vec3 base = mix(vec3(.969, .961, .941), vec3(.047, .086, .118), dark);
+  vec3 base = mix(mix(vec3(.969, .961, .941), vec3(.937, .918, .914), field), vec3(.047, .086, .118), dark);
   vec3 halo = mix(vec3(1., .922, .812), vec3(.36, .18, .06), dark);
   vec3 col = base;
   col = mix(col, halo, smoothstep(.04, .34, heat));
@@ -67,10 +72,15 @@ const shader = (gl, type, source) => {
 
 /**
  * Starts the shader on the canvas; returns a stop function, or null without WebGL.
- * @param {HTMLCanvasElement} canvas @param {boolean} dark
+ * @param {HTMLCanvasElement} canvas @param {{ dark: boolean, field: boolean }} look
  */
-const startGlow = (canvas, dark) => {
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' })
+const startGlow = (canvas, { dark, field }) => {
+  const gl = canvas.getContext('webgl', {
+    alpha: false,
+    antialias: false,
+    depth: false,
+    powerPreference: 'low-power',
+  })
   if (!gl) return null
   const program = /** @type {WebGLProgram} */ (gl.createProgram())
   gl.attachShader(program, shader(gl, gl.VERTEX_SHADER, VERTEX))
@@ -89,6 +99,7 @@ const startGlow = (canvas, dark) => {
   const u = (/** @type {string} */ name) => gl.getUniformLocation(program, name)
   const [uRes, uTime, uPointer] = [u('res'), u('time'), u('pointer')]
   gl.uniform1f(u('dark'), dark ? 1 : 0)
+  gl.uniform1f(u('field'), field ? 1 : 0)
 
   const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 }
   const start = performance.now() - 20_000 * Math.random()
@@ -136,12 +147,16 @@ const startGlow = (canvas, dark) => {
   }
 }
 
+/**
+ * `tone="dark"` for dark surfaces; `shape="field"` fills the whole surface with light instead of
+ * letting it rise from below.
+ */
 export class DvGlow extends DvElement {
   static tag = 'dv-glow'
 
-  /** @param {{ tone?: string }} props */
-  static host({ tone }) {
-    return { tone: tone === 'dark' ? 'dark' : null }
+  /** @param {{ tone?: string, shape?: string }} props */
+  static host({ tone, shape }) {
+    return { tone: tone === 'dark' ? 'dark' : null, shape: shape === 'field' ? 'field' : null }
   }
 
   static render() {
@@ -153,7 +168,11 @@ export class DvGlow extends DvElement {
 
   connected() {
     const canvas = this.querySelector('canvas')
-    if (canvas && !prefersReducedMotion()) this.#stop = startGlow(canvas, this.getAttribute('tone') === 'dark')
+    if (canvas && !prefersReducedMotion())
+      this.#stop = startGlow(canvas, {
+        dark: this.getAttribute('tone') === 'dark',
+        field: this.getAttribute('shape') === 'field',
+      })
   }
 
   disconnected() {

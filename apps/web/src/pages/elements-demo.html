@@ -5,12 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DV Bern Web Components – Demo</title>
     <link rel="stylesheet" href="{{css}}" />
-    <script>document.documentElement.classList.add('js')</script>
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
     <script type="module" src="{{js}}"></script>
     <style>
-      .note { padding: 120px var(--gutter) 0; max-width: 860px; margin: 0 auto; }
-      .note code { font: 500 14px var(--mono); background: var(--card); padding: 2px 6px; border-radius: 6px; }
-      .arts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; padding: 48px var(--gutter); max-width: 1280px; margin: 0 auto; }
+      .note {
+        padding: 120px var(--gutter) 0;
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      .note code {
+        font: 500 14px var(--mono);
+        background: var(--card);
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      .arts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 24px;
+        padding: 48px var(--gutter);
+        max-width: 1280px;
+        margin: 0 auto;
+      }
     </style>
   </head>
   <body>
@@ -18,15 +36,16 @@
       eyebrow="Web Components"
       heading="Ein Design-System. Ohne Framework."
       lead="Dieselben Elemente wie auf der Website, eingebunden als HTML-Tags. Keine Bibliothek, nur der Browser."
+      tags="Custom Elements, Light DOM, 0 Abhängigkeiten"
       variant="dawn"
     ></dv-hero>
 
     <div class="note">
       <p class="label">So funktioniert es</p>
       <p>
-        Jedes <code>dv-*</code>-Element ist ein natives Custom Element im Light DOM. Auf der Website ist das Markup schon beim
-        Build vorgerendert; hier rendern sich die Elemente selbst aus ihren Attributen. Listen setzt man über die Eigenschaft
-        <code>data</code>. Seitenquelltext ansehen.
+        Jedes <code>dv-*</code>-Element ist ein natives Custom Element im Light DOM. Auf der Website ist das
+        Markup schon beim Build vorgerendert; hier rendern sich die Elemente selbst aus ihren Attributen.
+        Listen setzt man über die Eigenschaft <code>data</code>. Seitenquelltext ansehen.
       </p>
     </div>
 
@@ -40,7 +59,15 @@
       <dv-line-art kind="steps"></dv-line-art>
     </div>
 
-    <dv-feature eyebrow="Dunkler Abschnitt" heading="Die Seite wird dunkel. Solange er im Bild ist." text="tone=&quot;dark&quot; genügt." art="nodes" tone="dark"></dv-feature>
+    <dv-feature
+      eyebrow="Dunkler Abschnitt"
+      heading="Die Seite wird dunkel. Solange er im Bild ist."
+      text='tone="dark" genügt.'
+      art="nodes"
+      tone="dark"
+    ></dv-feature>
+
+    <dv-story id="story"></dv-story>
 
     <dv-faq eyebrow="FAQ" heading="Fragen. Kurz beantwortet."></dv-faq>
 
@@ -53,15 +80,35 @@
       }
       set('dv-stats', {
         items: [
-          { value: '15', label: 'Elemente' },
+          { value: '16', label: 'Elemente' },
           { value: '0', label: 'Abhängigkeiten zur Laufzeit' },
-          { value: '11 KB', label: 'JavaScript, gzip' },
+          { value: '13 KB', label: 'JavaScript, gzip' },
+        ],
+      })
+      set('dv-story', {
+        eyebrow: 'Scroll-Geschichte',
+        heading: 'Die Grafik bleibt stehen. Und wächst beim Scrollen.',
+        steps: [
+          { title: 'Rendern', text: 'Beim Build wird das Markup vorgerendert.', nodes: 'Node, HTML, CSS' },
+          {
+            title: 'Verbinden',
+            text: 'Im Browser kommt nur das Verhalten dazu.',
+            nodes: 'connected(), Events',
+          },
+          { title: 'Erleben', text: 'Scrollen steuert den Fortschritt.', nodes: 'Scroll, Schritte, Puls' },
         ],
       })
       set('dv-faq', {
         items: [
-          { question: 'Was ist ein Web Component?', answer: 'Ein eigenes HTML-Element, das jeder Browser kennt, unabhängig von Angular, React oder einem CMS.' },
-          { question: 'Brauche ich ein Framework?', answer: 'Nein. Die Elemente sind reines JavaScript (Custom Elements) und CSS.' },
+          {
+            question: 'Was ist ein Web Component?',
+            answer:
+              'Ein eigenes HTML-Element, das jeder Browser kennt, unabhängig von Angular, React oder einem CMS.',
+          },
+          {
+            question: 'Brauche ich ein Framework?',
+            answer: 'Nein. Die Elemente sind reines JavaScript (Custom Elements) und CSS.',
+          },
         ],
       })
       set('dv-cta', { link: { label: 'Zur Website', href: '/de' } })

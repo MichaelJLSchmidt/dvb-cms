@@ -1,6 +1,7 @@
 // @ts-check
 import { html } from '../lib/html.js'
 import { t } from '../lib/i18n.js'
+import { roll } from '../lib/roll.js'
 import { href } from '../lib/url.js'
 import { DvElement, define } from './dv-element.js'
 import { logo } from './dv-logo.js'
@@ -21,15 +22,21 @@ export class DvSiteHeader extends DvElement {
     return html`<a class="skip btn" href="#main">${s.skip}</a>
       <div class="bar">
         <a class="home" href="${href(`/${locale}`)}">${logo('DV Bern – Startseite')}</a>
-        <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><span class="visually-hidden">${s.menu}</span><i></i><i></i></button>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="nav">
+          <span class="visually-hidden">${s.menu}</span><i></i><i></i>
+        </button>
         <nav id="nav" aria-label="${s.mainNav}">
           ${nav.map((p) => {
             const url = content?.pageUrl(locale, p) ?? ''
             const active = current === url || current.startsWith(`${url}/`)
-            return html`<a class="ln" href="${href(url)}"${active ? html` aria-current="page"` : ''}>${p.title}</a>`
+            return html`<a class="nl" href="${href(url)}" ${active ? html` aria-current="page"` : ''}
+              >${roll(p.title)}</a
+            >`
           })}
-          <a class="lang" href="${href(alternate)}" hreflang="${other}" lang="${other}">${other.toUpperCase()}<span class="visually-hidden"> – ${s.switchTo}</span></a>
-          ${contactPage && html`<a class="btn" href="${href(content?.pageUrl(locale, contactPage))}">${contactPage.title}</a>`}
+          <a class="lang" href="${href(alternate)}" hreflang="${other}" lang="${other}"
+            >${other.toUpperCase()}<span class="visually-hidden"> – ${s.switchTo}</span></a
+          >
+          ${contactPage && html`<a class="btn" href="${href(content?.pageUrl(locale, contactPage))}">${roll(contactPage.title)}</a>`}
         </nav>
       </div>`
   }

@@ -68,7 +68,8 @@ export class DvElement extends Base {
   get props() {
     /** @type {Props} */
     const props = {}
-    for (const { name, value } of this.attributes) props[name.replace(/-(\w)/g, (_, c) => c.toUpperCase())] = value
+    for (const { name, value } of this.attributes)
+      props[name.replace(/-(\w)/g, (_, c) => c.toUpperCase())] = value
     return { ...props, ...this.#data }
   }
 
@@ -94,5 +95,6 @@ export const renderElement = (Element, props, ctx) =>
 
 /** Registers the element in the browser; a no-op in Node. @param {typeof DvElement} Element */
 export const define = (Element) => {
-  if (globalThis.customElements && !customElements.get(Element.tag)) customElements.define(Element.tag, Element)
+  if (globalThis.customElements && !customElements.get(Element.tag))
+    customElements.define(Element.tag, Element)
 }

@@ -21,17 +21,16 @@ export class DvCardGrid extends DvElement {
    */
   static render({ eyebrow, heading, lead, cards = [] }, ctx) {
     /** @param {Card} card */
-    const body = (card) => html`
-      ${isArt(card.art) ? renderElement(DvLineArt, { kind: card.art }, ctx) : card.image && html`<img${attrs({ src: card.image.url, alt: card.image.alt, loading: 'lazy', decoding: 'async' })} />`}
-      <h3>${card.title}</h3>
-      ${card.text && html`<p>${card.text}</p>`}
-      ${card.href && more(t(ctx.locale).more)}`
+    const body = (card) =>
+      html` ${isArt(card.art) ? renderElement(DvLineArt, { kind: card.art }, ctx) : card.image && html`<img${attrs({ src: card.image.url, alt: card.image.alt, loading: 'lazy', decoding: 'async' })} />`}
+        <h3>${card.title}</h3>
+        ${card.text && html`<p>${card.text}</p>`} ${card.href && more(t(ctx.locale).more)}`
     return html`<div class="wrap">
       ${sectionHead({ eyebrow, heading, lead })}
       <ul>
         ${cards.map(
           (card, i) =>
-            html`<li${reveal(i * 90)}>${card.href ? html`<a class="card"${attrs(link(card.href))}>${body(card)}</a>` : html`<div class="card">${body(card)}</div>`}</li>`,
+            html`<li${reveal(i * 90)}>${card.href ? html`<a class="card" ${attrs(link(card.href))}>${body(card)}</a>` : html`<div class="card">${body(card)}</div>`}</li>`,
         )}
       </ul>
     </div>`

@@ -12,7 +12,7 @@ export class DvCta extends DvElement {
   /** @param {Record<string, any>} props @param {import('./dv-element.js').RenderContext} ctx */
   static render({ eyebrow, heading, text, link, secondary }, ctx) {
     return html`${renderElement(DvGlow, {}, ctx)}
-      <div class="in"${reveal()}>
+      <div class="in" ${reveal()}>
         ${eyebrow && html`<p class="label">${eyebrow}</p>`}
         <h2>${beats(heading)}</h2>
         ${text && html`<p class="lead">${text}</p>`}

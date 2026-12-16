@@ -21,7 +21,9 @@ export class DvLogos extends DvElement {
       html`<ul${attrs({ 'aria-hidden': hidden ? 'true' : null })}>
         ${items.map(
           (/** @type {{ name: string, logo?: import('../lib/types.js').Image | null }} */ item) =>
-            html`<li>${item.logo ? html`<img${attrs({ src: item.logo.url, alt: hidden ? '' : item.name, loading: 'lazy' })} />` : item.name}</li>`,
+            html`<li>
+              ${item.logo ? html`<img${attrs({ src: item.logo.url, alt: hidden ? '' : item.name, loading: 'lazy' })} />` : item.name}
+            </li>`,
         )}
       </ul>`
     return html`<div class="wrap" data-reveal>

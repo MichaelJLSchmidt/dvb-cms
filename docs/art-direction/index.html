@@ -236,7 +236,7 @@ footer{padding:40px max(5vw,20px);font:500 12px/1.6 var(--mono);color:var(--soft
 <section id="referenz" style="padding-top:0"><div class="wrap">
   <p class="label">Referenz identia.com</p>
   <h2><span class="beat">Gelernt, nicht kopiert.</span> Die Sprache, nicht die Marke.</h2>
-  <p class="lead">Grundlage: Seitentexte von identia.com (Start, Plattform, About) und die veröffentlichte Fallstudie des Entwicklers. Die Website selbst war aus der Build-Umgebung nicht erreichbar; Schriften und Farbwerte von Identia sind deshalb nicht übernommen.</p>
+  <p class="lead">Grundlage: identia.com, am 16.12.2026 live in Chrome untersucht (Webflow, GSAP, Lenis, Lottie), dazu die Fallstudie des Entwicklers. Übernommen ist die Sprache der Bewegung, nicht Code, Bilder, Texte oder Schriften.</p>
   <div class="scroll"><table>
     <thead><tr><th>Bei Identia</th><th>Für DV Bern</th></tr></thead>
     <tbody>
@@ -276,9 +276,9 @@ footer{padding:40px max(5vw,20px);font:500 12px/1.6 var(--mono);color:var(--soft
   <h2><span class="beat">Viel Luft.</span> Eine Idee pro Abschnitt.</h2>
   <p class="lead">Inhalt bis 1280 px, Abstände bis 168 px. Abschnitte öffnen mit Label, zweitaktigem Titel und Lead daneben. Haarlinien statt Kästen, Pillen-Buttons mit Bernstein-Punkt, der beim Hover zur Füllung wird. Höchstens ein dunkler Abschnitt zwischen hellen, Footer immer dunkel.</p>
   <div class="shots">
-    <figure class="wide"><img src="img/home-hero.jpg" alt="Startseite: zentrierter Titel «Digital Value. Für ein neues Morgen.» über einem Bernstein-Glühen" loading="lazy"><figcaption>Startseite · Hero mit Glühen (WebGL)</figcaption></figure>
+    <figure class="wide"><img src="img/home-hero.jpg" alt="Startseite: Hero-Karte mit Bernstein-Licht, hellen Nähten und Etiketten, links der Titel «Digital Value. Für ein neues Morgen.»" loading="lazy"><figcaption>Startseite · Hero-Karte mit Licht (WebGL), Nähten und Etiketten</figcaption></figure>
     <figure><img src="img/home-services.jpg" alt="Drei Leistungskarten mit Linienzeichnungen" loading="lazy"><figcaption>Leistungen · Karten mit Linienzeichnungen</figcaption></figure>
-    <figure><img src="img/home-dark.jpg" alt="Dunkler KI-Abschnitt mit Puls-Zeichnung auf Raster" loading="lazy"><figcaption>Schwerpunkt dunkel · die ganze Seite wird Nacht</figcaption></figure>
+    <figure><img src="img/home-dark.jpg" alt="Dunkle Scroll-Geschichte: Netz aus Begriffen um einen Bernstein-Kern, darunter vier Schritte" loading="lazy"><figcaption>Scroll-Geschichte · die Seite wird Nacht, das Netz wächst</figcaption></figure>
     <figure><img src="img/home-sectors.jpg" alt="Nummerierte Liste der Branchen" loading="lazy"><figcaption>Für wen wir arbeiten · nummerierte Zeilen</figcaption></figure>
     <figure><img src="img/home-cta.jpg" alt="Schluss-Aufruf über dem Glühen, darunter der dunkle Footer" loading="lazy"><figcaption>Schluss-Aufruf · Glühen, zwei Buttons</figcaption></figure>
     <figure class="wide"><img src="img/job.jpg" alt="Stellenseite mit Titel, Fakten und Bewerben-Button" loading="lazy"><figcaption>Stellenseite · Landing für Jobportale</figcaption></figure>
@@ -290,13 +290,14 @@ footer{padding:40px max(5vw,20px);font:500 12px/1.6 var(--mono);color:var(--soft
     <p class="label">Bewegung</p>
     <h2><span class="beat">Ab der ersten Sekunde.</span> Ruhig, nie verspielt.</h2>
     <ul class="clean" style="margin-top:32px">
-      <li>Titel steigen Wort für Wort auf, Lead und Buttons folgen.</li>
-      <li>Das Glühen driftet langsam und neigt sich zum Mauszeiger. Läuft nur, solange es sichtbar ist.</li>
-      <li>Abschnitte gleiten beim Scrollen ein, Zeichnungen zeichnen sich selbst.</li>
-      <li>Zahlen zählen einmal hoch. Dunkle Abschnitte färben die Seite in 0,9 s um.</li>
-      <li>Ohne JavaScript ist alles sichtbar; «Bewegung reduzieren» stoppt alles.</li>
+      <li>Hero: Bernstein-Licht in einer Karte. Helle Nähte wachsen von einem Knoten aus und teilen es in Facetten, dann erscheinen Etiketten wie «Bern» oder «ISO 27001».</li>
+      <li>Beim Weiterscrollen tritt die Hero-Karte leicht zurück.</li>
+      <li>Abschnitte blenden ein und steigen 14 px, gestaffelt im Abstand von 120 ms.</li>
+      <li>Links und Buttons: Die Buchstaben rollen beim Darüberfahren nacheinander nach oben.</li>
+      <li>Scroll-Geschichte: Die Grafik bleibt stehen, ein Netz wächst Schritt für Schritt um einen pulsierenden Kern.</li>
+      <li>Dunkle Abschnitte färben die Seite in 0,55 s um. Ohne JavaScript ist alles sichtbar; «Bewegung reduzieren» stoppt alles.</li>
     </ul>
-    <p style="font:500 12.5px var(--mono);color:var(--soft)">Easing cubic-bezier(.16,1,.3,1) · 120 / 240 / 480 / 960 ms</p>
+    <p style="font:500 12.5px var(--mono);color:var(--soft)">Einblenden 900 ms (.33,1,.68,1) · Rollen 600 ms (.65,.05,0,1), 18 ms je Buchstabe · Umfärben 550 ms</p>
   </div>
   <figure><img src="img/mobile.jpg" alt="Startseite auf dem Smartphone" loading="lazy"><figcaption>Mobil</figcaption></figure>
 </div></section>
@@ -315,7 +316,7 @@ footer{padding:40px max(5vw,20px);font:500 12px/1.6 var(--mono);color:var(--soft
   <h2><span class="beat">Kurz, konkret, ruhig.</span> Zahlen statt Superlative.</h2>
   <div class="dos" style="margin-top:40px">
     <ul class="clean"><li><b>Ja</b></li><li>Ein Glühen pro Seite</li><li>Echte Zahlen und Kunden</li><li>Ein Bernstein-Akzent pro Zeichnung</li><li>Titel in zwei Takten; «Sie» für Kunden, «du» in der Karriere</li></ul>
-    <ul class="clean"><li><b>Nein</b></li><li>Orange Texte oder Flächen</li><li>Zwei dunkle Abschnitte hintereinander</li><li>Fotos mit Orange-Filter, Stock-Illustrationen</li><li>Das «V» als Grafik, Berner Wahrzeichen als Motiv</li></ul>
+    <ul class="clean"><li><b>Nein</b></li><li>Orange Texte oder Flächen</li><li>Mehr als zwei dunkle Abschnitte hintereinander</li><li>Fotos mit Orange-Filter, Stock-Illustrationen</li><li>Das «V» als Grafik, Berner Wahrzeichen als Motiv</li></ul>
   </div>
 </div></section>
 

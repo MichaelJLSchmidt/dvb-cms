@@ -3,6 +3,7 @@ import * as migration_20261205_132339_blob_object_key from './20261205_132339_bl
 import * as migration_20261205_141445_team_online_dates from './20261205_141445_team_online_dates';
 import * as migration_20261205_141457_team_drop_visible from './20261205_141457_team_drop_visible';
 import * as migration_20261216_105919_art_direction_v3_blocks from './20261216_105919_art_direction_v3_blocks';
+import * as migration_20261216_121357_story_and_hero_tags from './20261216_121357_story_and_hero_tags';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261216_105919_art_direction_v3_blocks.up,
     down: migration_20261216_105919_art_direction_v3_blocks.down,
-    name: '20261216_105919_art_direction_v3_blocks'
+    name: '20261216_105919_art_direction_v3_blocks',
+  },
+  {
+    up: migration_20261216_121357_story_and_hero_tags.up,
+    down: migration_20261216_121357_story_and_hero_tags.down,
+    name: '20261216_121357_story_and_hero_tags'
   },
 ];

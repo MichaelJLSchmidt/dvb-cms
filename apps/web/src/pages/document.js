@@ -33,27 +33,33 @@ export const document = ({ locale, content, assets }, { seo, body, zone = 'light
   const other = locale === 'de' ? 'fr' : 'de'
   const ctx = { locale, content }
   return html`<!doctype html>
-<html lang="${locale}" data-base="${href('/')}" data-zone="${zone}">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${title}</title>
-    ${Object.entries(meta).map(([name, value]) => value && html`<meta${attrs({ [name.startsWith('og:') ? 'property' : 'name']: name, content: value })} />`)}
-    <link rel="canonical" href="${url}" />
-    ${Object.entries(seo.alternates).map(([l, path]) => html`<link rel="alternate" hreflang="${l}" href="${content.siteUrl + path}" />`)}
-    <meta name="theme-color" content="#f7f5f0" />
-    <link rel="icon" type="image/svg+xml" href="${href('/favicon.svg')}" />
-    ${assets.fonts.map((font) => html`<link rel="preload" href="${href(`/${font}`)}" as="font" type="font/woff2" crossorigin />`)}
-    <link rel="stylesheet" href="${href(`/${assets.css}`)}" />
-    <script>document.documentElement.classList.add('js')</script>
-    <script type="module" src="${href(`/${assets.js}`)}"></script>
-    ${seo.jsonLd && html`<script type="application/ld+json">${raw(JSON.stringify(seo.jsonLd).replaceAll('<', '\\u003c'))}</script>`}
-  </head>
-  <body>
-    ${renderElement(DvSiteHeader, { alternate: seo.alternates[other], current: seo.path }, ctx)}
-    <main id="main">${body}</main>
-    ${renderElement(DvSiteFooter, {}, ctx)}
-  </body>
-</html>
-`
+    <html lang="${locale}" data-base="${href('/')}" data-zone="${zone}">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>${title}</title>
+        ${Object.entries(meta).map(([name, value]) => value && html`<meta${attrs({ [name.startsWith('og:') ? 'property' : 'name']: name, content: value })} />`)}
+        <link rel="canonical" href="${url}" />
+        ${Object.entries(seo.alternates).map(([l, path]) => html`<link rel="alternate" hreflang="${l}" href="${content.siteUrl + path}" />`)}
+        <meta name="theme-color" content="#f7f5f0" />
+        <link rel="icon" type="image/svg+xml" href="${href('/favicon.svg')}" />
+        ${assets.fonts.map((font) => html`<link rel="preload" href="${href(`/${font}`)}" as="font" type="font/woff2" crossorigin />`)}
+        <link rel="stylesheet" href="${href(`/${assets.css}`)}" />
+        <script>
+          document.documentElement.classList.add('js')
+        </script>
+        <script type="module" src="${href(`/${assets.js}`)}"></script>
+        ${
+          seo.jsonLd &&
+          html`<script type="application/ld+json">
+            ${raw(JSON.stringify(seo.jsonLd).replaceAll('<', '\\u003c'))}
+          </script>`
+        }
+      </head>
+      <body>
+        ${renderElement(DvSiteHeader, { alternate: seo.alternates[other], current: seo.path }, ctx)}
+        <main id="main">${body}</main>
+        ${renderElement(DvSiteFooter, {}, ctx)}
+      </body>
+    </html> `
 }

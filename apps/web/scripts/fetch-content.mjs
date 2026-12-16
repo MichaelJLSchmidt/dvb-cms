@@ -31,7 +31,13 @@ const cleanHtml = (html) =>
 const abs = (url) => (url && url.startsWith('/') ? CMS_URL + url : url) || null
 const image = (m) =>
   m && typeof m === 'object'
-    ? { url: abs(m.sizes?.card?.url || m.url), wide: abs(m.sizes?.wide?.url || m.url), alt: m.alt || '', width: m.width, height: m.height }
+    ? {
+        url: abs(m.sizes?.card?.url || m.url),
+        wide: abs(m.sizes?.wide?.url || m.url),
+        alt: m.alt || '',
+        width: m.width,
+        height: m.height,
+      }
     : null
 
 /** Applies cleanHtml to every *Html field and image() to every upload, recursively. */
@@ -60,32 +66,69 @@ const fetchLocale = async (locale) => {
   ].join('&')
   const [pages, jobs, team, branches, site] = await Promise.all([
     get(`pages?${q}&depth=2&where[_status][equals]=published`),
-    get(`jobs?${q}&depth=1&sort=-createdAt&where[_status][equals]=published&where[or][0][expiresAt][exists]=false&where[or][1][expiresAt][greater_than]=${now}`),
+    get(
+      `jobs?${q}&depth=1&sort=-createdAt&where[_status][equals]=published&where[or][0][expiresAt][exists]=false&where[or][1][expiresAt][greater_than]=${now}`,
+    ),
     get(`team-members?${q}&depth=1&sort=name&${teamWhere}`),
     get(`branches?${q}&depth=0&sort=order`),
     get(`globals/site?locale=${locale}&fallback-locale=de&depth=0`),
   ])
   return {
-    site: normalize({ claim: site.claim, contact: site.contact, benefits: (site.benefits || []).map((b) => b.text), social: site.social || [] }),
+    site: normalize({
+      claim: site.claim,
+      contact: site.contact,
+      benefits: (site.benefits || []).map((b) => b.text),
+      social: site.social || [],
+    }),
     branches: branches.docs.map((b) => ({ id: b.id, key: b.key, title: b.title })),
     pages: pages.docs.map((p) =>
       normalize({
-        id: p.id, title: p.title, path: p.path || '', showInNav: !!p.showInNav, navOrder: p.navOrder ?? 10,
-        meta: { title: p.meta?.title || null, description: p.meta?.description || null, image: image(p.meta?.image) },
+        id: p.id,
+        title: p.title,
+        path: p.path || '',
+        showInNav: !!p.showInNav,
+        navOrder: p.navOrder ?? 10,
+        meta: {
+          title: p.meta?.title || null,
+          description: p.meta?.description || null,
+          image: image(p.meta?.image),
+        },
         layout: p.layout || [],
       }),
     ),
     jobs: jobs.docs.map((j) =>
       normalize({
-        id: j.id, title: j.title, slug: j.slug, teaser: j.teaser || null, branch: branchRef(j.branch),
-        employmentType: j.employmentType, workloadMin: j.workloadMin ?? null, workloadMax: j.workloadMax ?? null,
-        location: j.location || 'Bern', start: j.start || null, applyUrl: j.applyUrl, expiresAt: j.expiresAt || null,
-        publishedAt: j.createdAt, introHtml: j.introHtml, tasksHtml: j.tasksHtml, profileHtml: j.profileHtml, offerHtml: j.offerHtml,
-        contact: j.contact && typeof j.contact === 'object' ? { name: j.contact.name, function: j.contact.function, email: j.contact.email || null } : null,
+        id: j.id,
+        title: j.title,
+        slug: j.slug,
+        teaser: j.teaser || null,
+        branch: branchRef(j.branch),
+        employmentType: j.employmentType,
+        workloadMin: j.workloadMin ?? null,
+        workloadMax: j.workloadMax ?? null,
+        location: j.location || 'Bern',
+        start: j.start || null,
+        applyUrl: j.applyUrl,
+        expiresAt: j.expiresAt || null,
+        publishedAt: j.createdAt,
+        introHtml: j.introHtml,
+        tasksHtml: j.tasksHtml,
+        profileHtml: j.profileHtml,
+        offerHtml: j.offerHtml,
+        contact:
+          j.contact && typeof j.contact === 'object'
+            ? { name: j.contact.name, function: j.contact.function, email: j.contact.email || null }
+            : null,
         shareImage: image(j.shareImage),
       }),
     ),
-    team: team.docs.map((m) => ({ id: m.id, name: m.name, function: m.function, branch: branchRef(m.branch)?.key ?? null, photo: image(m.photo) })),
+    team: team.docs.map((m) => ({
+      id: m.id,
+      name: m.name,
+      function: m.function,
+      branch: branchRef(m.branch)?.key ?? null,
+      photo: image(m.photo),
+    })),
   }
 }
 
@@ -97,9 +140,13 @@ try {
   const locales = {}
   for (const l of LOCALES) locales[l] = await fetchLocale(l)
   content = { generatedAt: new Date().toISOString(), source: CMS_URL, locales }
-  console.log(`Content from ${CMS_URL}: ${LOCALES.map((l) => `${l} ${locales[l].pages.length} pages / ${locales[l].jobs.length} jobs`).join(', ')}`)
+  console.log(
+    `Content from ${CMS_URL}: ${LOCALES.map((l) => `${l} ${locales[l].pages.length} pages / ${locales[l].jobs.length} jobs`).join(', ')}`,
+  )
 } catch (error) {
   content = snapshot()
-  console.warn(`CMS not reachable (${error.message}): using the committed snapshot from ${content.generatedAt}`)
+  console.warn(
+    `CMS not reachable (${error.message}): using the committed snapshot from ${content.generatedAt}`,
+  )
 }
 writeFileSync(OUT, JSON.stringify({ ...content, siteUrl: SITE_URL }, null, 1))

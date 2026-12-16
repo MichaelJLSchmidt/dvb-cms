@@ -20,13 +20,12 @@ export class DvFeature extends DvElement {
   /** @param {Record<string, any>} props @param {import('./dv-element.js').RenderContext} ctx */
   static render({ eyebrow, heading, text, link, art }, ctx) {
     return html`<div class="wrap">
-      <div class="copy"${reveal()}>
+      <div class="copy" ${reveal()}>
         ${eyebrow && html`<p class="label">${eyebrow}</p>`}
         <h2>${beats(heading)}</h2>
-        ${text && html`<p class="lead">${text}</p>`}
-        ${button(link, 'line')}
+        ${text && html`<p class="lead">${text}</p>`} ${button(link, 'line')}
       </div>
-      <div class="stage"${reveal(150)}>${renderElement(DvLineArt, { kind: art || 'wave' }, ctx)}</div>
+      <div class="stage" ${reveal(150)}>${renderElement(DvLineArt, { kind: art || 'wave' }, ctx)}</div>
     </div>`
   }
 }

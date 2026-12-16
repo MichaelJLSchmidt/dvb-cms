@@ -28,9 +28,11 @@ export class DvTeamGrid extends DvElement {
         ${team.map(
           (m, i) => html`<li${attrs({ 'data-branch': m.branch, style: `--i:${Math.min(i, 12)}` })}>
             <div class="ph">
-              ${m.photo
-                ? html`<img${attrs({ src: m.photo.url, alt: m.photo.alt || m.name, loading: 'lazy', decoding: 'async' })} />`
-                : html`<span aria-hidden="true">${initials(m.name)}</span>`}
+              ${
+                m.photo
+                  ? html`<img${attrs({ src: m.photo.url, alt: m.photo.alt || m.name, loading: 'lazy', decoding: 'async' })} />`
+                  : html`<span aria-hidden="true">${initials(m.name)}</span>`
+              }
             </div>
             <b>${m.name}</b>
             <span class="fn">${m.function}</span>

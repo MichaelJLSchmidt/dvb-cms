@@ -11,7 +11,7 @@ export class DvText extends DvElement {
   static render({ heading, bodyHtml }) {
     return html`<div class="wrap${heading ? ' split' : ''}">
       ${heading && html`<h2${reveal()}>${beats(heading)}</h2>`}
-      <div class="prose"${reveal(120)}>${raw(bodyHtml)}</div>
+      <div class="prose" ${reveal(120)}>${raw(bodyHtml)}</div>
     </div>`
   }
 }

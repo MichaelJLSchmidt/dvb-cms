@@ -1,6 +1,7 @@
 // @ts-check
 import { beats } from '../lib/beats.js'
 import { attrs, html, reveal } from '../lib/html.js'
+import { roll } from '../lib/roll.js'
 import { link } from '../lib/url.js'
 
 /** Shared markup pieces of the blocks. */
@@ -11,9 +12,8 @@ import { link } from '../lib/url.js'
  */
 export const sectionHead = ({ eyebrow, heading, lead }) =>
   (eyebrow || heading || lead) &&
-  html`<header class="section-head"${reveal()}>
-    ${eyebrow && html`<p class="label">${eyebrow}</p>`}
-    ${heading && html`<h2>${beats(heading)}</h2>`}
+  html`<header class="section-head" ${reveal()}>
+    ${eyebrow && html`<p class="label">${eyebrow}</p>`} ${heading && html`<h2>${beats(heading)}</h2>`}
     ${lead && html`<p class="lead">${lead}</p>`}
   </header>`
 
@@ -24,7 +24,10 @@ export const sectionHead = ({ eyebrow, heading, lead }) =>
  */
 export const button = (target, style = '') =>
   target?.label &&
-  html`<a class="btn${style ? ` ${style}` : ''}"${attrs(link(target.href))}>${target.label} <span class="ar" aria-hidden="true">→</span></a>`
+  html`<a class="btn${style ? ` ${style}` : ''}" ${attrs(link(target.href))}
+    >${roll(target.label)} <span class="ar" aria-hidden="true">→</span></a
+  >`
 
 /** «Mehr erfahren →» @param {string} label */
-export const more = (label) => html`<span class="more">${label} <span class="ar" aria-hidden="true">→</span></span>`
+export const more = (label) =>
+  html`<span class="more">${label} <span class="ar" aria-hidden="true">→</span></span>`

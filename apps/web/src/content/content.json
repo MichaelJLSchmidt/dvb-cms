@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T11:02:53.274Z",
+ "generatedAt": "2026-12-16T12:15:41.387Z",
  "source": "http://localhost:3000",
  "locales": {
   "de": {
@@ -101,7 +101,8 @@
        "secondary": {
         "label": null,
         "href": null
-       }
+       },
+       "tags": null
       },
       {
        "id": "6b226f79db7f3109f5e374e6",
@@ -162,7 +163,8 @@
        "secondary": {
         "label": null,
         "href": null
-       }
+       },
+       "tags": null
       },
       {
        "id": "6b226f79db7f3109f5e374e2",
@@ -204,7 +206,7 @@
      },
      "layout": [
       {
-       "id": "6b226fd91898400b6f8285de",
+       "id": "6b228098643cb1035b341d70",
        "variant": "dawn",
        "anchor": null,
        "blockName": null,
@@ -219,40 +221,41 @@
        "secondary": {
         "label": "Offene Stellen",
         "href": "/de/karriere/jobs"
-       }
+       },
+       "tags": "Bern, ISO 27001, 200+ Mitarbeitende, E-Government, KI"
       },
       {
-       "id": "6b226fd91898400b6f8285e5",
+       "id": "6b228098643cb1035b341d77",
        "anchor": null,
        "blockName": null,
        "items": [
         {
-         "id": "6b226fd91898400b6f8285df",
+         "id": "6b228098643cb1035b341d71",
          "name": "Kanton Bern",
          "logo": null
         },
         {
-         "id": "6b226fd91898400b6f8285e0",
+         "id": "6b228098643cb1035b341d72",
          "name": "Stadt Bern",
          "logo": null
         },
         {
-         "id": "6b226fd91898400b6f8285e1",
+         "id": "6b228098643cb1035b341d73",
          "name": "Stadt Luzern",
          "logo": null
         },
         {
-         "id": "6b226fd91898400b6f8285e2",
+         "id": "6b228098643cb1035b341d74",
          "name": "Kanton Appenzell Ausserrhoden",
          "logo": null
         },
         {
-         "id": "6b226fd91898400b6f8285e3",
+         "id": "6b228098643cb1035b341d75",
          "name": "Ausgleichskasse des Kantons Bern",
          "logo": null
         },
         {
-         "id": "6b226fd91898400b6f8285e4",
+         "id": "6b228098643cb1035b341d76",
          "name": "WORKCONTROL Suisse AG",
          "logo": null
         }
@@ -261,27 +264,27 @@
        "heading": "Vertrauen auf DV Bern"
       },
       {
-       "id": "6b226fd91898400b6f8285ea",
+       "id": "6b228098643cb1035b341d7c",
        "anchor": null,
        "blockName": null,
        "items": [
         {
-         "id": "6b226fd91898400b6f8285e6",
+         "id": "6b228098643cb1035b341d78",
          "value": "49",
          "label": "Jahre Digital Value"
         },
         {
-         "id": "6b226fd91898400b6f8285e7",
+         "id": "6b228098643cb1035b341d79",
          "value": "200+",
          "label": "Mitarbeitende"
         },
         {
-         "id": "6b226fd91898400b6f8285e8",
+         "id": "6b228098643cb1035b341d7a",
          "value": "ISO 27001",
          "label": "zertifizierte IT-Services"
         },
         {
-         "id": "6b226fd91898400b6f8285e9",
+         "id": "6b228098643cb1035b341d7b",
          "value": "3",
          "label": "Bereiche aus einer Hand"
         }
@@ -289,12 +292,12 @@
        "blockType": "stats"
       },
       {
-       "id": "6b226fd91898400b6f8285ee",
+       "id": "6b228098643cb1035b341d80",
        "anchor": null,
        "blockName": null,
        "cards": [
         {
-         "id": "6b226fd91898400b6f8285eb",
+         "id": "6b228098643cb1035b341d7d",
          "art": "rings",
          "image": null,
          "title": "Digital Consulting",
@@ -302,7 +305,7 @@
          "href": "https://www.dvbern.ch/de/digital-consulting"
         },
         {
-         "id": "6b226fd91898400b6f8285ec",
+         "id": "6b228098643cb1035b341d7e",
          "art": "bars",
          "image": null,
          "title": "Softwareentwicklung",
@@ -310,7 +313,7 @@
          "href": "https://www.dvbern.ch/de/softwareentwicklung"
         },
         {
-         "id": "6b226fd91898400b6f8285ed",
+         "id": "6b228098643cb1035b341d7f",
          "art": "nodes",
          "image": null,
          "title": "IT-Services",
@@ -324,7 +327,42 @@
        "lead": "Von der Strategie über die Software bis zum Betrieb: alles aus einer Hand, unabhängig und massgeschneidert."
       },
       {
-       "id": "6b226fd91898400b6f8285ef",
+       "id": "6b228098643cb1035b341d85",
+       "anchor": null,
+       "blockName": null,
+       "steps": [
+        {
+         "id": "6b228098643cb1035b341d81",
+         "title": "Verstehen",
+         "text": "Wir klären mit Ihnen Ziele, Abläufe und Rahmenbedingungen.",
+         "nodes": "Ziele, Prozesse, Gesetz"
+        },
+        {
+         "id": "6b228098643cb1035b341d82",
+         "title": "Entwickeln",
+         "text": "Unsere Teams bauen Software, die sich in Ihre Landschaft fügt.",
+         "nodes": "Fachanwendung, Schnittstellen, Daten"
+        },
+        {
+         "id": "6b228098643cb1035b341d83",
+         "title": "Betreiben",
+         "text": "Wir betreiben Ihre Systeme sicher, ISO 27001 zertifiziert, in der Schweiz.",
+         "nodes": "Hosting, Sicherheit, Support"
+        },
+        {
+         "id": "6b228098643cb1035b341d84",
+         "title": "Weiterdenken",
+         "text": "Mit KI und neuen Ideen entwickeln wir Ihre Lösungen gemeinsam weiter.",
+         "nodes": "KI, Automatisierung, Analyse"
+        }
+       ],
+       "blockType": "story",
+       "eyebrow": "Vorgehen",
+       "heading": "Vom Bedarf zum Betrieb. Mit einem Partner.",
+       "lead": "Wir begleiten Vorhaben von der ersten Frage bis zum sicheren Betrieb, mit denselben Menschen über alle Phasen."
+      },
+      {
+       "id": "6b228098643cb1035b341d86",
        "art": "wave",
        "tone": "dark",
        "flip": null,
@@ -340,36 +378,36 @@
        }
       },
       {
-       "id": "6b226fd91898400b6f8285f5",
+       "id": "6b228098643cb1035b341d8c",
        "anchor": null,
        "blockName": null,
        "items": [
         {
-         "id": "6b226fd91898400b6f8285f0",
+         "id": "6b228098643cb1035b341d87",
          "art": "nodes",
          "title": "Kantone & Gemeinden",
          "text": "Steuerveranlagung, Handelsregister und Betreuungsgutscheine: Fachlösungen, auf die sich Verwaltungen seit Jahren verlassen."
         },
         {
-         "id": "6b226fd91898400b6f8285f1",
+         "id": "6b228098643cb1035b341d88",
          "art": "wave",
          "title": "Sozialversicherungen",
          "text": "Berechnung und Auszahlung von AHV- und IV-Leistungen der 1. Säule für Ausgleichskassen."
         },
         {
-         "id": "6b226fd91898400b6f8285f2",
+         "id": "6b228098643cb1035b341d89",
          "art": "rings",
          "title": "Bildung & Betreuung",
          "text": "kiBon für Betreuungsgutscheine, kiBon Stip für Stipendien, eSAD für schulärztliche Dossiers und kitAdmin für Kitas."
         },
         {
-         "id": "6b226fd91898400b6f8285f3",
+         "id": "6b228098643cb1035b341d8a",
          "art": "steps",
          "title": "Bau & Beschaffung",
          "text": "DAHochbau für Bauvergaben und DecisionAdvisor für Ausschreibungen, inklusive Mini-Tender."
         },
         {
-         "id": "6b226fd91898400b6f8285f4",
+         "id": "6b228098643cb1035b341d8b",
          "art": "bars",
          "title": "Unternehmen",
          "text": "IT-Services vom Arbeitsplatz bis in die Cloud, Vertragsmanagement mit ConTracker und KI im Kundenservice."
@@ -381,7 +419,7 @@
        "lead": "Viele unserer Fachlösungen laufen seit Jahren bei Kantonen, Gemeinden und Sozialversicherungen."
       },
       {
-       "id": "6b226fd91898400b6f8285f6",
+       "id": "6b228098643cb1035b341d8d",
        "anchor": null,
        "blockName": null,
        "blockType": "jobTeaser",
@@ -393,27 +431,27 @@
        }
       },
       {
-       "id": "6b226fd91898400b6f8285fb",
+       "id": "6b228098643cb1035b341d92",
        "anchor": null,
        "blockName": null,
        "items": [
         {
-         "id": "6b226fd91898400b6f8285f7",
+         "id": "6b228098643cb1035b341d8e",
          "question": "Arbeitet DV Bern nur für die öffentliche Hand?",
          "answer": "Nein. Viele unserer Fachlösungen laufen bei Kantonen, Gemeinden und Ausgleichskassen. Unsere IT-Services und unsere Beratung nutzen aber ebenso Unternehmen und Organisationen jeder Grösse."
         },
         {
-         "id": "6b226fd91898400b6f8285f8",
+         "id": "6b228098643cb1035b341d8f",
          "question": "Wie sicher sind die IT-Services?",
          "answer": "Unsere IT-Services sind nach ISO 27001 zertifiziert. Je nach Anforderungen an Datenschutz und Verfügbarkeit betreiben wir Ihre Lösungen in unserer Private Cloud oder in der Public Cloud."
         },
         {
-         "id": "6b226fd91898400b6f8285f9",
+         "id": "6b228098643cb1035b341d90",
          "question": "Wie erreiche ich den Support?",
          "answer": "Telefonisch unter +41 31 378 24 26 oder über unser Support-Portal. Wählen Sie Ihr Produkt aus und los geht’s."
         },
         {
-         "id": "6b226fd91898400b6f8285fa",
+         "id": "6b228098643cb1035b341d91",
          "question": "Kann ich mich spontan bewerben?",
          "answer": "Ja. Wenn keine passende Stelle ausgeschrieben ist, freuen wir uns über deine Spontanbewerbung."
         }
@@ -423,7 +461,7 @@
        "heading": "Fragen. Kurz beantwortet."
       },
       {
-       "id": "6b226fd91898400b6f8285fc",
+       "id": "6b228098643cb1035b341d93",
        "anchor": null,
        "blockName": null,
        "blockType": "cta",
@@ -889,7 +927,8 @@
        "secondary": {
         "label": null,
         "href": null
-       }
+       },
+       "tags": null
       },
       {
        "id": "6b226f79db7f3109f5e374e6",
@@ -950,7 +989,8 @@
        "secondary": {
         "label": null,
         "href": null
-       }
+       },
+       "tags": null
       },
       {
        "id": "6b226f79db7f3109f5e374e2",
@@ -992,7 +1032,7 @@
      },
      "layout": [
       {
-       "id": "6b226fd91898400b6f8285de",
+       "id": "6b228098643cb1035b341d70",
        "variant": "dawn",
        "anchor": null,
        "blockName": null,
@@ -1007,40 +1047,41 @@
        "secondary": {
         "label": "Postes vacants",
         "href": "/fr/carriere/postes-vacants"
-       }
+       },
+       "tags": "Berne, ISO 27001, 200+ collaborateurs, Cyberadministration, IA"
       },
       {
-       "id": "6b226fd91898400b6f8285e5",
+       "id": "6b228098643cb1035b341d77",
        "anchor": null,
        "blockName": null,
        "items": [
         {
-         "id": "6b226fd91898400b6f8285df",
+         "id": "6b228098643cb1035b341d71",
          "name": "Kanton Bern",
          "logo": null
         },
         {
-         "id": "6b226fd91898400b6f8285e0",
+         "id": "6b228098643cb1035b341d72",
          "name": "Stadt Bern",
          "logo": null
         },
         {
-         "id": "6b226fd91898400b6f8285e1",
+         "id": "6b228098643cb1035b341d73",
          "name": "Stadt Luzern",
          "logo": null
         },
         {
-         "id": "6b226fd91898400b6f8285e2",
+         "id": "6b228098643cb1035b341d74",
          "name": "Kanton Appenzell Ausserrhoden",
          "logo": null
         },
         {
-         "id": "6b226fd91898400b6f8285e3",
+         "id": "6b228098643cb1035b341d75",
          "name": "Ausgleichskasse des Kantons Bern",
          "logo": null
         },
         {
-         "id": "6b226fd91898400b6f8285e4",
+         "id": "6b228098643cb1035b341d76",
          "name": "WORKCONTROL Suisse AG",
          "logo": null
         }
@@ -1049,27 +1090,27 @@
        "heading": "Ils font confiance à DV Bern"
       },
       {
-       "id": "6b226fd91898400b6f8285ea",
+       "id": "6b228098643cb1035b341d7c",
        "anchor": null,
        "blockName": null,
        "items": [
         {
-         "id": "6b226fd91898400b6f8285e6",
+         "id": "6b228098643cb1035b341d78",
          "value": "49",
          "label": "ans de Digital Value"
         },
         {
-         "id": "6b226fd91898400b6f8285e7",
+         "id": "6b228098643cb1035b341d79",
          "value": "200+",
          "label": "collaboratrices et collaborateurs"
         },
         {
-         "id": "6b226fd91898400b6f8285e8",
+         "id": "6b228098643cb1035b341d7a",
          "value": "ISO 27001",
          "label": "services IT certifiés"
         },
         {
-         "id": "6b226fd91898400b6f8285e9",
+         "id": "6b228098643cb1035b341d7b",
          "value": "3",
          "label": "domaines, un seul interlocuteur"
         }
@@ -1077,12 +1118,12 @@
        "blockType": "stats"
       },
       {
-       "id": "6b226fd91898400b6f8285ee",
+       "id": "6b228098643cb1035b341d80",
        "anchor": null,
        "blockName": null,
        "cards": [
         {
-         "id": "6b226fd91898400b6f8285eb",
+         "id": "6b228098643cb1035b341d7d",
          "art": "rings",
          "image": null,
          "title": "Digital Consulting",
@@ -1090,7 +1131,7 @@
          "href": "https://www.dvbern.ch/fr/consulting-numerique"
         },
         {
-         "id": "6b226fd91898400b6f8285ec",
+         "id": "6b228098643cb1035b341d7e",
          "art": "bars",
          "image": null,
          "title": "Développement logiciel",
@@ -1098,7 +1139,7 @@
          "href": "https://www.dvbern.ch/fr/developpement-logiciel"
         },
         {
-         "id": "6b226fd91898400b6f8285ed",
+         "id": "6b228098643cb1035b341d7f",
          "art": "nodes",
          "image": null,
          "title": "Services IT",
@@ -1112,7 +1153,42 @@
        "lead": "De la stratégie au logiciel jusqu’à l’exploitation : tout d’une seule main, indépendant et sur mesure."
       },
       {
-       "id": "6b226fd91898400b6f8285ef",
+       "id": "6b228098643cb1035b341d85",
+       "anchor": null,
+       "blockName": null,
+       "steps": [
+        {
+         "id": "6b228098643cb1035b341d81",
+         "title": "Comprendre",
+         "text": "Nous clarifions avec vous objectifs, processus et cadre.",
+         "nodes": "Objectifs, Processus, Loi"
+        },
+        {
+         "id": "6b228098643cb1035b341d82",
+         "title": "Développer",
+         "text": "Nos équipes créent des logiciels qui s’intègrent à votre environnement.",
+         "nodes": "Application, Interfaces, Données"
+        },
+        {
+         "id": "6b228098643cb1035b341d83",
+         "title": "Exploiter",
+         "text": "Nous exploitons vos systèmes en toute sécurité, certifiés ISO 27001, en Suisse.",
+         "nodes": "Hébergement, Sécurité, Support"
+        },
+        {
+         "id": "6b228098643cb1035b341d84",
+         "title": "Aller plus loin",
+         "text": "Avec l’IA et de nouvelles idées, nous faisons évoluer vos solutions ensemble.",
+         "nodes": "IA, Automatisation, Analyse"
+        }
+       ],
+       "blockType": "story",
+       "eyebrow": "Démarche",
+       "heading": "Du besoin à l’exploitation. Avec un seul partenaire.",
+       "lead": "Nous accompagnons vos projets de la première question jusqu’à l’exploitation sécurisée, avec les mêmes personnes à chaque étape."
+      },
+      {
+       "id": "6b228098643cb1035b341d86",
        "art": "wave",
        "tone": "dark",
        "flip": null,
@@ -1128,36 +1204,36 @@
        }
       },
       {
-       "id": "6b226fd91898400b6f8285f5",
+       "id": "6b228098643cb1035b341d8c",
        "anchor": null,
        "blockName": null,
        "items": [
         {
-         "id": "6b226fd91898400b6f8285f0",
+         "id": "6b228098643cb1035b341d87",
          "art": "nodes",
          "title": "Cantons et communes",
          "text": "Taxation fiscale, registre du commerce et bons de garde : des solutions métier sur lesquelles les administrations s’appuient depuis des années."
         },
         {
-         "id": "6b226fd91898400b6f8285f1",
+         "id": "6b228098643cb1035b341d88",
          "art": "wave",
          "title": "Assurances sociales",
          "text": "Calcul et versement des prestations AVS et AI du 1er pilier pour les caisses de compensation."
         },
         {
-         "id": "6b226fd91898400b6f8285f2",
+         "id": "6b228098643cb1035b341d89",
          "art": "rings",
          "title": "Formation et accueil",
          "text": "kiBon pour les bons de garde, kiBon Stip pour les bourses, eSAD pour les dossiers médicaux scolaires et kitAdmin pour les crèches."
         },
         {
-         "id": "6b226fd91898400b6f8285f3",
+         "id": "6b228098643cb1035b341d8a",
          "art": "steps",
          "title": "Construction et marchés publics",
          "text": "DAHochbau pour l’adjudication de travaux et DecisionAdvisor pour les appels d’offres, y compris les mini-tenders."
         },
         {
-         "id": "6b226fd91898400b6f8285f4",
+         "id": "6b228098643cb1035b341d8b",
          "art": "bars",
          "title": "Entreprises",
          "text": "Services IT du poste de travail au cloud, gestion des contrats avec ConTracker et IA dans le service client."
@@ -1169,7 +1245,7 @@
        "lead": "Bon nombre de nos solutions métier tournent depuis des années auprès de cantons, de communes et d’assurances sociales."
       },
       {
-       "id": "6b226fd91898400b6f8285f6",
+       "id": "6b228098643cb1035b341d8d",
        "anchor": null,
        "blockName": null,
        "blockType": "jobTeaser",
@@ -1181,27 +1257,27 @@
        }
       },
       {
-       "id": "6b226fd91898400b6f8285fb",
+       "id": "6b228098643cb1035b341d92",
        "anchor": null,
        "blockName": null,
        "items": [
         {
-         "id": "6b226fd91898400b6f8285f7",
+         "id": "6b228098643cb1035b341d8e",
          "question": "DV Bern travaille-t-elle uniquement pour le secteur public ?",
          "answer": "Non. Beaucoup de nos solutions métier tournent auprès de cantons, de communes et de caisses de compensation. Mais nos services IT et notre conseil s’adressent tout autant aux entreprises et organisations de toute taille."
         },
         {
-         "id": "6b226fd91898400b6f8285f8",
+         "id": "6b228098643cb1035b341d8f",
          "question": "Quel est le niveau de sécurité des services IT ?",
          "answer": "Nos services IT sont certifiés ISO 27001. Selon vos exigences en matière de protection des données et de disponibilité, nous exploitons vos solutions dans notre cloud privé ou dans le cloud public."
         },
         {
-         "id": "6b226fd91898400b6f8285f9",
+         "id": "6b228098643cb1035b341d90",
          "question": "Comment joindre le support ?",
          "answer": "Par téléphone au +41 31 378 24 26 ou via notre portail de support. Choisissez votre produit et c’est parti."
         },
         {
-         "id": "6b226fd91898400b6f8285fa",
+         "id": "6b228098643cb1035b341d91",
          "question": "Puis-je envoyer une candidature spontanée ?",
          "answer": "Oui. Si aucun poste ne correspond, nous nous réjouissons de recevoir ta candidature spontanée."
         }
@@ -1211,7 +1287,7 @@
        "heading": "Questions. Réponses courtes."
       },
       {
-       "id": "6b226fd91898400b6f8285fc",
+       "id": "6b228098643cb1035b341d93",
        "anchor": null,
        "blockName": null,
        "blockType": "cta",

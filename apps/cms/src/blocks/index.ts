@@ -75,6 +75,13 @@ export const Hero = block('hero', 'Einstieg (Hero)', [
   link('primary', 'Hauptbutton'),
   link('secondary', 'Zweiter Button'),
   {
+    name: 'tags',
+    label: 'Etiketten im Bild',
+    type: 'text',
+    localized: true,
+    admin: { description: 'Bis zu fünf kurze Begriffe, durch Komma getrennt, z. B. «Bern, ISO 27001, KI». Nur bei Bernstein und Nacht.' },
+  },
+  {
     name: 'variant',
     label: 'Darstellung',
     type: 'select',
@@ -243,6 +250,35 @@ export const Numbered = block('numbered', 'Nummerierte Liste', [
   },
 ])
 
+export const Story = block(
+  'story',
+  'Scroll-Geschichte (dunkel)',
+  [
+    eyebrow,
+    heading(true),
+    { name: 'lead', label: 'Lead', type: 'textarea', localized: true },
+    {
+      name: 'steps',
+      label: 'Schritte',
+      type: 'array',
+      minRows: 2,
+      maxRows: 4,
+      fields: [
+        { name: 'title', label: 'Titel', type: 'text', required: true, localized: true },
+        { name: 'text', label: 'Text', type: 'textarea', localized: true },
+        {
+          name: 'nodes',
+          label: 'Begriffe in der Grafik',
+          type: 'text',
+          localized: true,
+          admin: { description: 'Zwei oder drei Begriffe, durch Komma getrennt. Sie erscheinen als Punkte im Netz.' },
+        },
+      ],
+    },
+  ],
+  'Beim Scrollen bleibt die Grafik stehen und baut sich Schritt für Schritt auf.',
+)
+
 export const pageBlocks: Block[] = [
-  Hero, Text, MediaBlock, Stats, Logos, CardGrid, Feature, Numbered, Reference, JobList, JobTeaser, TeamGrid, Faq, Contact, Cta,
+  Hero, Text, MediaBlock, Stats, Logos, CardGrid, Feature, Story, Numbered, Reference, JobList, JobTeaser, TeamGrid, Faq, Contact, Cta,
 ]

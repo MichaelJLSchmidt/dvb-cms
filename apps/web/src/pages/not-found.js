@@ -3,6 +3,7 @@ import { renderElement } from '../components/dv-element.js'
 import { DvGlow } from '../components/dv-glow.js'
 import { html } from '../lib/html.js'
 import { t } from '../lib/i18n.js'
+import { roll } from '../lib/roll.js'
 import { href } from '../lib/url.js'
 import { document } from './document.js'
 
@@ -16,7 +17,9 @@ export const notFoundPage = (ctx) => {
       <div class="in">
         <p class="label">404</p>
         <h1>${s.notFound}</h1>
-        <a class="btn" href="${href(`/${ctx.locale}`)}">${s.home} <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn" href="${href(`/${ctx.locale}`)}"
+          >${roll(s.home)} <span class="ar" aria-hidden="true">→</span></a
+        >
       </div>
     </section>`,
   })

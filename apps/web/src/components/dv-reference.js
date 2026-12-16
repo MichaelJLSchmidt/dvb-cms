@@ -9,13 +9,15 @@ export class DvReference extends DvElement {
   /** @param {Record<string, any>} props */
   static render({ customer, logo, quote, author, bodyHtml }) {
     return html`<div class="wrap">
-      ${logo ? html`<img${attrs({ src: logo.url, alt: logo.alt || customer, loading: 'lazy' })}${reveal()} />` : html`<p class="label"${reveal()}>${customer}</p>`}
-      ${quote &&
-      html`<blockquote${reveal(100)}>
+      ${logo ? html`<img${attrs({ src: logo.url, alt: logo.alt || customer, loading: 'lazy' })}${reveal()} />` : html`<p class="label" ${reveal()}>${customer}</p>`}
+      ${
+        quote &&
+        html`<blockquote${reveal(100)}>
         <p>«${quote}»</p>
         ${author && html`<footer>${author}</footer>`}
-      </blockquote>`}
-      ${bodyHtml && html`<div class="prose"${reveal(200)}>${raw(bodyHtml)}</div>`}
+      </blockquote>`
+      }
+      ${bodyHtml && html`<div class="prose" ${reveal(200)}>${raw(bodyHtml)}</div>`}
     </div>`
   }
 }

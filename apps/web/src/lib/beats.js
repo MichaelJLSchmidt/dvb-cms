@@ -26,6 +26,8 @@ export const beats = (text, { rise = false } = {}) => {
   let i = 0
   /** @param {string} part @param {boolean} muted */
   const rising = (part, muted) =>
-    words(part).map((w) => html`<span class="w${muted ? ' beat' : ''}"><span style="--i:${i++}">${w}</span></span> `)
+    words(part).map(
+      (w) => html`<span class="w${muted ? ' beat' : ''}"><span style="--i:${i++}">${w}</span></span> `,
+    )
   return html`${first && rising(first, true)}${rising(second, false)}`
 }

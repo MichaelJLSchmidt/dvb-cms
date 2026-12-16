@@ -1,6 +1,7 @@
 // @ts-check
 import { attrs, html } from '../lib/html.js'
 import { t } from '../lib/i18n.js'
+import { roll } from '../lib/roll.js'
 import { href, link } from '../lib/url.js'
 import { DvClock } from './dv-clock.js'
 import { DvElement, define, renderElement } from './dv-element.js'
@@ -32,8 +33,8 @@ export class DvSiteFooter extends DvElement {
           ${email && html`<a class="ln" href="mailto:${email}">${email}</a>`}
         </p>
         <nav aria-label="${s.footerNav}">
-          ${content.nav(locale).map((p) => html`<a class="ln" href="${href(content.pageUrl(locale, p))}">${p.title}</a>`)}
-          ${site.social.map((x) => html`<a class="ln"${attrs(link(x.href))}>${x.label}</a>`)}
+          ${content.nav(locale).map((p) => html`<a class="nl" href="${href(content.pageUrl(locale, p))}">${roll(p.title)}</a>`)}
+          ${site.social.map((x) => html`<a class="nl" ${attrs(link(x.href))}>${roll(x.label)}</a>`)}
         </nav>
         <ul class="seals">
           <li>ISO 27001</li>

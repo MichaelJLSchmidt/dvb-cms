@@ -55,7 +55,11 @@ export class Content {
     return Object.fromEntries(
       LOCALES.map((l) => [
         l,
-        l === locale ? (ref.page ? this.pageUrl(l, ref.page) : this.jobUrl(l, /** @type {Job} */ (ref.job))) : this.translationUrl(l, ref),
+        l === locale
+          ? ref.page
+            ? this.pageUrl(l, ref.page)
+            : this.jobUrl(l, /** @type {Job} */ (ref.job))
+          : this.translationUrl(l, ref),
       ]),
     )
   }

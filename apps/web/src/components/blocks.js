@@ -14,6 +14,7 @@ import { DvMedia } from './dv-media.js'
 import { DvNumbered } from './dv-numbered.js'
 import { DvReference } from './dv-reference.js'
 import { DvStats } from './dv-stats.js'
+import { DvStory } from './dv-story.js'
 import { DvTeamGrid } from './dv-team-grid.js'
 import { DvText } from './dv-text.js'
 
@@ -26,6 +27,7 @@ export const BLOCKS = {
   logos: DvLogos,
   cardGrid: DvCardGrid,
   feature: DvFeature,
+  story: DvStory,
   numbered: DvNumbered,
   reference: DvReference,
   jobList: DvJobList,

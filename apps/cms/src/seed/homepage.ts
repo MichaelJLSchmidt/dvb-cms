@@ -15,6 +15,7 @@ export const homeDe = [
     lead: 'Wir beraten, entwickeln und betreiben, seit fast 50 Jahren aus Bern. Für Verwaltungen, Sozialversicherungen und Unternehmen, die digital vorankommen wollen.',
     primary: { label: 'Kontakt aufnehmen', href: '/de/kontakt' },
     secondary: { label: 'Offene Stellen', href: '/de/karriere/jobs' },
+    tags: 'Bern, ISO 27001, 200+ Mitarbeitende, E-Government, KI',
     variant: 'dawn',
   },
   {
@@ -62,6 +63,18 @@ export const homeDe = [
         href: `${SERVICES}/de/it-services`,
         art: 'nodes',
       },
+    ],
+  },
+  {
+    blockType: 'story',
+    eyebrow: 'Vorgehen',
+    heading: 'Vom Bedarf zum Betrieb. Mit einem Partner.',
+    lead: 'Wir begleiten Vorhaben von der ersten Frage bis zum sicheren Betrieb, mit denselben Menschen über alle Phasen.',
+    steps: [
+      { title: 'Verstehen', text: 'Wir klären mit Ihnen Ziele, Abläufe und Rahmenbedingungen.', nodes: 'Ziele, Prozesse, Gesetz' },
+      { title: 'Entwickeln', text: 'Unsere Teams bauen Software, die sich in Ihre Landschaft fügt.', nodes: 'Fachanwendung, Schnittstellen, Daten' },
+      { title: 'Betreiben', text: 'Wir betreiben Ihre Systeme sicher, ISO 27001 zertifiziert, in der Schweiz.', nodes: 'Hosting, Sicherheit, Support' },
+      { title: 'Weiterdenken', text: 'Mit KI und neuen Ideen entwickeln wir Ihre Lösungen gemeinsam weiter.', nodes: 'KI, Automatisierung, Analyse' },
     ],
   },
   {
@@ -144,6 +157,7 @@ export const homeFr = [
     lead: 'Nous conseillons, développons et exploitons, depuis près de 50 ans à Berne. Pour les administrations, les assurances sociales et les entreprises qui veulent avancer dans le numérique.',
     primary: { label: 'Nous contacter', href: '/fr/contact' },
     secondary: { label: 'Postes vacants', href: '/fr/carriere/postes-vacants' },
+    tags: 'Berne, ISO 27001, 200+ collaborateurs, Cyberadministration, IA',
   },
   { heading: 'Ils font confiance à DV Bern' },
   {
@@ -174,6 +188,17 @@ export const homeFr = [
         text: 'Conseil, poste de travail, cloud, support sur site, sécurité et communication. Certifiés ISO 27001, pour que vos processus tournent.',
         href: `${SERVICES}/fr/services-it`,
       },
+    ],
+  },
+  {
+    eyebrow: 'Démarche',
+    heading: 'Du besoin à l’exploitation. Avec un seul partenaire.',
+    lead: 'Nous accompagnons vos projets de la première question jusqu’à l’exploitation sécurisée, avec les mêmes personnes à chaque étape.',
+    steps: [
+      { title: 'Comprendre', text: 'Nous clarifions avec vous objectifs, processus et cadre.', nodes: 'Objectifs, Processus, Loi' },
+      { title: 'Développer', text: 'Nos équipes créent des logiciels qui s’intègrent à votre environnement.', nodes: 'Application, Interfaces, Données' },
+      { title: 'Exploiter', text: 'Nous exploitons vos systèmes en toute sécurité, certifiés ISO 27001, en Suisse.', nodes: 'Hébergement, Sécurité, Support' },
+      { title: 'Aller plus loin', text: 'Avec l’IA et de nouvelles idées, nous faisons évoluer vos solutions ensemble.', nodes: 'IA, Automatisation, Analyse' },
     ],
   },
   {
@@ -254,8 +279,8 @@ export const overlay = (base: Json, localized: Json): Json => {
   return localized ?? base
 }
 
-/** Heading of the home page hero as seeded before v3; only such an untouched page is replaced. */
-const V2_HOME_HEADING = 'Digital Value für ein neues Morgen.'
+/** Hero headings of earlier seeded home pages (v2, v3 before the scroll story); only such an untouched page is replaced. */
+const SEEDED_HEADINGS = ['Digital Value für ein neues Morgen.', 'Digital Value. Für ein neues Morgen.']
 
 /**
  * Brings an existing database to the v3 home page once (runs with every deploy, see index.ts).
@@ -264,8 +289,9 @@ const V2_HOME_HEADING = 'Digital Value für ein neues Morgen.'
 export const upgradeHomePage = async (payload: Payload) => {
   const { docs } = await payload.find({ collection: 'pages', where: { path: { equals: '' } }, locale: 'de', depth: 0, limit: 1 })
   const home = docs[0]
-  const hero = home?.layout?.[0] as { blockType?: string; heading?: string } | undefined
-  if (!home || hero?.heading !== V2_HOME_HEADING) return
+  const layout = (home?.layout ?? []) as { blockType?: string; heading?: string }[]
+  const seeded = SEEDED_HEADINGS.includes(layout[0]?.heading ?? '')
+  if (!home || !seeded || layout.some((block) => block.blockType === 'story')) return
 
   const ctx = { skipTranslate: true }
   const de = await payload.update({ collection: 'pages', id: home.id, locale: 'de', context: ctx, data: { layout: homeDe, _status: 'published' } as never })

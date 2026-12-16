@@ -9,7 +9,7 @@ export class DvMedia extends DvElement {
   /** @param {Record<string, any>} props */
   static render({ image, caption }) {
     if (!image) return ''
-    return html`<figure class="wrap"${reveal()}>
+    return html`<figure class="wrap" ${reveal()}>
       <img${attrs({ src: image.wide, alt: image.alt, width: image.width, height: image.height, loading: 'lazy', decoding: 'async' })} />
       ${caption && html`<figcaption>${caption}</figcaption>`}
     </figure>`

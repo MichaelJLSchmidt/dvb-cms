@@ -33,16 +33,27 @@ dv-site-header nav {
   font-size: 15px;
   font-weight: 500;
 }
-dv-site-header nav .ln {
+dv-site-header .nl {
+  position: relative;
+  text-decoration: none;
   opacity: 0.8;
   transition: opacity var(--t2) var(--out);
 }
-dv-site-header nav .ln:hover,
-dv-site-header nav [aria-current] {
+dv-site-header .nl:hover,
+dv-site-header [aria-current] {
   opacity: 1;
 }
-dv-site-header nav [aria-current] {
-  background-size: 100% 1.5px;
+/* current page: a small amber dot under the link */
+dv-site-header [aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--amber-500);
 }
 dv-site-header .lang {
   font: 500 12.5px/1 var(--mono);

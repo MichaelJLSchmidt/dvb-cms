@@ -9,6 +9,12 @@ dv-glow {
 dv-glow[tone='dark'] {
   background: var(--glow-dark);
 }
+dv-glow[shape='field'] {
+  background: var(--glow-field);
+}
+dv-glow[shape='field'][tone='dark'] {
+  background: var(--glow-field-dark);
+}
 dv-glow canvas {
   display: block;
   width: 100%;
