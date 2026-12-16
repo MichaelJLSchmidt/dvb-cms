@@ -70,16 +70,35 @@ const shader = (gl, type, source) => {
   return s
 }
 
+/** Session key of the picture kept for a kind of glow; pages/document.js uses the same scheme. */
+const glowKey = (/** @type {boolean} */ dark, /** @type {boolean} */ field) =>
+  `dv-glow-${dark ? 'd' : 'l'}${field ? 'f' : 'r'}`
+
+/**
+ * Reads (one argument) or writes a session value; storage may be unavailable.
+ * @param {string} key @param {string} [value] @returns {string | null}
+ */
+const remember = (key, value) => {
+  try {
+    if (value === undefined) return sessionStorage.getItem(key)
+    sessionStorage.setItem(key, value)
+  } catch {}
+  return null
+}
+
 /**
  * Starts the shader on the canvas; returns a stop function, or null without WebGL.
  * @param {HTMLCanvasElement} canvas @param {{ dark: boolean, field: boolean }} look
  */
 const startGlow = (canvas, { dark, field }) => {
+  const key = glowKey(dark, field)
   const gl = canvas.getContext('webgl', {
     alpha: false,
     antialias: false,
     depth: false,
     powerPreference: 'low-power',
+    // keeps the last frame readable, so the page-change snapshot shows the light, not a blank
+    preserveDrawingBuffer: true,
   })
   if (!gl) return null
   const program = /** @type {WebGLProgram} */ (gl.createProgram())
@@ -101,8 +120,11 @@ const startGlow = (canvas, { dark, field }) => {
   gl.uniform1f(u('dark'), dark ? 1 : 0)
   gl.uniform1f(u('field'), field ? 1 : 0)
 
-  const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 }
-  const start = performance.now() - 20_000 * Math.random()
+  const [px, py] = /** @type {number[]} */ (JSON.parse(remember('dv-pointer') ?? '[0.5,0.5]'))
+  const pointer = { x: px, y: py, tx: px, ty: py }
+  // one clock for the whole visit, so the light carries on from page to page instead of restarting
+  const start = Number(remember('dv-glow-t')) || Date.now() - 20_000 * Math.random()
+  remember('dv-glow-t', String(start))
   let frame = 0
   let visible = false
 
@@ -117,7 +139,7 @@ const startGlow = (canvas, { dark, field }) => {
     pointer.x += (pointer.tx - pointer.x) * 0.03
     pointer.y += (pointer.ty - pointer.y) * 0.03
     gl.uniform2f(uRes, canvas.width, canvas.height)
-    gl.uniform1f(uTime, (now - start) / 1000)
+    gl.uniform1f(uTime, (performance.timeOrigin + now - start) / 1000)
     gl.uniform2f(uPointer, pointer.x, pointer.y)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
     canvas.classList.add('on')
@@ -134,15 +156,29 @@ const startGlow = (canvas, { dark, field }) => {
     visible = entry.isIntersecting
     if (visible && !frame) frame = requestAnimationFrame(draw)
   })
+  // before the page changes: keep a small picture of the light for the next page to start from
+  // (pages/document.js puts it behind its canvas until the shader runs)
+  const keep = () => {
+    if (!visible) return
+    const small = document.createElement('canvas')
+    small.width = 160
+    small.height = Math.max(1, Math.round((160 * canvas.height) / canvas.width))
+    small.getContext('2d')?.drawImage(canvas, 0, 0, small.width, small.height)
+    remember(key, small.toDataURL('image/jpeg', 0.85))
+    remember('dv-pointer', JSON.stringify([pointer.tx, pointer.ty]))
+  }
+
   sizes.observe(canvas)
   viewport.observe(canvas)
   addEventListener('pointermove', onPointer, { passive: true })
+  addEventListener('pageswap', keep)
 
   return () => {
     cancelAnimationFrame(frame)
     sizes.disconnect()
     viewport.disconnect()
     removeEventListener('pointermove', onPointer)
+    removeEventListener('pageswap', keep)
     gl.getExtension('WEBGL_lose_context')?.loseContext()
   }
 }

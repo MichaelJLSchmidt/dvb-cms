@@ -13,11 +13,46 @@ import { href } from '../lib/url.js'
  */
 
 /**
- * Runs before the first paint. `js`: motion may hide content until it reveals it (styles/base.css).
- * `vt`: this is not the first page of the visit, so the page arrives calmly with the cross-fade
- * between pages instead of replaying the full entrance (styles/transitions.css).
+ * Runs in the head, before the first paint (inlined as source, so it must stand alone).
+ * - `js`: motion may hide content until it reveals it (styles/base.css).
+ * - `vt`: not the first page of the visit, so the page arrives calmly with the cross-fade
+ *   between pages instead of replaying the full entrance (styles/transitions.css).
+ * - When both pages open with a hero card and the visitor is at the top, the card is the same
+ *   element in the page change: it stays in place while its content cross-fades, so the
+ *   amber light never dips to paper. On «back» (restored scroll) it is left out.
+ * - The light itself starts from a picture of where the previous page's light was.
  */
-const SCRIPT = `{const c=document.documentElement.classList;c.add('js');try{sessionStorage.getItem('dv')?c.add('vt'):sessionStorage.setItem('dv','1')}catch{}}`
+const boot = () => {
+  const root = globalThis.document.documentElement
+  root.classList.add('js')
+  try {
+    if (sessionStorage.getItem('dv')) root.classList.add('vt')
+    else sessionStorage.setItem('dv', '1')
+  } catch {}
+  /** @param {boolean} keep */
+  const name = (keep) => {
+    const card = /** @type {HTMLElement | null} */ (globalThis.document.querySelector('dv-hero .card'))
+    if (card) card.style.viewTransitionName = keep && scrollY < 80 ? 'hero-card' : ''
+  }
+  /** @param {any} e */
+  const kind = (e) => e.activation?.navigationType ?? /** @type {any} */ (globalThis).navigation?.activation?.navigationType
+  // the light starts from the picture the previous page kept (components/dv-glow.js)
+  const light = () => {
+    for (const glow of globalThis.document.querySelectorAll('dv-glow')) {
+      const key = `dv-glow-${glow.getAttribute('tone') === 'dark' ? 'd' : 'l'}${glow.getAttribute('shape') === 'field' ? 'f' : 'r'}`
+      const picture = sessionStorage.getItem(key)
+      if (picture) Object.assign(/** @type {HTMLElement} */ (glow).style, { backgroundImage: `url(${picture})`, backgroundSize: '100% 100%' })
+    }
+  }
+  addEventListener('pageswap', (e) => name(kind(e) !== 'traverse'))
+  addEventListener('pagereveal', () => {
+    name(kind({}) !== 'traverse')
+    try {
+      if (root.classList.contains('vt')) light()
+    } catch {}
+  })
+}
+const SCRIPT = `(${boot})()`
 
 /**
  * The HTML document around a page: SEO head, header, main, footer.
