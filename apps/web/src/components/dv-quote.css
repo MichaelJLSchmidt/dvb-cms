@@ -1,0 +1,54 @@
+dv-quote {
+  display: block;
+  padding: var(--band) var(--gutter);
+}
+dv-quote figure {
+  margin: 0 auto;
+}
+dv-quote blockquote {
+  margin: 0;
+}
+/* large, with an amber opening mark hanging in the margin */
+dv-quote blockquote p {
+  position: relative;
+  max-width: 30ch;
+  margin: 0;
+  font: 500 clamp(28px, 3.8vw, 52px) / 1.12 var(--sans);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+dv-quote blockquote p::before {
+  content: '«';
+  position: absolute;
+  right: 100%;
+  margin-right: 0.12em;
+  color: var(--amber-500);
+}
+dv-quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+dv-quote figcaption img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+dv-quote figcaption > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+dv-quote figcaption span span {
+  font: 500 12.5px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+@media (max-width: 700px) {
+  dv-quote blockquote p::before {
+    position: static;
+  }
+}

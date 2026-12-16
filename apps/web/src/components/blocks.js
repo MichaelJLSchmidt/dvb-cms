@@ -18,12 +18,23 @@ import { DvStats } from './dv-stats.js'
 import { DvStory } from './dv-story.js'
 import { DvTeamGrid } from './dv-team-grid.js'
 import { DvText } from './dv-text.js'
+import { DvForm } from './dv-form.js'
+import { DvPosts } from './dv-posts.js'
+import { DvDownloads } from './dv-downloads.js'
+import { DvQuote } from './dv-quote.js'
+import { DvVideo } from './dv-video.js'
+import { DvGallery } from './dv-gallery.js'
+import { DvSplit } from './dv-split.js'
 
 /** Payload block slug → element. One block in the CMS is one web component on the site. */
 export const BLOCKS = {
   hero: DvHero,
   text: DvText,
+  split: DvSplit,
   media: DvMedia,
+  gallery: DvGallery,
+  video: DvVideo,
+  quote: DvQuote,
   stats: DvStats,
   logos: DvLogos,
   cardGrid: DvCardGrid,
@@ -31,12 +42,15 @@ export const BLOCKS = {
   story: DvStory,
   numbered: DvNumbered,
   reference: DvReference,
+  posts: DvPosts,
   jobList: DvJobList,
   jobTeaser: DvJobTeaser,
   teamGrid: DvTeamGrid,
   faq: DvFaq,
   contacts: DvContacts,
   contact: DvContact,
+  form: DvForm,
+  downloads: DvDownloads,
   cta: DvCta,
 }
 

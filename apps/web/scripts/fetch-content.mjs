@@ -29,6 +29,15 @@ const cleanHtml = (html) =>
     .trim()
 
 const abs = (url) => (url && url.startsWith('/') ? CMS_URL + url : url) || null
+/** A download (files collection): what the «Downloads» block lists. */
+const file = (f) => ({
+  url: abs(f.url),
+  title: f.title || f.filename,
+  description: f.description || null,
+  filename: f.filename,
+  size: f.filesize ?? null,
+  type: (f.filename?.split('.').pop() || '').toUpperCase(),
+})
 const image = (m) =>
   m && typeof m === 'object'
     ? {
@@ -44,10 +53,10 @@ const image = (m) =>
 const normalize = (value) => {
   if (Array.isArray(value)) return value.map(normalize)
   if (!value || typeof value !== 'object') return value
-  if (value.mimeType && value.filename) return image(value)
+  if (value.mimeType && value.filename) return value.mimeType.startsWith('image/') ? image(value) : file(value)
   return Object.fromEntries(
     Object.entries(value)
-      .filter(([k]) => !['createdAt', 'updatedAt', '_status', 'translateToFrench', 'wordFile'].includes(k))
+      .filter(([k]) => !['createdAt', 'updatedAt', '_status', 'translateToFrench', 'wordFile', 'emails', 'template', 'confirmationMessage', 'redirect'].includes(k))
       .map(([k, v]) => [k, k.endsWith('Html') ? cleanHtml(v) : normalize(v)]),
   )
 }
@@ -64,8 +73,9 @@ const fetchLocale = async (locale) => {
     `where[and][1][or][0][onlineUntil][exists]=false`,
     `where[and][1][or][1][onlineUntil][greater_than]=${endOfToday}`,
   ].join('&')
-  const [pages, jobs, team, branches, site] = await Promise.all([
+  const [pages, posts, jobs, team, branches, site] = await Promise.all([
     get(`pages?${q}&depth=2&where[_status][equals]=published`),
+    get(`posts?${q}&depth=2&sort=-date&where[_status][equals]=published`),
     get(
       `jobs?${q}&depth=1&sort=-createdAt&where[_status][equals]=published&where[or][0][expiresAt][exists]=false&where[or][1][expiresAt][greater_than]=${now}`,
     ),
@@ -89,6 +99,26 @@ const fetchLocale = async (locale) => {
         showInNav: !!p.showInNav,
         navOrder: p.navOrder ?? 10,
         navHighlight: !!p.navHighlight,
+        showInFooter: !!p.showInFooter,
+        parent: (typeof p.parent === 'object' ? p.parent?.id : p.parent) ?? null,
+        meta: {
+          title: p.meta?.title || null,
+          description: p.meta?.description || null,
+          image: image(p.meta?.image),
+        },
+        layout: p.layout || [],
+      }),
+    ),
+    posts: posts.docs.map((p) =>
+      normalize({
+        id: p.id,
+        title: p.title,
+        slug: p.slug,
+        category: p.category,
+        date: p.date,
+        customer: p.customer || null,
+        excerpt: p.excerpt || null,
+        image: image(p.image),
         meta: {
           title: p.meta?.title || null,
           description: p.meta?.description || null,
@@ -142,7 +172,7 @@ try {
   for (const l of LOCALES) locales[l] = await fetchLocale(l)
   content = { generatedAt: new Date().toISOString(), source: CMS_URL, locales }
   console.log(
-    `Content from ${CMS_URL}: ${LOCALES.map((l) => `${l} ${locales[l].pages.length} pages / ${locales[l].jobs.length} jobs`).join(', ')}`,
+    `Content from ${CMS_URL}: ${LOCALES.map((l) => `${l} ${locales[l].pages.length} pages / ${locales[l].posts.length} posts / ${locales[l].jobs.length} jobs`).join(', ')}`,
   )
 } catch (error) {
   content = snapshot()

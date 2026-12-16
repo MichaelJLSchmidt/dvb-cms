@@ -63,6 +63,92 @@ dv-site-header .lang {
   border-radius: 14px;
   box-shadow: inset 0 0 0 1px var(--line);
 }
+/* sub-menu: a small panel under the page, opened by hover, keyboard focus or the arrow */
+dv-site-header .item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+dv-site-header .sub-toggle {
+  width: 22px;
+  height: 22px;
+  margin-right: -6px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+}
+dv-site-header .sub-toggle::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: 5px auto 0;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform var(--t2) var(--out);
+}
+dv-site-header .sub {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -14px;
+  z-index: 2;
+  min-width: 210px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 22px 44px -24px rgb(12 22 30 / 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--t2) var(--out),
+    transform var(--t2) var(--out),
+    visibility 0s var(--t2);
+}
+/* bridges the gap between link and panel, so the pointer can travel down */
+dv-site-header .sub::before {
+  content: '';
+  position: absolute;
+  inset: -16px 0 auto;
+  height: 16px;
+}
+dv-site-header .sub a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+dv-site-header .sub a:hover,
+dv-site-header .sub a[aria-current] {
+  background: var(--card);
+}
+@media (min-width: 861px) {
+  dv-site-header .item:hover .sub,
+  dv-site-header .item:focus-within .sub,
+  dv-site-header .sub-toggle[aria-expanded='true'] + .sub {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity var(--t2) var(--out),
+      transform var(--t2) var(--out);
+  }
+  dv-site-header .item:hover .sub-toggle::before,
+  dv-site-header .sub-toggle[aria-expanded='true']::before {
+    transform: translateY(2px) rotate(225deg);
+  }
+}
+
 /* the highlighted page (Support): always visible, also beside the menu button on phones */
 dv-site-header .bar > .btn {
   min-height: 40px;
@@ -134,6 +220,36 @@ dv-site-header[open] .burger i:last-of-type {
     transition:
       clip-path var(--t3) var(--out),
       visibility 0s var(--t3);
+  }
+  /* phones: sub-pages listed under their page */
+  dv-site-header .item {
+    flex-wrap: wrap;
+  }
+  dv-site-header .sub-toggle {
+    display: none;
+  }
+  dv-site-header .sub {
+    position: static;
+    flex-basis: 100%;
+    min-width: 0;
+    margin-top: 6px;
+    padding: 0 0 0 2px;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: inherit;
+    transform: none;
+    font-size: 19px;
+    letter-spacing: -0.015em;
+  }
+  dv-site-header .sub a {
+    padding: 6px 0;
+    color: var(--soft);
+  }
+  dv-site-header .sub a:hover,
+  dv-site-header .sub a[aria-current] {
+    background: none;
+    color: var(--ink);
   }
   dv-site-header[open] nav {
     clip-path: inset(0);

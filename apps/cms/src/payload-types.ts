@@ -67,13 +67,17 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    pages: Page;
+    posts: Post;
     jobs: Job;
     'team-members': TeamMember;
-    pages: Page;
     media: Media;
+    files: File;
     branches: Branch;
     users: User;
     documents: Document;
+    forms: Form;
+    'form-submissions': FormSubmission;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -81,13 +85,17 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    pages: PagesSelect<false> | PagesSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
     jobs: JobsSelect<false> | JobsSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
-    pages: PagesSelect<false> | PagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    files: FilesSelect<false> | FilesSelect<true>;
     branches: BranchesSelect<false> | BranchesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    forms: FormsSelect<false> | FormsSelect<true>;
+    'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -132,6 +140,1494 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * Neue Seite: «Seite erstellen», Titel eingeben, rechts eine Vorlage und die übergeordnete Seite wählen, speichern. Dann die Platzhalter ersetzen und veröffentlichen. Die Website ist etwa eine Minute später aktualisiert.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * Füllt die neue Seite beim ersten Speichern mit passenden Blöcken und Platzhaltern.
+   */
+  template?: ('empty' | 'standard' | 'service' | 'campaign' | 'insights' | 'legal') | null;
+  /**
+   * Ordnet die Seite ein: Untermenü und «Brotkrumen»-Pfad. Leer = oberste Ebene.
+   */
+  parent?: (number | null) | Page;
+  /**
+   * Ohne Sprache, z. B. «ki» → /de/ki oder «ueber-uns/team». Bei neuen Seiten leer lassen: wird aus dem Titel erzeugt. Leer = Startseite.
+   */
+  path?: string | null;
+  showInNav?: boolean | null;
+  navOrder?: number | null;
+  /**
+   * Z. B. Impressum und Datenschutz.
+   */
+  showInFooter?: boolean | null;
+  /**
+   * Für die wichtigste Seite, z. B. Support. Bleibt auf dem Handy neben dem Menü sichtbar.
+   */
+  navHighlight?: boolean | null;
+  layout?:
+    | (
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading: string;
+            lead?: string | null;
+            primary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Bis zu fünf kurze Begriffe, durch Komma getrennt, z. B. «Bern, ISO 27001, KI». Nur bei Bernstein und Nacht.
+             */
+            tags?: string | null;
+            variant?: ('dawn' | 'night' | 'paper') | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            bodyHtml?: string | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            bodyHtml?: string | null;
+            image: number | Media;
+            imageSide?: ('right' | 'left') | null;
+            link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'split';
+          }
+        | {
+            image: number | Media;
+            caption?: string | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'media';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            display?: ('slider' | 'grid') | null;
+            items?:
+              | {
+                  image: number | Media;
+                  caption?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'gallery';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            /**
+             * YouTube, Vimeo oder eine MP4-Datei. Das Video lädt erst beim Klick (Datenschutz).
+             */
+            url: string;
+            poster?: (number | null) | Media;
+            caption?: string | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'video';
+          }
+        | {
+            quote: string;
+            author?: string | null;
+            role?: string | null;
+            image?: (number | null) | Media;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            lead?: string | null;
+            cards?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  href?: string | null;
+                  art?: ('rings' | 'bars' | 'nodes' | 'wave' | 'steps') | null;
+                  image?: (number | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardGrid';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading: string;
+            text?: string | null;
+            link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            art?: ('rings' | 'bars' | 'nodes' | 'wave' | 'steps') | null;
+            tone?: ('light' | 'dark') | null;
+            flip?: boolean | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'feature';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            lead?: string | null;
+            items?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  art?: ('rings' | 'bars' | 'nodes' | 'wave' | 'steps') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'numbered';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            items?:
+              | {
+                  value: string;
+                  label: string;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'stats';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            items?:
+              | {
+                  question: string;
+                  answer: string;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faq';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading: string;
+            lead?: string | null;
+            steps?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  /**
+                   * Zwei oder drei Begriffe, durch Komma getrennt. Sie erscheinen als Punkte im Netz.
+                   */
+                  nodes?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'story';
+          }
+        | {
+            heading?: string | null;
+            /**
+             * Ohne Logo erscheint der Name als Schriftzug. Ab 6 Einträgen läuft die Reihe langsam durch.
+             */
+            items?:
+              | {
+                  name: string;
+                  logo?: (number | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'logos';
+          }
+        | {
+            customer: string;
+            logo?: (number | null) | Media;
+            quote?: string | null;
+            author?: string | null;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            bodyHtml?: string | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'reference';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            lead?: string | null;
+            categories?: ('news' | 'referenz' | 'produkt' | 'fachbeitrag')[] | null;
+            limit?: number | null;
+            showFilter?: boolean | null;
+            selected?: (number | Post)[] | null;
+            link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'posts';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            branches?: (number | Branch)[] | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'jobList';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            text?: string | null;
+            link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'jobTeaser';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            showFilter?: boolean | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'teamGrid';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            text?: string | null;
+            person?: (number | null) | TeamMember;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            lead?: string | null;
+            items?:
+              | {
+                  name: string;
+                  /**
+                   * Für Direktlinks, z. B. «kibon» → /de/support#kibon
+                   */
+                  anchor?: string | null;
+                  text?: string | null;
+                  hours?: string | null;
+                  phone?: string | null;
+                  email?: string | null;
+                  note?: string | null;
+                  links?:
+                    | {
+                        label: string;
+                        href: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contacts';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            text?: string | null;
+            /**
+             * Felder und Bestätigung unter «Formulare». Einsendungen unter «Formular-Einsendungen».
+             */
+            form: number | Form;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            /**
+             * PDF, Word, Excel … Neue Dateien unter «Dateien» hochladen oder hier direkt.
+             */
+            files: (number | File)[];
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'downloads';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading: string;
+            text?: string | null;
+            link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+      )[]
+    | null;
+  /**
+   * Übersetzt alle Texte mit DeepL. Begriffe aus dem Glossar bleiben unverändert. Danach die französische Version prüfen.
+   */
+  translateToFrench?: boolean | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Kurz beschreiben, was zu sehen ist (für Screenreader und Google).
+   */
+  alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumb?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    wide?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * News, Referenzen, Produkte und Fachbeiträge. Jeder Beitrag bekommt eine eigene Seite und erscheint automatisch in den «Beiträge»-Blöcken.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  /**
+   * Zwei, drei Sätze für die Übersicht und Google.
+   */
+  excerpt?: string | null;
+  image?: (number | null) | Media;
+  layout?:
+    | (
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading: string;
+            lead?: string | null;
+            primary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Bis zu fünf kurze Begriffe, durch Komma getrennt, z. B. «Bern, ISO 27001, KI». Nur bei Bernstein und Nacht.
+             */
+            tags?: string | null;
+            variant?: ('dawn' | 'night' | 'paper') | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            bodyHtml?: string | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            bodyHtml?: string | null;
+            image: number | Media;
+            imageSide?: ('right' | 'left') | null;
+            link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'split';
+          }
+        | {
+            image: number | Media;
+            caption?: string | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'media';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            display?: ('slider' | 'grid') | null;
+            items?:
+              | {
+                  image: number | Media;
+                  caption?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'gallery';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            /**
+             * YouTube, Vimeo oder eine MP4-Datei. Das Video lädt erst beim Klick (Datenschutz).
+             */
+            url: string;
+            poster?: (number | null) | Media;
+            caption?: string | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'video';
+          }
+        | {
+            quote: string;
+            author?: string | null;
+            role?: string | null;
+            image?: (number | null) | Media;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            lead?: string | null;
+            cards?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  href?: string | null;
+                  art?: ('rings' | 'bars' | 'nodes' | 'wave' | 'steps') | null;
+                  image?: (number | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardGrid';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading: string;
+            text?: string | null;
+            link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            art?: ('rings' | 'bars' | 'nodes' | 'wave' | 'steps') | null;
+            tone?: ('light' | 'dark') | null;
+            flip?: boolean | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'feature';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            lead?: string | null;
+            items?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  art?: ('rings' | 'bars' | 'nodes' | 'wave' | 'steps') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'numbered';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            items?:
+              | {
+                  value: string;
+                  label: string;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'stats';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            items?:
+              | {
+                  question: string;
+                  answer: string;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faq';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading: string;
+            lead?: string | null;
+            steps?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  /**
+                   * Zwei oder drei Begriffe, durch Komma getrennt. Sie erscheinen als Punkte im Netz.
+                   */
+                  nodes?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'story';
+          }
+        | {
+            heading?: string | null;
+            /**
+             * Ohne Logo erscheint der Name als Schriftzug. Ab 6 Einträgen läuft die Reihe langsam durch.
+             */
+            items?:
+              | {
+                  name: string;
+                  logo?: (number | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'logos';
+          }
+        | {
+            customer: string;
+            logo?: (number | null) | Media;
+            quote?: string | null;
+            author?: string | null;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            bodyHtml?: string | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'reference';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            lead?: string | null;
+            categories?: ('news' | 'referenz' | 'produkt' | 'fachbeitrag')[] | null;
+            limit?: number | null;
+            showFilter?: boolean | null;
+            selected?: (number | Post)[] | null;
+            link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'posts';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            branches?: (number | Branch)[] | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'jobList';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            text?: string | null;
+            link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'jobTeaser';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            showFilter?: boolean | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'teamGrid';
+          }
+        | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            text?: string | null;
+            person?: (number | null) | TeamMember;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            lead?: string | null;
+            items?:
+              | {
+                  name: string;
+                  /**
+                   * Für Direktlinks, z. B. «kibon» → /de/support#kibon
+                   */
+                  anchor?: string | null;
+                  text?: string | null;
+                  hours?: string | null;
+                  phone?: string | null;
+                  email?: string | null;
+                  note?: string | null;
+                  links?:
+                    | {
+                        label: string;
+                        href: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contacts';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            text?: string | null;
+            /**
+             * Felder und Bestätigung unter «Formulare». Einsendungen unter «Formular-Einsendungen».
+             */
+            form: number | Form;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            /**
+             * PDF, Word, Excel … Neue Dateien unter «Dateien» hochladen oder hier direkt.
+             */
+            files: (number | File)[];
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'downloads';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading: string;
+            text?: string | null;
+            link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+      )[]
+    | null;
+  /**
+   * Wird automatisch aus dem Titel erzeugt.
+   */
+  slug?: string | null;
+  category: 'news' | 'referenz' | 'produkt' | 'fachbeitrag';
+  date: string;
+  /**
+   * Bei Referenzen, z. B. «Kanton Bern».
+   */
+  customer?: string | null;
+  /**
+   * Übersetzt alle Texte mit DeepL. Begriffe aus dem Glossar bleiben unverändert. Danach die französische Version prüfen.
+   */
+  translateToFrench?: boolean | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "branches".
+ */
+export interface Branch {
+  id: number;
+  title: string;
+  /**
+   * Technischer Name für Filter, z. B. «software». Nicht ändern.
+   */
+  key: string;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Änderungen sind nach dem Speichern in wenigen Minuten auf der Website sichtbar.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-members".
+ */
+export interface TeamMember {
+  id: number;
+  name: string;
+  function: string;
+  branch: number | Branch;
+  /**
+   * Ohne Foto zeigt die Website ein Platzhalterbild.
+   */
+  photo?: (number | null) | Media;
+  email?: string | null;
+  /**
+   * Für neue Mitarbeitende den ersten Arbeitstag wählen: Die Person erscheint ab diesem Tag auf der Website.
+   */
+  onlineFrom: string;
+  /**
+   * Bei Austritt: Ab diesem Tag ist die Person nicht mehr auf der Website. Leer = bleibt online.
+   */
+  onlineUntil?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms".
+ */
+export interface Form {
+  id: number;
+  title: string;
+  fields?:
+    | (
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            defaultValue?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'checkbox';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'email';
+          }
+        | {
+            message?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'message';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: number | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'number';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            placeholder?: string | null;
+            options?:
+              | {
+                  label: string;
+                  value: string;
+                  id?: string | null;
+                }[]
+              | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'select';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text';
+          }
+        | {
+            name: string;
+            label?: string | null;
+            width?: number | null;
+            defaultValue?: string | null;
+            required?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'textarea';
+          }
+      )[]
+    | null;
+  submitButtonLabel?: string | null;
+  confirmationType?: ('message' | 'redirect') | null;
+  confirmationMessage?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  redirect?: {
+    url: string;
+  };
+  emails?:
+    | {
+        emailTo?: string | null;
+        cc?: string | null;
+        bcc?: string | null;
+        replyTo?: string | null;
+        emailFrom?: string | null;
+        subject: string;
+        message?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        id?: string | null;
+      }[]
+    | null;
+  confirmationMessageHtml?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "files".
+ */
+export interface File {
+  id: number;
+  /**
+   * So erscheint die Datei in der Liste, z. B. «Factsheet kiBon».
+   */
+  title: string;
+  description?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * Neue Stelle: Word-Datei hochladen und speichern, oder die Felder von Hand ausfüllen.
@@ -265,540 +1761,6 @@ export interface Document {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "branches".
- */
-export interface Branch {
-  id: number;
-  title: string;
-  /**
-   * Technischer Name für Filter, z. B. «software». Nicht ändern.
-   */
-  key: string;
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Änderungen sind nach dem Speichern in wenigen Minuten auf der Website sichtbar.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "team-members".
- */
-export interface TeamMember {
-  id: number;
-  name: string;
-  function: string;
-  branch: number | Branch;
-  /**
-   * Ohne Foto zeigt die Website ein Platzhalterbild.
-   */
-  photo?: (number | null) | Media;
-  email?: string | null;
-  /**
-   * Für neue Mitarbeitende den ersten Arbeitstag wählen: Die Person erscheint ab diesem Tag auf der Website.
-   */
-  onlineFrom: string;
-  /**
-   * Bei Austritt: Ab diesem Tag ist die Person nicht mehr auf der Website. Leer = bleibt online.
-   */
-  onlineUntil?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  /**
-   * Kurz beschreiben, was zu sehen ist (für Screenreader und Google).
-   */
-  alt: string;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    thumb?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    card?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    wide?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
-}
-/**
- * Neue Seite: «Seite erstellen», Titel und Adresse setzen, Blöcke hinzufügen, veröffentlichen. Die Website ist etwa eine Minute später aktualisiert.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pages".
- */
-export interface Page {
-  id: number;
-  title: string;
-  /**
-   * Ohne Sprache, z. B. «ki» → /de/ki oder «ueber-uns/team». Leer = Startseite.
-   */
-  path?: string | null;
-  showInNav?: boolean | null;
-  navOrder?: number | null;
-  /**
-   * Für die wichtigste Seite, z. B. Support. Bleibt auf dem Handy neben dem Menü sichtbar.
-   */
-  navHighlight?: boolean | null;
-  layout?:
-    | (
-        | {
-            /**
-             * Kleine Zeile über dem Titel, z. B. «Leistungen».
-             */
-            eyebrow?: string | null;
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading: string;
-            lead?: string | null;
-            primary?: {
-              label?: string | null;
-              href?: string | null;
-            };
-            secondary?: {
-              label?: string | null;
-              href?: string | null;
-            };
-            /**
-             * Bis zu fünf kurze Begriffe, durch Komma getrennt, z. B. «Bern, ISO 27001, KI». Nur bei Bernstein und Nacht.
-             */
-            tags?: string | null;
-            variant?: ('dawn' | 'night' | 'paper') | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'hero';
-          }
-        | {
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading?: string | null;
-            body?: {
-              root: {
-                type: string;
-                children: {
-                  type: any;
-                  version: number;
-                  [k: string]: unknown;
-                }[];
-                direction: ('ltr' | 'rtl') | null;
-                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                indent: number;
-                version: number;
-              };
-              [k: string]: unknown;
-            } | null;
-            bodyHtml?: string | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'text';
-          }
-        | {
-            image: number | Media;
-            caption?: string | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'media';
-          }
-        | {
-            /**
-             * Kleine Zeile über dem Titel, z. B. «Leistungen».
-             */
-            eyebrow?: string | null;
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading?: string | null;
-            items?:
-              | {
-                  value: string;
-                  label: string;
-                  id?: string | null;
-                }[]
-              | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'stats';
-          }
-        | {
-            heading?: string | null;
-            /**
-             * Ohne Logo erscheint der Name als Schriftzug. Ab 6 Einträgen läuft die Reihe langsam durch.
-             */
-            items?:
-              | {
-                  name: string;
-                  logo?: (number | null) | Media;
-                  id?: string | null;
-                }[]
-              | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'logos';
-          }
-        | {
-            /**
-             * Kleine Zeile über dem Titel, z. B. «Leistungen».
-             */
-            eyebrow?: string | null;
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading?: string | null;
-            lead?: string | null;
-            cards?:
-              | {
-                  title: string;
-                  text?: string | null;
-                  href?: string | null;
-                  art?: ('rings' | 'bars' | 'nodes' | 'wave' | 'steps') | null;
-                  image?: (number | null) | Media;
-                  id?: string | null;
-                }[]
-              | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'cardGrid';
-          }
-        | {
-            /**
-             * Kleine Zeile über dem Titel, z. B. «Leistungen».
-             */
-            eyebrow?: string | null;
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading: string;
-            text?: string | null;
-            link?: {
-              label?: string | null;
-              href?: string | null;
-            };
-            art?: ('rings' | 'bars' | 'nodes' | 'wave' | 'steps') | null;
-            tone?: ('light' | 'dark') | null;
-            flip?: boolean | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'feature';
-          }
-        | {
-            /**
-             * Kleine Zeile über dem Titel, z. B. «Leistungen».
-             */
-            eyebrow?: string | null;
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading: string;
-            lead?: string | null;
-            steps?:
-              | {
-                  title: string;
-                  text?: string | null;
-                  /**
-                   * Zwei oder drei Begriffe, durch Komma getrennt. Sie erscheinen als Punkte im Netz.
-                   */
-                  nodes?: string | null;
-                  id?: string | null;
-                }[]
-              | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'story';
-          }
-        | {
-            /**
-             * Kleine Zeile über dem Titel, z. B. «Leistungen».
-             */
-            eyebrow?: string | null;
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading?: string | null;
-            lead?: string | null;
-            items?:
-              | {
-                  title: string;
-                  text?: string | null;
-                  art?: ('rings' | 'bars' | 'nodes' | 'wave' | 'steps') | null;
-                  id?: string | null;
-                }[]
-              | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'numbered';
-          }
-        | {
-            customer: string;
-            logo?: (number | null) | Media;
-            quote?: string | null;
-            author?: string | null;
-            body?: {
-              root: {
-                type: string;
-                children: {
-                  type: any;
-                  version: number;
-                  [k: string]: unknown;
-                }[];
-                direction: ('ltr' | 'rtl') | null;
-                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                indent: number;
-                version: number;
-              };
-              [k: string]: unknown;
-            } | null;
-            bodyHtml?: string | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'reference';
-          }
-        | {
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading?: string | null;
-            branches?: (number | Branch)[] | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'jobList';
-          }
-        | {
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading?: string | null;
-            text?: string | null;
-            link?: {
-              label?: string | null;
-              href?: string | null;
-            };
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'jobTeaser';
-          }
-        | {
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading?: string | null;
-            showFilter?: boolean | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'teamGrid';
-          }
-        | {
-            /**
-             * Kleine Zeile über dem Titel, z. B. «Leistungen».
-             */
-            eyebrow?: string | null;
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading?: string | null;
-            items?:
-              | {
-                  question: string;
-                  answer: string;
-                  id?: string | null;
-                }[]
-              | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'faq';
-          }
-        | {
-            /**
-             * Kleine Zeile über dem Titel, z. B. «Leistungen».
-             */
-            eyebrow?: string | null;
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading?: string | null;
-            lead?: string | null;
-            items?:
-              | {
-                  name: string;
-                  /**
-                   * Für Direktlinks, z. B. «kibon» → /de/support#kibon
-                   */
-                  anchor?: string | null;
-                  text?: string | null;
-                  hours?: string | null;
-                  phone?: string | null;
-                  email?: string | null;
-                  note?: string | null;
-                  links?:
-                    | {
-                        label: string;
-                        href: string;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  id?: string | null;
-                }[]
-              | null;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'contacts';
-          }
-        | {
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading?: string | null;
-            text?: string | null;
-            person?: (number | null) | TeamMember;
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'contact';
-          }
-        | {
-            /**
-             * Kleine Zeile über dem Titel, z. B. «Leistungen».
-             */
-            eyebrow?: string | null;
-            /**
-             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
-             */
-            heading: string;
-            text?: string | null;
-            link?: {
-              label?: string | null;
-              href?: string | null;
-            };
-            secondary?: {
-              label?: string | null;
-              href?: string | null;
-            };
-            /**
-             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
-             */
-            anchor?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'cta';
-          }
-      )[]
-    | null;
-  /**
-   * Übersetzt alle Texte mit DeepL. Begriffe aus dem Glossar bleiben unverändert. Danach die französische Version prüfen.
-   */
-  translateToFrench?: boolean | null;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -830,6 +1792,23 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-submissions".
+ */
+export interface FormSubmission {
+  id: number;
+  form: number | Form;
+  submissionData?:
+    | {
+        field: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -853,6 +1832,14 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
         relationTo: 'jobs';
         value: number | Job;
       } | null)
@@ -861,12 +1848,12 @@ export interface PayloadLockedDocument {
         value: number | TeamMember;
       } | null)
     | ({
-        relationTo: 'pages';
-        value: number | Page;
-      } | null)
-    | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'files';
+        value: number | File;
       } | null)
     | ({
         relationTo: 'branches';
@@ -879,6 +1866,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'documents';
         value: number | Document;
+      } | null)
+    | ({
+        relationTo: 'forms';
+        value: number | Form;
+      } | null)
+    | ({
+        relationTo: 'form-submissions';
+        value: number | FormSubmission;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -921,6 +1916,803 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  template?: T;
+  parent?: T;
+  path?: T;
+  showInNav?: T;
+  navOrder?: T;
+  showInFooter?: T;
+  navHighlight?: T;
+  layout?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              primary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              tags?: T;
+              variant?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        text?:
+          | T
+          | {
+              heading?: T;
+              body?: T;
+              bodyHtml?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        split?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              body?: T;
+              bodyHtml?: T;
+              image?: T;
+              imageSide?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        media?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        gallery?:
+          | T
+          | {
+              heading?: T;
+              display?: T;
+              items?:
+                | T
+                | {
+                    image?: T;
+                    caption?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        video?:
+          | T
+          | {
+              heading?: T;
+              url?: T;
+              poster?: T;
+              caption?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              quote?: T;
+              author?: T;
+              role?: T;
+              image?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cardGrid?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    href?: T;
+                    art?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        feature?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              art?: T;
+              tone?: T;
+              flip?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        numbered?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    art?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        stats?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faq?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        story?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              steps?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    nodes?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        logos?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    name?: T;
+                    logo?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        reference?:
+          | T
+          | {
+              customer?: T;
+              logo?: T;
+              quote?: T;
+              author?: T;
+              body?: T;
+              bodyHtml?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        posts?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              categories?: T;
+              limit?: T;
+              showFilter?: T;
+              selected?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        jobList?:
+          | T
+          | {
+              heading?: T;
+              branches?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        jobTeaser?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        teamGrid?:
+          | T
+          | {
+              heading?: T;
+              showFilter?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contact?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              person?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contacts?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              items?:
+                | T
+                | {
+                    name?: T;
+                    anchor?: T;
+                    text?: T;
+                    hours?: T;
+                    phone?: T;
+                    email?: T;
+                    note?: T;
+                    links?:
+                      | T
+                      | {
+                          label?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        form?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              form?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        downloads?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              files?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cta?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  translateToFrench?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  excerpt?: T;
+  image?: T;
+  layout?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              primary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              tags?: T;
+              variant?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        text?:
+          | T
+          | {
+              heading?: T;
+              body?: T;
+              bodyHtml?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        split?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              body?: T;
+              bodyHtml?: T;
+              image?: T;
+              imageSide?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        media?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        gallery?:
+          | T
+          | {
+              heading?: T;
+              display?: T;
+              items?:
+                | T
+                | {
+                    image?: T;
+                    caption?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        video?:
+          | T
+          | {
+              heading?: T;
+              url?: T;
+              poster?: T;
+              caption?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              quote?: T;
+              author?: T;
+              role?: T;
+              image?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cardGrid?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    href?: T;
+                    art?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        feature?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              art?: T;
+              tone?: T;
+              flip?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        numbered?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    art?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        stats?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faq?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        story?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              steps?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    nodes?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        logos?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    name?: T;
+                    logo?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        reference?:
+          | T
+          | {
+              customer?: T;
+              logo?: T;
+              quote?: T;
+              author?: T;
+              body?: T;
+              bodyHtml?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        posts?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              categories?: T;
+              limit?: T;
+              showFilter?: T;
+              selected?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        jobList?:
+          | T
+          | {
+              heading?: T;
+              branches?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        jobTeaser?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        teamGrid?:
+          | T
+          | {
+              heading?: T;
+              showFilter?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contact?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              person?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contacts?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              items?:
+                | T
+                | {
+                    name?: T;
+                    anchor?: T;
+                    text?: T;
+                    hours?: T;
+                    phone?: T;
+                    email?: T;
+                    note?: T;
+                    links?:
+                      | T
+                      | {
+                          label?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        form?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              form?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        downloads?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              files?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cta?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  slug?: T;
+  category?: T;
+  date?: T;
+  customer?: T;
+  translateToFrench?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -968,304 +2760,6 @@ export interface TeamMembersSelect<T extends boolean = true> {
   onlineUntil?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pages_select".
- */
-export interface PagesSelect<T extends boolean = true> {
-  title?: T;
-  path?: T;
-  showInNav?: T;
-  navOrder?: T;
-  navHighlight?: T;
-  layout?:
-    | T
-    | {
-        hero?:
-          | T
-          | {
-              eyebrow?: T;
-              heading?: T;
-              lead?: T;
-              primary?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                  };
-              secondary?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                  };
-              tags?: T;
-              variant?: T;
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        text?:
-          | T
-          | {
-              heading?: T;
-              body?: T;
-              bodyHtml?: T;
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        media?:
-          | T
-          | {
-              image?: T;
-              caption?: T;
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        stats?:
-          | T
-          | {
-              eyebrow?: T;
-              heading?: T;
-              items?:
-                | T
-                | {
-                    value?: T;
-                    label?: T;
-                    id?: T;
-                  };
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        logos?:
-          | T
-          | {
-              heading?: T;
-              items?:
-                | T
-                | {
-                    name?: T;
-                    logo?: T;
-                    id?: T;
-                  };
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        cardGrid?:
-          | T
-          | {
-              eyebrow?: T;
-              heading?: T;
-              lead?: T;
-              cards?:
-                | T
-                | {
-                    title?: T;
-                    text?: T;
-                    href?: T;
-                    art?: T;
-                    image?: T;
-                    id?: T;
-                  };
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        feature?:
-          | T
-          | {
-              eyebrow?: T;
-              heading?: T;
-              text?: T;
-              link?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                  };
-              art?: T;
-              tone?: T;
-              flip?: T;
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        story?:
-          | T
-          | {
-              eyebrow?: T;
-              heading?: T;
-              lead?: T;
-              steps?:
-                | T
-                | {
-                    title?: T;
-                    text?: T;
-                    nodes?: T;
-                    id?: T;
-                  };
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        numbered?:
-          | T
-          | {
-              eyebrow?: T;
-              heading?: T;
-              lead?: T;
-              items?:
-                | T
-                | {
-                    title?: T;
-                    text?: T;
-                    art?: T;
-                    id?: T;
-                  };
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        reference?:
-          | T
-          | {
-              customer?: T;
-              logo?: T;
-              quote?: T;
-              author?: T;
-              body?: T;
-              bodyHtml?: T;
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        jobList?:
-          | T
-          | {
-              heading?: T;
-              branches?: T;
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        jobTeaser?:
-          | T
-          | {
-              heading?: T;
-              text?: T;
-              link?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                  };
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        teamGrid?:
-          | T
-          | {
-              heading?: T;
-              showFilter?: T;
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        faq?:
-          | T
-          | {
-              eyebrow?: T;
-              heading?: T;
-              items?:
-                | T
-                | {
-                    question?: T;
-                    answer?: T;
-                    id?: T;
-                  };
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        contacts?:
-          | T
-          | {
-              eyebrow?: T;
-              heading?: T;
-              lead?: T;
-              items?:
-                | T
-                | {
-                    name?: T;
-                    anchor?: T;
-                    text?: T;
-                    hours?: T;
-                    phone?: T;
-                    email?: T;
-                    note?: T;
-                    links?:
-                      | T
-                      | {
-                          label?: T;
-                          href?: T;
-                          id?: T;
-                        };
-                    id?: T;
-                  };
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        contact?:
-          | T
-          | {
-              heading?: T;
-              text?: T;
-              person?: T;
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-        cta?:
-          | T
-          | {
-              eyebrow?: T;
-              heading?: T;
-              text?: T;
-              link?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                  };
-              secondary?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                  };
-              anchor?: T;
-              id?: T;
-              blockName?: T;
-            };
-      };
-  translateToFrench?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1323,6 +2817,27 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "files_select".
+ */
+export interface FilesSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "branches_select".
  */
 export interface BranchesSelect<T extends boolean = true> {
@@ -1376,6 +2891,136 @@ export interface DocumentsSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms_select".
+ */
+export interface FormsSelect<T extends boolean = true> {
+  title?: T;
+  fields?:
+    | T
+    | {
+        checkbox?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              required?: T;
+              defaultValue?: T;
+              id?: T;
+              blockName?: T;
+            };
+        email?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              required?: T;
+              id?: T;
+              blockName?: T;
+            };
+        message?:
+          | T
+          | {
+              message?: T;
+              id?: T;
+              blockName?: T;
+            };
+        number?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              defaultValue?: T;
+              required?: T;
+              id?: T;
+              blockName?: T;
+            };
+        select?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              defaultValue?: T;
+              placeholder?: T;
+              options?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              required?: T;
+              id?: T;
+              blockName?: T;
+            };
+        text?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              defaultValue?: T;
+              required?: T;
+              id?: T;
+              blockName?: T;
+            };
+        textarea?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              defaultValue?: T;
+              required?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  submitButtonLabel?: T;
+  confirmationType?: T;
+  confirmationMessage?: T;
+  redirect?:
+    | T
+    | {
+        url?: T;
+      };
+  emails?:
+    | T
+    | {
+        emailTo?: T;
+        cc?: T;
+        bcc?: T;
+        replyTo?: T;
+        emailFrom?: T;
+        subject?: T;
+        message?: T;
+        id?: T;
+      };
+  confirmationMessageHtml?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-submissions_select".
+ */
+export interface FormSubmissionsSelect<T extends boolean = true> {
+  form?: T;
+  submissionData?:
+    | T
+    | {
+        field?: T;
+        value?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

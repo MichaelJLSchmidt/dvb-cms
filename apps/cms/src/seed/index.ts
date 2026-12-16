@@ -13,6 +13,7 @@ import { htmlToLexical, splitJobHtml } from '../lib/jobDocument'
 import { homeDe, homeFr, overlay, upgradeHomePage } from './homepage'
 import { ensureSupportPage } from './support'
 import { translateStarterPages } from './french'
+import { ensureInventory } from './inventory'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const CONTENT = path.resolve(dirname, '../../../../content')
@@ -220,6 +221,7 @@ await seed(payload)
   .then(() => upgradeHomePage(payload))
   .then(() => ensureSupportPage(payload))
   .then(() => translateStarterPages(payload))
+  .then(() => ensureInventory(payload))
   .catch((error) => {
     console.error(JSON.stringify(error?.data ?? error?.message ?? error, null, 2))
     process.exit(1)

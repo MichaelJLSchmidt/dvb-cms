@@ -41,3 +41,4 @@ src/main.js + styles/index.css ──► esbuild ──► dist/assets/main-[has
 
 1. Payload: add the block in `apps/cms/src/blocks/index.ts`, then `npx payload migrate:create <name>`.
 2. Site: `src/components/dv-<name>.js` (+ `.css`), extend `DvElement`, implement `static render`, `define()` it; add it to `blocks.js` and the CSS to `styles/index.css`.
+3. Picker preview: add sample props to `build/block-samples.js`, then `npm run previews` (writes `apps/cms/public/blocks/<slug>.jpg`).

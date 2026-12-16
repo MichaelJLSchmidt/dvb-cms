@@ -1,0 +1,77 @@
+dv-gallery {
+  display: block;
+  padding: var(--band) var(--gutter);
+}
+dv-gallery .head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+dv-gallery .arrows {
+  display: flex;
+  gap: 8px;
+}
+dv-gallery .arrow {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    background var(--t2) var(--out),
+    color var(--t2) var(--out);
+}
+dv-gallery .arrow:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+dv-gallery .track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+dv-gallery figure {
+  margin: 0;
+}
+dv-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--card);
+}
+dv-gallery figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--soft);
+}
+/* band: one and a bit pictures on phones, three and a bit on wide screens */
+dv-gallery[display='slider'] .track {
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(260px, 38vw, 520px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-right: calc(-1 * var(--gutter));
+  padding-right: var(--gutter);
+}
+dv-gallery[display='slider'] .track::-webkit-scrollbar {
+  display: none;
+}
+dv-gallery[display='slider'] li {
+  scroll-snap-align: start;
+}
+dv-gallery[display='grid'] .track {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+html:not(.js) dv-gallery .arrows {
+  display: none;
+}
