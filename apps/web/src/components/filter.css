@@ -1,0 +1,32 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips button {
+  font: 500 14.5px/1 var(--sans);
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background var(--t2) var(--out),
+    color var(--t2) var(--out),
+    box-shadow var(--t2) var(--out);
+}
+.chips button:hover {
+  box-shadow: inset 0 0 0 1px var(--soft);
+}
+.chips button[aria-pressed='true'],
+.chips button[aria-selected='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: none;
+}
+html:not(.js) .chips {
+  display: none;
+}

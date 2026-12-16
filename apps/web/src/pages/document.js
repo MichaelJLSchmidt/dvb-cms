@@ -1,0 +1,65 @@
+// @ts-check
+import { renderElement } from '../components/dv-element.js'
+import { DvSiteFooter } from '../components/dv-site-footer.js'
+import { DvSiteHeader } from '../components/dv-site-header.js'
+import { attrs, html, raw } from '../lib/html.js'
+import { href } from '../lib/url.js'
+
+/**
+ * @typedef {{ css: string, js: string, fonts: string[] }} Assets
+ * @typedef {{ title: string, description?: string | null, path: string, image?: string | null,
+ *   alternates: Record<string, string>, jsonLd?: object }} Seo
+ * @typedef {{ locale: import('../lib/types.js').Locale, content: import('../lib/content.js').Content, assets: Assets }} PageContext
+ */
+
+/**
+ * The HTML document around a page: SEO head, header, main, footer.
+ * @param {PageContext} ctx
+ * @param {{ seo: Seo, body: import('../lib/html.js').SafeHtml, zone?: 'light' | 'dark' }} page
+ */
+export const document = ({ locale, content, assets }, { seo, body, zone = 'light' }) => {
+  const title = seo.title.includes('DV Bern') ? seo.title : `${seo.title} – DV Bern`
+  const url = content.siteUrl + seo.path
+  const meta = {
+    description: seo.description,
+    'og:title': title,
+    'og:description': seo.description,
+    'og:url': url,
+    'og:image': seo.image,
+    'og:type': 'website',
+    'og:locale': locale === 'de' ? 'de_CH' : 'fr_CH',
+    'twitter:card': seo.image ? 'summary_large_image' : 'summary',
+  }
+  const other = locale === 'de' ? 'fr' : 'de'
+  const ctx = { locale, content }
+  return html`<!doctype html>
+    <html lang="${locale}" data-base="${href('/')}" data-zone="${zone}">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>${title}</title>
+        ${Object.entries(meta).map(([name, value]) => value && html`<meta${attrs({ [name.startsWith('og:') ? 'property' : 'name']: name, content: value })} />`)}
+        <link rel="canonical" href="${url}" />
+        ${Object.entries(seo.alternates).map(([l, path]) => html`<link rel="alternate" hreflang="${l}" href="${content.siteUrl + path}" />`)}
+        <meta name="theme-color" content="#f7f5f0" />
+        <link rel="icon" type="image/svg+xml" href="${href('/favicon.svg')}" />
+        ${assets.fonts.map((font) => html`<link rel="preload" href="${href(`/${font}`)}" as="font" type="font/woff2" crossorigin />`)}
+        <link rel="stylesheet" href="${href(`/${assets.css}`)}" />
+        <script>
+          document.documentElement.classList.add('js')
+        </script>
+        <script type="module" src="${href(`/${assets.js}`)}"></script>
+        ${
+          seo.jsonLd &&
+          html`<script type="application/ld+json">
+            ${raw(JSON.stringify(seo.jsonLd).replaceAll('<', '\\u003c'))}
+          </script>`
+        }
+      </head>
+      <body>
+        ${renderElement(DvSiteHeader, { alternate: seo.alternates[other], current: seo.path }, ctx)}
+        <main id="main">${body}</main>
+        ${renderElement(DvSiteFooter, {}, ctx)}
+      </body>
+    </html> `
+}

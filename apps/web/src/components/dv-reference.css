@@ -1,0 +1,24 @@
+dv-reference {
+  display: block;
+  padding: var(--band) var(--gutter);
+}
+dv-reference img {
+  height: 44px;
+  width: auto;
+}
+dv-reference blockquote {
+  margin: 36px 0;
+}
+dv-reference blockquote p {
+  font: 500 clamp(28px, 3.6vw, 48px) / 1.12 var(--sans);
+  letter-spacing: -0.03em;
+  max-width: 26ch;
+  margin: 0;
+}
+dv-reference blockquote footer {
+  margin-top: 20px;
+  font: 500 12.5px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}

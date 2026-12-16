@@ -1,0 +1,162 @@
+/* Page-level layouts that are not CMS blocks: job detail and 404. */
+
+.job-top,
+.not-found {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 150px var(--gutter) clamp(56px, 7vw, 96px);
+}
+.job-top dv-glow {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+.job-top .in,
+.not-found .in {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.job-top .back {
+  font-size: 15px;
+  animation: fade var(--t4) var(--out) both;
+}
+.job-top h1 {
+  font-size: clamp(38px, 5.6vw, 80px);
+  letter-spacing: -0.04em;
+  max-width: 20ch;
+  margin: 28px 0 40px;
+  animation: fade var(--t4) var(--out) 80ms both;
+}
+.job-top .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 0;
+  margin: 0 0 40px;
+  animation: fade var(--t4) var(--out) 200ms both;
+}
+.job-top .facts div {
+  padding: 0 32px;
+  border-left: 1px solid var(--line);
+}
+.job-top .facts div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.job-top dt {
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.job-top dd {
+  margin: 8px 0 0;
+  font-size: 20px;
+  font-weight: 500;
+}
+.job-top .btn {
+  animation: fade var(--t4) var(--out) 320ms both;
+}
+
+.job-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--band) var(--gutter);
+}
+.job-body .intro {
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+.job-body section {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.job-body h2 {
+  font-size: clamp(28px, 3.2vw, 42px);
+  margin-bottom: 20px;
+}
+.job-body .benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+.job-body .benefits li {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-weight: 500;
+}
+.job-body aside {
+  position: sticky;
+  top: 104px;
+}
+.job-body .card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.job-body .note {
+  margin: 0;
+  font-size: 15px;
+  color: var(--soft);
+}
+.job-body .contact {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.job-body .contact .label {
+  margin-bottom: 10px;
+}
+.job-body .contact span {
+  font-size: 15px;
+  color: var(--soft);
+}
+.job-body .contact a {
+  margin-top: 8px;
+  font-size: 15px;
+}
+.mobile-apply {
+  display: none;
+}
+@media (max-width: 900px) {
+  .job-body {
+    grid-template-columns: 1fr;
+    padding-bottom: 120px;
+  }
+  .job-body aside {
+    position: static;
+  }
+  .btn.mobile-apply {
+    display: inline-flex;
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 40;
+    box-shadow: 0 16px 32px -16px rgb(15 27 36 / 0.6);
+  }
+}
+
+.not-found {
+  display: grid;
+  align-items: center;
+  min-height: 86svh;
+}
+.not-found h1 {
+  font-size: clamp(36px, 5.6vw, 80px);
+  max-width: 16ch;
+  margin: 24px 0 36px;
+}

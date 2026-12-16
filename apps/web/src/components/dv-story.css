@@ -1,0 +1,222 @@
+dv-story {
+  display: block;
+  padding: var(--band) var(--gutter) 0;
+}
+dv-story .head {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+/* the track gives the scroll distance; the stage stays while it passes */
+dv-story .track {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+dv-story.live .track {
+  height: calc((var(--steps) + 0.8) * 75svh);
+}
+dv-story .stage {
+  display: grid;
+  align-content: center;
+  gap: clamp(20px, 4vh, 48px);
+  padding: 40px 0;
+}
+dv-story.live .stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+}
+
+/* --- network ---------------------------------------------------------------------------- */
+
+dv-story .net {
+  display: block;
+  width: min(100%, 1000px, calc((100svh - 300px) * 1.8));
+  margin: 0 auto;
+  overflow: visible;
+}
+dv-story .edge,
+dv-story .orbit {
+  fill: none;
+  stroke: var(--night-line);
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 900ms var(--io),
+    stroke 600ms var(--out);
+}
+dv-story .orbit {
+  stroke: var(--amber-500);
+  stroke-dasharray: 0.004 0.006;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  transition: opacity 900ms var(--out);
+}
+dv-story .edge.on {
+  stroke-dashoffset: 0;
+  stroke: var(--fog);
+}
+dv-story .edge.now {
+  stroke: var(--amber-500);
+}
+dv-story .orbit.on {
+  opacity: 0.7;
+}
+dv-story .node {
+  opacity: 0;
+  transform: scale(0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 500ms var(--out) 350ms,
+    transform 700ms var(--out) 350ms;
+}
+dv-story .node.on {
+  opacity: 1;
+  transform: none;
+}
+dv-story .node circle {
+  fill: var(--night);
+  stroke: var(--fog);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  transition:
+    fill 600ms var(--out),
+    stroke 600ms var(--out);
+}
+dv-story .node text {
+  font: 500 15px var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  fill: var(--fog);
+  transition: fill 600ms var(--out);
+}
+dv-story .node.now circle {
+  fill: var(--amber-500);
+  stroke: var(--amber-300);
+}
+dv-story .node.now text {
+  fill: var(--amber-300);
+}
+dv-story .node.done circle {
+  fill: var(--paper);
+  stroke: var(--paper);
+}
+dv-story .node.done text {
+  fill: var(--paper);
+}
+
+/* the core: an amber hexagon with a pulse */
+dv-story .core polygon {
+  fill: var(--amber-500);
+  stroke: var(--amber-200);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+dv-story .core > circle:not(.pulse) {
+  fill: var(--night);
+}
+dv-story .pulse {
+  fill: none;
+  stroke: var(--amber-500);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2600ms var(--out) infinite;
+}
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* --- step bar --------------------------------------------------------------------------- */
+
+dv-story .steps {
+  display: grid;
+  grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+  gap: 0 clamp(12px, 2vw, 28px);
+  margin: 0 auto;
+  padding: 0;
+  width: min(100%, 980px);
+  list-style: none;
+}
+dv-story .bar {
+  display: block;
+  height: 2px;
+  margin-bottom: 14px;
+  background: var(--night-line);
+  overflow: hidden;
+}
+dv-story .bar i {
+  display: block;
+  height: 100%;
+  background: var(--amber-500);
+  transform: scaleX(var(--p, 1));
+  transform-origin: 0 50%;
+}
+dv-story .steps b {
+  display: block;
+  font-weight: 500;
+  font-size: 15.5px;
+  color: var(--fog);
+  transition: color 400ms var(--out);
+}
+dv-story .no {
+  font: 500 12px var(--mono);
+  color: var(--amber-300);
+  margin-right: 6px;
+}
+dv-story .steps p {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--fog);
+  transition: opacity 400ms var(--out);
+}
+dv-story .steps .on b {
+  color: var(--paper);
+}
+dv-story.live .steps li:not(.now) p {
+  opacity: 0;
+}
+
+@media (max-width: 700px) {
+  dv-story .node text {
+    font-size: 30px;
+  }
+  dv-story .node circle {
+    r: 11px;
+  }
+  dv-story .net {
+    width: 124%;
+    margin-left: -12%;
+  }
+  dv-story .stage {
+    overflow: hidden;
+  }
+  /* on phones only the current step is spelled out */
+  dv-story .steps b {
+    font-size: 13px;
+  }
+  dv-story .steps .no {
+    display: none;
+  }
+  dv-story.live .steps p {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    margin-top: 14px;
+  }
+  dv-story.live .steps {
+    position: relative;
+    padding-bottom: 72px;
+  }
+}

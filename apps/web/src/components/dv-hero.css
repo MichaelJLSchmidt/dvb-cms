@@ -1,0 +1,187 @@
+dv-hero {
+  position: relative;
+  isolation: isolate;
+  display: block;
+}
+
+/* --- card (dawn, night) ------------------------------------------------------------------ */
+
+dv-hero:not([variant='paper']) {
+  padding: 88px clamp(10px, 2.4vw, 36px) 0;
+}
+dv-hero .card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: max(560px, min(calc(100svh - 104px), 900px));
+  border-radius: var(--radius);
+  overflow: hidden;
+  transform-origin: 50% 0;
+}
+dv-hero .card > .in {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: clamp(36px, 6vw, 88px) clamp(22px, 7vw, 120px) clamp(28px, 4vw, 56px);
+}
+dv-hero[variant='night'] .card {
+  color: var(--paper);
+}
+
+/* the card eases back while the page scrolls on (where scroll-driven animations exist) */
+@supports (animation-timeline: view()) {
+  dv-hero .card {
+    animation: ease-back linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 80%;
+  }
+}
+@keyframes ease-back {
+  to {
+    transform: scale(0.94);
+    border-radius: calc(var(--radius) * 2);
+    filter: saturate(0.85);
+  }
+}
+
+/* seams and tags over the light */
+dv-hero .cells {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+dv-hero .seam {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: seam 1100ms var(--io) calc(var(--ring) * 340ms + 350ms) forwards;
+}
+dv-hero[variant='night'] .seam {
+  stroke: var(--night);
+}
+dv-hero .tag {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  opacity: 0;
+  animation: tag 700ms var(--out) calc(var(--n) * 160ms + 1500ms) forwards;
+}
+dv-hero .tag path {
+  fill: rgb(247 245 240 / 0.38);
+  stroke: var(--ink-900);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+dv-hero .tag text {
+  font: 500 12px var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  fill: var(--ink-900);
+}
+dv-hero[variant='night'] .tag path {
+  fill: rgb(12 22 30 / 0.45);
+  stroke: var(--paper);
+}
+dv-hero[variant='night'] .tag text {
+  fill: var(--paper);
+}
+@keyframes seam {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes tag {
+  from {
+    opacity: 0;
+    transform: translateX(-6px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- text ------------------------------------------------------------------------------- */
+
+dv-hero .label {
+  margin-bottom: 24px;
+  animation: fade var(--t4) var(--out) both;
+}
+dv-hero h1 {
+  font-size: clamp(40px, 5.2vw, 82px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  max-width: 13ch;
+}
+dv-hero .lead {
+  margin: 0;
+  max-width: 40ch;
+  font-size: clamp(16px, 1.3vw, 19px);
+  animation: fade var(--t4) var(--out) 520ms both;
+}
+dv-hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+  animation: fade var(--t4) var(--out) 680ms both;
+}
+dv-hero:not([variant='paper']) .btn.line {
+  background: rgb(247 245 240 / 0.5);
+  backdrop-filter: blur(8px);
+}
+
+/* --- paper (sub pages) ------------------------------------------------------------------ */
+
+dv-hero[variant='paper'] {
+  padding: clamp(150px, 16vw, 210px) var(--gutter) clamp(32px, 5vw, 64px);
+}
+dv-hero[variant='paper'] > .in {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+dv-hero[variant='paper'] h1 {
+  font-size: clamp(40px, 6vw, 84px);
+  max-width: 18ch;
+}
+dv-hero[variant='paper'] .lead {
+  margin-top: 30px;
+  max-width: 46ch;
+}
+
+@media (max-width: 700px) {
+  dv-hero .label {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  dv-hero .card {
+    min-height: calc(100svh - 100px);
+  }
+  /* on phones the seams stay but step back behind the text; the tags would crowd the headline */
+  dv-hero .cells {
+    opacity: 0.5;
+  }
+  dv-hero .tag {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dv-hero .seam {
+    stroke-dashoffset: 0;
+  }
+  dv-hero .tag {
+    opacity: 1;
+  }
+  dv-hero .card {
+    animation: none;
+  }
+}

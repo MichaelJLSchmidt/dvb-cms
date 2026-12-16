@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T12:48:47.800Z",
+ "generatedAt": "2026-12-16T12:57:14.577Z",
  "source": "http://localhost:3000",
  "locales": {
   "de": {
@@ -9,8 +9,8 @@
      "address": "DV Bern AG\nNussbaumstrasse 21\n3006 Bern",
      "phone": "+41 31 378 24 24",
      "email": "info@dvbern.ch",
-     "supportPhone": "+41 31 378 24 26",
-     "supportUrl": "https://www.dvbern.ch/de/support"
+     "supportPhone": "+41 31 378 24 22",
+     "supportUrl": "/de/support"
     },
     "benefits": [
      "Homeoffice und flexible Arbeitszeiten",
@@ -21,7 +21,7 @@
     ],
     "social": [
      {
-      "id": "6b1404999642c50c744a7a6c",
+      "id": "6b226f77db7f3109f5e374c1",
       "label": "LinkedIn",
       "href": "https://www.linkedin.com/company/dv-bern-ag"
      }
@@ -51,11 +51,175 @@
    ],
    "pages": [
     {
+     "id": 6,
+     "title": "Support",
+     "path": "support",
+     "showInNav": true,
+     "navOrder": 5,
+     "navHighlight": true,
+     "meta": {
+      "title": "Support – DV Bern",
+      "description": "Sie brauchen den DV Bern Support? Unsere Support-Teams sind für Sie da und helfen bei Fragen und Problemen weiter.",
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b2289cdfa4e5103a223821f",
+       "variant": "dawn",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "hero",
+       "eyebrow": "Support",
+       "heading": "Support. Wir sind für Sie da.",
+       "lead": "Von Montag bis Freitag erreichen Sie unsere Support-Teams direkt: per Telefon, E-Mail oder Fernwartung. Wählen Sie unten Ihr Produkt.",
+       "primary": {
+        "label": "Ticket erfassen",
+        "href": "https://www.dvbern.ch/de/ticketing"
+       },
+       "secondary": {
+        "label": "Fernwartung starten",
+        "href": "https://get.teamviewer.com/dvbv11"
+       },
+       "tags": "Service Desk, Fernwartung, kiBon, CR-Business, kitAdmin"
+      },
+      {
+       "id": "6b2289cdfa4e5103a223822c",
+       "anchor": "teams",
+       "blockName": null,
+       "items": [
+        {
+         "id": "6b2289cdfa4e5103a2238222",
+         "name": "IT-Services",
+         "anchor": "it-services",
+         "phone": "+41 31 378 24 22",
+         "email": "service.desk@dvbern.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238220",
+           "label": "Fernwartung starten",
+           "href": "https://get.teamviewer.com/dvbv11"
+          },
+          {
+           "id": "6b2289cdfa4e5103a2238221",
+           "label": "Ticket erfassen",
+           "href": "https://www.dvbern.ch/de/ticketing"
+          }
+         ],
+         "text": "Unser Service Desk hilft bei Fragen und Störungen rund um Arbeitsplatz, Cloud, Vor-Ort-Support, Security und Kommunikation.",
+         "hours": "Montag bis Freitag, 7.30–17.30 Uhr durchgehend",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238224",
+         "name": "CR-Business",
+         "anchor": "cr-business",
+         "phone": "+41 31 378 24 26",
+         "email": "support.crbusiness@dvbern.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238223",
+           "label": "Wartungsfenster",
+           "href": "https://www.dvbern.ch/de/support/crb-wartungsfenster"
+          }
+         ],
+         "text": "Wir arbeiten eng mit unseren Kunden, den Handelsregisterämtern, zusammen und helfen bei technischen, fachlichen und allgemeinen Anliegen.",
+         "hours": "Montag bis Freitag, 7.30–17.00 Uhr durchgehend",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238226",
+         "name": "kitAdmin",
+         "anchor": "kitadmin",
+         "phone": "+41 31 378 24 36",
+         "email": "support@kitadmin.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238225",
+           "label": "Fernwartung starten",
+           "href": "https://get.teamviewer.com/dvbv11"
+          }
+         ],
+         "text": "Für technische und organisatorische Fragen rund um die Kinderbetreuung, mit viel Know-how aus der Branche.",
+         "hours": "Montag bis Freitag, 8.00–12.00 und 13.00–17.00 Uhr",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238227",
+         "name": "ConTracker",
+         "anchor": "contracker",
+         "phone": "+41 31 378 24 19",
+         "email": "eProcurement@dvbern.ch",
+         "links": [],
+         "text": "Unser eProcurement-Team hilft bei fachlichen und technischen Fragen zu ConTracker, mit langjährigem Know-how im Vertragsmanagement.",
+         "hours": "Montag bis Freitag, 8.00–12.00 und 13.00–17.00 Uhr",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238229",
+         "name": "DecisionAdvisor",
+         "anchor": "decisionadvisor",
+         "phone": "+41 31 378 24 19",
+         "email": "eProcurement@dvbern.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238228",
+           "label": "decisionadvisor.ch",
+           "href": "https://decisionadvisor.ch/"
+          }
+         ],
+         "text": "Unser eProcurement-Team hilft bei fachlichen und technischen Fragen zu DecisionAdvisor, mit langjährigem Know-how im Beschaffungswesen.",
+         "hours": "Montag bis Freitag, 8.00–12.00 und 13.00–17.00 Uhr",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a223822b",
+         "name": "kiBon",
+         "anchor": "kibon",
+         "phone": "+41 31 378 24 33",
+         "email": "support@kibon.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a223822a",
+           "label": "Fernwartung starten",
+           "href": "https://get.teamviewer.com/dvbv11"
+          }
+         ],
+         "text": "Für technische Fragen zum Betreuungsgutscheinsystem kiBon, für die verantwortlichen Stellen der Kantone (gemäss Vertrag).",
+         "hours": "Montag bis Freitag, 8.00–12.00 und 13.00–16.30 Uhr",
+         "note": "Sie stellen einen Antrag? Bitte wenden Sie sich an die zuständige Stelle Ihrer Gemeinde oder Ihres Kantons."
+        }
+       ],
+       "blockType": "contacts",
+       "eyebrow": "Ansprechstellen",
+       "heading": "Ihr Produkt. Ihr Support-Team.",
+       "lead": "Jedes Produkt hat sein eigenes Team, das Ihre Fachsprache spricht."
+      },
+      {
+       "id": "6b2289cdfa4e5103a223822d",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "cta",
+       "eyebrow": "Sicherheit",
+       "heading": "Sicherheitsvorfall? Melden Sie ihn sofort.",
+       "text": "Vermuten Sie, dass eines unserer Produkte oder Services gefährdet ist? Melden Sie es uns umgehend. Herzlichen Dank!",
+       "link": {
+        "label": "Vorfall melden",
+        "href": "mailto:datenschutz@dvbern.ch"
+       },
+       "secondary": {
+        "label": null,
+        "href": null
+       }
+      }
+     ]
+    },
+    {
      "id": 5,
      "title": "Kontakt",
      "path": "kontakt",
      "showInNav": true,
      "navOrder": 90,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -63,7 +227,7 @@
      },
      "layout": [
       {
-       "id": "6b14049a9642c50c744a7a7e",
+       "id": "6b226f79db7f3109f5e374e7",
        "person": null,
        "anchor": null,
        "blockName": null,
@@ -79,6 +243,7 @@
      "path": "ueber-uns/team",
      "showInNav": true,
      "navOrder": 60,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -86,7 +251,7 @@
      },
      "layout": [
       {
-       "id": "6b14049a9642c50c744a7a7c",
+       "id": "6b226f79db7f3109f5e374e5",
        "variant": "paper",
        "anchor": null,
        "blockName": null,
@@ -101,10 +266,11 @@
        "secondary": {
         "label": null,
         "href": null
-       }
+       },
+       "tags": null
       },
       {
-       "id": "6b14049a9642c50c744a7a7d",
+       "id": "6b226f79db7f3109f5e374e6",
        "showFilter": true,
        "anchor": null,
        "blockName": null,
@@ -118,6 +284,7 @@
      "path": "karriere/jobs",
      "showInNav": false,
      "navOrder": 10,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -125,7 +292,7 @@
      },
      "layout": [
       {
-       "id": "6b14049a9642c50c744a7a7b",
+       "id": "6b226f79db7f3109f5e374e4",
        "anchor": null,
        "blockName": null,
        "blockType": "jobList",
@@ -140,6 +307,7 @@
      "path": "karriere",
      "showInNav": true,
      "navOrder": 50,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -147,7 +315,7 @@
      },
      "layout": [
       {
-       "id": "6b14049a9642c50c744a7a78",
+       "id": "6b226f79db7f3109f5e374e1",
        "variant": "dawn",
        "anchor": null,
        "blockName": null,
@@ -162,10 +330,11 @@
        "secondary": {
         "label": null,
         "href": null
-       }
+       },
+       "tags": null
       },
       {
-       "id": "6b14049a9642c50c744a7a79",
+       "id": "6b226f79db7f3109f5e374e2",
        "anchor": "stellen",
        "blockName": null,
        "blockType": "jobList",
@@ -173,15 +342,20 @@
        "branches": []
       },
       {
-       "id": "6b14049a9642c50c744a7a7a",
+       "id": "6b226f79db7f3109f5e374e3",
        "anchor": null,
        "blockName": null,
        "blockType": "cta",
+       "eyebrow": null,
        "heading": "Keine passende Stelle?",
        "text": "Schick uns deine Spontanbewerbung.",
        "link": {
         "label": "Kontakt aufnehmen",
         "href": "/de/kontakt"
+       },
+       "secondary": {
+        "label": null,
+        "href": null
        }
       }
      ]
@@ -192,6 +366,7 @@
      "path": "",
      "showInNav": false,
      "navOrder": 10,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -199,86 +374,275 @@
      },
      "layout": [
       {
-       "id": "6b14049a9642c50c744a7a6e",
+       "id": "6b228098643cb1035b341d70",
        "variant": "dawn",
        "anchor": null,
        "blockName": null,
        "blockType": "hero",
-       "eyebrow": "DV Bern",
-       "heading": "Digital Value für ein neues Morgen.",
-       "lead": "Seit über 50 Jahren verbinden wir Menschen, Leidenschaft und Technologie: Digital Consulting, Softwareentwicklung und IT-Services aus Bern.",
+       "eyebrow": "Digital Consulting · Software · IT-Services",
+       "heading": "Digital Value. Für ein neues Morgen.",
+       "lead": "Wir beraten, entwickeln und betreiben, seit fast 50 Jahren aus Bern. Für Verwaltungen, Sozialversicherungen und Unternehmen, die digital vorankommen wollen.",
        "primary": {
+        "label": "Kontakt aufnehmen",
+        "href": "/de/kontakt"
+       },
+       "secondary": {
         "label": "Offene Stellen",
         "href": "/de/karriere/jobs"
        },
-       "secondary": {
-        "label": "Kontakt",
-        "href": "/de/kontakt"
-       }
+       "tags": "Bern, ISO 27001, 200+ Mitarbeitende, E-Government, KI"
       },
       {
-       "id": "6b14049a9642c50c744a7a72",
+       "id": "6b228098643cb1035b341d77",
        "anchor": null,
        "blockName": null,
        "items": [
         {
-         "id": "6b14049a9642c50c744a7a6f",
-         "value": "50+",
-         "label": "Jahre Erfahrung"
+         "id": "6b228098643cb1035b341d71",
+         "name": "Kanton Bern",
+         "logo": null
         },
         {
-         "id": "6b14049a9642c50c744a7a70",
-         "value": "300+",
+         "id": "6b228098643cb1035b341d72",
+         "name": "Stadt Bern",
+         "logo": null
+        },
+        {
+         "id": "6b228098643cb1035b341d73",
+         "name": "Stadt Luzern",
+         "logo": null
+        },
+        {
+         "id": "6b228098643cb1035b341d74",
+         "name": "Kanton Appenzell Ausserrhoden",
+         "logo": null
+        },
+        {
+         "id": "6b228098643cb1035b341d75",
+         "name": "Ausgleichskasse des Kantons Bern",
+         "logo": null
+        },
+        {
+         "id": "6b228098643cb1035b341d76",
+         "name": "WORKCONTROL Suisse AG",
+         "logo": null
+        }
+       ],
+       "blockType": "logos",
+       "heading": "Vertrauen auf DV Bern"
+      },
+      {
+       "id": "6b228098643cb1035b341d7c",
+       "anchor": null,
+       "blockName": null,
+       "items": [
+        {
+         "id": "6b228098643cb1035b341d78",
+         "value": "49",
+         "label": "Jahre Digital Value"
+        },
+        {
+         "id": "6b228098643cb1035b341d79",
+         "value": "200+",
          "label": "Mitarbeitende"
         },
         {
-         "id": "6b14049a9642c50c744a7a71",
+         "id": "6b228098643cb1035b341d7a",
+         "value": "ISO 27001",
+         "label": "zertifizierte IT-Services"
+        },
+        {
+         "id": "6b228098643cb1035b341d7b",
          "value": "3",
-         "label": "Geschäftsbereiche"
+         "label": "Bereiche aus einer Hand"
         }
        ],
        "blockType": "stats"
       },
       {
-       "id": "6b14049a9642c50c744a7a76",
+       "id": "6b228098643cb1035b341d80",
        "anchor": null,
        "blockName": null,
        "cards": [
         {
-         "id": "6b14049a9642c50c744a7a73",
+         "id": "6b228098643cb1035b341d7d",
+         "art": "rings",
          "image": null,
          "title": "Digital Consulting",
-         "text": "Strategie, Digitalisierung, digitale Transformation und KI.",
-         "href": null
+         "text": "Strategie, Digitalisierung, digitale Transformation und künstliche Intelligenz. Wir bringen Licht ins Dunkel und begleiten Sie auf Ihrem Weg.",
+         "href": "https://www.dvbern.ch/de/digital-consulting"
         },
         {
-         "id": "6b14049a9642c50c744a7a74",
+         "id": "6b228098643cb1035b341d7e",
+         "art": "bars",
          "image": null,
          "title": "Softwareentwicklung",
-         "text": "Von der Idee zur Software. Agil und mit Blick in die Zukunft.",
-         "href": null
+         "text": "Sie haben eine Business-Idee, wir entwickeln die passende Software: von der Analyse über Konzeption und Visualisierung bis zum Sorglos-Paket.",
+         "href": "https://www.dvbern.ch/de/softwareentwicklung"
         },
         {
-         "id": "6b14049a9642c50c744a7a75",
+         "id": "6b228098643cb1035b341d7f",
+         "art": "nodes",
          "image": null,
          "title": "IT-Services",
-         "text": "Workplace, Cloud, Onsite-Support, Security und Kommunikation.",
-         "href": null
+         "text": "Consult, Workplace, Cloud, Vor-Ort-Support sowie Security & Kommunikation. ISO 27001 zertifiziert, damit Ihre Geschäftsprozesse laufen.",
+         "href": "https://www.dvbern.ch/de/it-services"
         }
        ],
        "blockType": "cardGrid",
-       "heading": "Was wir tun"
+       "eyebrow": "Leistungen",
+       "heading": "Drei Bereiche. Ein Anspruch.",
+       "lead": "Von der Strategie über die Software bis zum Betrieb: alles aus einer Hand, unabhängig und massgeschneidert."
       },
       {
-       "id": "6b14049a9642c50c744a7a77",
+       "id": "6b228098643cb1035b341d85",
+       "anchor": null,
+       "blockName": null,
+       "steps": [
+        {
+         "id": "6b228098643cb1035b341d81",
+         "title": "Verstehen",
+         "text": "Wir klären mit Ihnen Ziele, Abläufe und Rahmenbedingungen.",
+         "nodes": "Ziele, Prozesse, Gesetz"
+        },
+        {
+         "id": "6b228098643cb1035b341d82",
+         "title": "Entwickeln",
+         "text": "Unsere Teams bauen Software, die sich in Ihre Landschaft fügt.",
+         "nodes": "Fachanwendung, Schnittstellen, Daten"
+        },
+        {
+         "id": "6b228098643cb1035b341d83",
+         "title": "Betreiben",
+         "text": "Wir betreiben Ihre Systeme sicher, ISO 27001 zertifiziert, in der Schweiz.",
+         "nodes": "Hosting, Sicherheit, Support"
+        },
+        {
+         "id": "6b228098643cb1035b341d84",
+         "title": "Weiterdenken",
+         "text": "Mit KI und neuen Ideen entwickeln wir Ihre Lösungen gemeinsam weiter.",
+         "nodes": "KI, Automatisierung, Analyse"
+        }
+       ],
+       "blockType": "story",
+       "eyebrow": "Vorgehen",
+       "heading": "Vom Bedarf zum Betrieb. Mit einem Partner.",
+       "lead": "Wir begleiten Vorhaben von der ersten Frage bis zum sicheren Betrieb, mit denselben Menschen über alle Phasen."
+      },
+      {
+       "id": "6b228098643cb1035b341d86",
+       "art": "wave",
+       "tone": "dark",
+       "flip": null,
+       "anchor": null,
+       "blockName": null,
+       "blockType": "feature",
+       "eyebrow": "Künstliche Intelligenz",
+       "heading": "KI mit Augenmass. Dort, wo sie wirklich entlastet.",
+       "text": "Wir setzen künstliche Intelligenz ein, wo sie messbar hilft: etwa bei WORKCONTROL Suisse, wo eine neue Plattform Kundenanfragen kategorisiert und automatisiert. Von der Strategie bis zum sicheren Betrieb.",
+       "link": {
+        "label": "KI-Beratung entdecken",
+        "href": "https://www.dvbern.ch/de/digital-consulting#kunstliche-intelligenz"
+       }
+      },
+      {
+       "id": "6b228098643cb1035b341d8c",
+       "anchor": null,
+       "blockName": null,
+       "items": [
+        {
+         "id": "6b228098643cb1035b341d87",
+         "art": "nodes",
+         "title": "Kantone & Gemeinden",
+         "text": "Steuerveranlagung, Handelsregister und Betreuungsgutscheine: Fachlösungen, auf die sich Verwaltungen seit Jahren verlassen."
+        },
+        {
+         "id": "6b228098643cb1035b341d88",
+         "art": "wave",
+         "title": "Sozialversicherungen",
+         "text": "Berechnung und Auszahlung von AHV- und IV-Leistungen der 1. Säule für Ausgleichskassen."
+        },
+        {
+         "id": "6b228098643cb1035b341d89",
+         "art": "rings",
+         "title": "Bildung & Betreuung",
+         "text": "kiBon für Betreuungsgutscheine, kiBon Stip für Stipendien, eSAD für schulärztliche Dossiers und kitAdmin für Kitas."
+        },
+        {
+         "id": "6b228098643cb1035b341d8a",
+         "art": "steps",
+         "title": "Bau & Beschaffung",
+         "text": "DAHochbau für Bauvergaben und DecisionAdvisor für Ausschreibungen, inklusive Mini-Tender."
+        },
+        {
+         "id": "6b228098643cb1035b341d8b",
+         "art": "bars",
+         "title": "Unternehmen",
+         "text": "IT-Services vom Arbeitsplatz bis in die Cloud, Vertragsmanagement mit ConTracker und KI im Kundenservice."
+        }
+       ],
+       "blockType": "numbered",
+       "eyebrow": "Für wen wir arbeiten",
+       "heading": "Branchen. Wo unsere Software den Alltag trägt.",
+       "lead": "Viele unserer Fachlösungen laufen seit Jahren bei Kantonen, Gemeinden und Sozialversicherungen."
+      },
+      {
+       "id": "6b228098643cb1035b341d8d",
        "anchor": null,
        "blockName": null,
        "blockType": "jobTeaser",
-       "heading": "Gestalte mit uns das Morgen",
-       "text": "Wir suchen Menschen mit Leidenschaft.",
+       "heading": "Karriere. Gestalte mit uns das Morgen.",
+       "text": "Great Place to Work® zertifiziert, flexibel und mitten in Bern. Wir suchen Menschen mit Leidenschaft.",
        "link": {
         "label": "Alle Stellen",
         "href": "/de/karriere/jobs"
+       }
+      },
+      {
+       "id": "6b228098643cb1035b341d92",
+       "anchor": null,
+       "blockName": null,
+       "items": [
+        {
+         "id": "6b228098643cb1035b341d8e",
+         "question": "Arbeitet DV Bern nur für die öffentliche Hand?",
+         "answer": "Nein. Viele unserer Fachlösungen laufen bei Kantonen, Gemeinden und Ausgleichskassen. Unsere IT-Services und unsere Beratung nutzen aber ebenso Unternehmen und Organisationen jeder Grösse."
+        },
+        {
+         "id": "6b228098643cb1035b341d8f",
+         "question": "Wie sicher sind die IT-Services?",
+         "answer": "Unsere IT-Services sind nach ISO 27001 zertifiziert. Je nach Anforderungen an Datenschutz und Verfügbarkeit betreiben wir Ihre Lösungen in unserer Private Cloud oder in der Public Cloud."
+        },
+        {
+         "id": "6b228098643cb1035b341d90",
+         "question": "Wie erreiche ich den Support?",
+         "answer": "Telefonisch unter +41 31 378 24 26 oder über unser Support-Portal. Wählen Sie Ihr Produkt aus und los geht’s."
+        },
+        {
+         "id": "6b228098643cb1035b341d91",
+         "question": "Kann ich mich spontan bewerben?",
+         "answer": "Ja. Wenn keine passende Stelle ausgeschrieben ist, freuen wir uns über deine Spontanbewerbung."
+        }
+       ],
+       "blockType": "faq",
+       "eyebrow": "FAQ",
+       "heading": "Fragen. Kurz beantwortet."
+      },
+      {
+       "id": "6b228098643cb1035b341d93",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "cta",
+       "eyebrow": "Kontakt",
+       "heading": "Ihr Vorhaben. Sprechen wir darüber.",
+       "text": "Wir freuen uns auf Ihre Kontaktaufnahme und überzeugen Sie gerne auch persönlich.",
+       "link": {
+        "label": "Kontakt aufnehmen",
+        "href": "/de/kontakt"
+       },
+       "secondary": {
+        "label": "+41 31 378 24 24",
+        "href": "tel:+41313782424"
        }
       }
      ]
@@ -302,7 +666,7 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.611Z",
+     "publishedAt": "2026-12-16T11:01:13.232Z",
      "introHtml": "<p>EFZ Plattformentwicklung (Start 2027)</p><p>Entdecke deine Zukunft im IT-Universum 🚀</p>",
      "tasksHtml": "<ul class=\"list-bullet\"><li><strong>Spannende Projekte:</strong> Du wirst an coolen Projekten arbeiten und kannst deine eigenen Ideen einbringen.</li><li><strong>Plattform-Entwicklung:</strong> Du lernst, wie man spezielle Softwarelösungen (Container) erstellt, Linux-Computer verwaltet und Server einrichtet. Ausserdem wirst du Netzwerke und Firewalls einrichten, Windows-Computer und Server betreuen, Software installieren und verteilen, Handys und Tablets verwalten und Cloud-Dienste sowie E-Mails betreuen.</li><li><strong>Support:</strong> Du hilfst dabei, Anfragen von Kunden am Telefon oder über ein Online-Ticketsystem zu bearbeiten.</li></ul>",
      "profileHtml": "<ul class=\"list-bullet\"><li><strong>Sekundarschulabschluss oder 10. Schuljahr:</strong> Mit guten Mathematiknoten bist du bei uns goldrichtig.</li><li><strong>Multicheck und Zeugnisse:</strong> Bitte sende uns deine Zeugnisse ab der 7. Klasse zu.</li><li><strong>Leidenschaft für komplexe Aufgaben:</strong> Du liebst es, knifflige Probleme zu lösen und arbeitest genau.</li><li><strong>Teamplayer:</strong> Du bist kommunikativ und liebst die Zusammenarbeit im Team.</li><li><strong>Analytisches Denken:</strong> Komplexe Zusammenhänge verstehst du im Handumdrehen.</li><li><strong>Technikaffinität:</strong> Trends faszinieren dich und du bist handwerklich geschickt.</li></ul>",
@@ -331,11 +695,11 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/beb7cb50-9ad4-9c47-2791-58999d1b0aa4?jp=ABACUS",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.562Z",
+     "publishedAt": "2026-12-16T11:01:13.168Z",
      "introHtml": "<p>Als Leiter:in Verkauf verantwortest du die Umsetzung der strategischen Initiative für den Aufbau und die Weiterentwicklung einer kundenzentrierten Verkaufsorganisation. Die Rolle verbindet Marktverständnis, Kundenbedürfnisse und technologische Kompetenz zu einer klaren Marktbearbeitung und profitablem Wachstum. Im Zentrum stehen die Gewinnung neuer Kunden und die gemeinsame Vermarktung von Beratung, Softwarelösungen und IT-Services. Dabei prägst du die strategische Ausrichtung mit deiner fundierten Erfahrung und stellst sicher, dass Konzepte und Massnahmen sowohl wirtschaftlich tragfähig als auch optimal auf unsere Organisation abgestimmt sind.</p><p>Die aktive Gewinnung von Neukunden sowie der Ausbau unserer Marktposition und Marktanteile in den von dir verantworteten Value Streams motivieren dich jeden Tag. Dank deiner ausgeprägten Markt- und Vertriebskompetenz erkennst du Chancen frühzeitig und entwickelst daraus konkrete Wachstumspotenziale.</p><p>Gesucht ist eine unternehmerisch denkende, verbindliche Führungspersönlichkeit mit ausgeprägter Kundenorientierung. Mit deiner Erfahrung, deiner überzeugenden Persönlichkeit und deinem sicheren Auftreten bewegst du dich auf allen Stakeholder-Ebenen souverän und verhandlungssicher in mehreren Landessprachen. Du verstehst es, langfristige Beziehungen aufzubauen, unterschiedliche Interessen zusammenzuführen und gemeinsame Lösungen erfolgreich umzusetzen.</p><p>Du verfügst über einen Hochschulabschluss in Betriebswirtschaft, Wirtschaftsinformatik, Informatik oder einer vergleichbaren Qualifikation und bringst mehrjährige Erfahrungen im Verkauf sowohl im B2B als auch B2G mit. Du übernimmst gerne Verantwortung und teilst dein fundiertes betriebswirtschaftliches sowie technisches Wissen aktiv im Team. Durch deinen Beitrag förderst du die kontinuierliche Weiterentwicklung der Organisation und leistest einen entscheidenden Beitrag zu deren nachhaltigem Erfolg.</p>",
      "tasksHtml": "",
      "profileHtml": "",
-     "offerHtml": "<ul class=\"list-bullet\"><li>Ein spannendes IT-Umfeld mit Menschen, die etwas bewegen wollen</li><li>Eine verantwortungsvolle Position mit viel Gestaltungsspielraum und unternehmerischer Freiheit</li><li>Die Möglichkeit, Kundenbeziehungen, Geschäftsentwicklung und die Weiterentwicklung der Organisation aktiv mitzugestalten</li><li>Direkte Einflussmöglichkeiten und Mitsprache bei strategischen und operativen Entscheidungen</li><li>Ein innovatives Umfeld mit anspruchsvollen und individuellen IT-Lösungen statt reiner Mainstream-Ansätze</li><li>Ein erfahrenes, motiviertes und familiäres Team mit aktivem Wissensaustausch</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von FELFEL und verschiedenen kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Ein spannendes IT-Umfeld mit Menschen, die etwas bewegen wollen</li><li>Eine verantwortungsvolle Position mit viel Gestaltungsspielraum und unternehmerischer Freiheit</li><li>Die Möglichkeit, Kundenbeziehungen, Geschäftsentwicklung und die Weiterentwicklung der Organisation aktiv mitzugestalten</li><li>Direkte Einflussmöglichkeiten und Mitsprache bei strategischen und operativen Entscheidungen</li><li>Ein innovatives Umfeld mit anspruchsvollen und individuellen IT-Lösungen statt reiner Mainstream-Ansätze</li><li>Ein erfahrenes, motiviertes und familiäres Team mit aktivem Wissensaustausch</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von FELFEL und verschiedenen kostenlosen Getränken</li></ul>",
      "contact": {
       "name": "Lena Muster",
       "function": "HR Business Partner",
@@ -360,11 +724,11 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/17be44e3-2ee8-e041-f95a-057f0beb4538?jp=ABACUS",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.505Z",
+     "publishedAt": "2026-12-16T11:01:13.111Z",
      "introHtml": "<p>Du möchtest nicht nur IT-Services betreuen, sondern Kunden begeistern, nachhaltige Beziehungen aufbauen und die digitale Zukunft von Schweizer KMU aktiv mitgestalten? Bei uns erwarten dich viel Eigenverantwortung, technologischer Gestaltungsspielraum und ein engagiertes Team, das gemeinsam etwas bewegen will.</p><p>Wir suchen per sofort oder nach Vereinbarung eine erfahrene Persönlichkeit, die IT-Kompetenz, Kundenorientierung und unternehmerisches Denken verbindet.</p>",
      "tasksHtml": "<ul class=\"list-bullet\"><li>Eigenverantwortliche Betreuung und Weiterentwicklung eines bestehenden KMU-Kundenportfolios</li><li>Sicherstellung der Servicequalität, SLA-Einhaltung und professionelles Eskalationsmanagement</li><li>Koordination von Kundenanliegen zwischen Support, Engineering, Consulting und Sales</li><li>Durchführung von Service Reviews und kontinuierliche Optimierung der IT-Dienstleistungen</li><li>Technische Beratung, Identifikation von Cross- und Upselling-Potenzialen sowie Begleitung von Verkaufschancen bis zum Kundenentscheid</li><li>Strategische Weiterentwicklung der Kunden-IT unter Einbezug neuer Technologien</li></ul>",
      "profileHtml": "<ul class=\"list-bullet\"><li>Abgeschlossene Ausbildung in Informatik, Wirtschaftsinformatik oder eine gleichwertige IT-Qualifikation</li><li>Mindestens fünf Jahre Berufserfahrung im IT Service Management, Service Delivery Management oder Technical Account Management</li><li>Mehrjährige Erfahrung bei einem IT-Service-Provider, MSP oder IT-Systemhaus mit eigenständiger B2B-Kunden- und Serviceverantwortung</li><li>Fundiertes technisches Verständnis von Microsoft 365, Cloud, Modern Workplace, IT-Infrastruktur, Cybersecurity und Managed Services</li><li>Praxiserfahrung mit ITIL-Prozessen, SLA- und KPI-Management sowie Incident-, Problem- und Change Management</li><li>Erfahrung in der technischen Verkaufsberatung und kommerziellen Kundenentwicklung</li><li>Unternehmerisches Denken, ausgeprägte Serviceorientierung und eine selbstständige, strukturierte Arbeitsweise</li><li>Kommunikationsstärke und souveränes Auftreten auf Geschäftsleitungsebene</li><li>Sehr gute Deutschkenntnisse in Wort und Schrift</li></ul><h3>Von Vorteil sind zudem</h3><ul class=\"list-bullet\"><li>Erfahrung im Schweizer KMU-Umfeld</li><li>ITIL-Zertifizierung oder weiterführende ITSM-Ausbildung</li><li>Erfahrung im IT-Projektmanagement und in der IT-Budgetplanung</li><li>Kenntnisse in Digitalisierung, KI und Prozessautomatisierung</li><li>Gute Englischkenntnisse</li></ul>",
-     "offerHtml": "<ul class=\"list-bullet\"><li>Viel Eigenverantwortung und ein vielseitiges Portfolio etablierter KMU Kunden</li><li>Ein umfassendes und innovatives IT Serviceportfolio</li><li>Gestaltungsmöglichkeiten rund um Digitalisierung, KI und Automatisierung</li><li>Innovatives Arbeiten statt Standardlösungen</li><li>Team mit viel Energie und Drive</li><li>Flexibles Arbeitsmodell mit hybriden Möglichkeiten und Option für Auslandarbeit</li><li>Freie Wahl deines Setups (Windows, Linux, Mac)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Übernahme Halbtax-Abo</li><li>Beteiligung am Mobile-Abo</li><li>Möglichkeit zum Ferienkauf</li><li>Vergünstigte Parkplätze in der Tiefgarage</li><li>Fitness- und Ruheraum vor Ort</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von Felfel und verschiedenen kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Viel Eigenverantwortung und ein vielseitiges Portfolio etablierter KMU Kunden</li><li>Ein umfassendes und innovatives IT Serviceportfolio</li><li>Gestaltungsmöglichkeiten rund um Digitalisierung, KI und Automatisierung</li><li>Innovatives Arbeiten statt Standardlösungen</li><li>Team mit viel Energie und Drive</li><li>Flexibles Arbeitsmodell mit hybriden Möglichkeiten und Option für Auslandarbeit</li><li>Freie Wahl deines Setups (Windows, Linux, Mac)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Übernahme Halbtax-Abo</li><li>Beteiligung am Mobile-Abo</li><li>Möglichkeit zum Ferienkauf</li><li>Vergünstigte Parkplätze in der Tiefgarage</li><li>Fitness- und Ruheraum vor Ort</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von Felfel und verschiedenen kostenlosen Getränken</li></ul>",
      "contact": {
       "name": "Lena Muster",
       "function": "HR Business Partner",
@@ -389,11 +753,11 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/d5fcff7a-db74-7cd2-90c8-0b269791d010?jp=ABACUS",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.435Z",
+     "publishedAt": "2026-12-16T11:01:13.042Z",
      "introHtml": "<p>Du willst Arbeitsplätze nicht nur verwalten, sondern Standards setzen, die sicher und zuverlässig funktionieren? Dann passt du zu uns. Die DV Bern entwickelt Software und betreibt IT Services für öffentliche Verwaltungen und Unternehmen aus regulierten Branchen. Im Team Smart Workplace verstärkst du unser Client Management und betreust Windows und Apple Geräte über den gesamten Lifecycle, in Cloud und Hybridumgebungen. Du arbeitest mit NinjaOne, Microsoft Intune und Microsoft Entra ID und setzt konsequent auf Standardisierung und Automatisierung. Unser Massstab ist eine hohe Servicequalität und die Zufriedenheit unserer Kundschaft.</p>",
      "tasksHtml": "<ul class=\"list-bullet\"><li>Du betreibst das Client Management mit NinjaOne, Microsoft Intune und Microsoft Entra ID und entwickelst es weiter.</li><li>Du stellst Windows Geräte mit NinjaOne und Windows Autopilot bereit und verwaltest macOS und iOS über den Apple Business Manager.</li><li>Du steuerst Updates, Treiber und Firmware mit NinjaOne und Microsoft Intune und überwachst die Compliance.</li><li>Du konzipierst und pflegst Policies für Konfiguration, Compliance und Security, zum Beispiel BitLocker, Windows LAPS, Microsoft Defender und Security Baselines.</li><li>Du paketierst und verteilst Anwendungen (MSI, EXE, Microsoft 365 Apps) über den gesamten Lifecycle und automatisierst wiederkehrende Aufgaben mit PowerShell, NinjaOne und Microsoft Graph.</li><li>Du analysierst Störungen im 2nd und 3rd Level bis zur Ursache und bearbeitest Incidents, Problems und Changes in unserem ITSM Tool.</li><li>Du arbeitest eng mit Security und Network zusammen und übernimmst Pikettbereitschaft</li></ul>",
      "profileHtml": "<ul class=\"list-bullet\"><li>Abgeschlossene Informatikausbildung EFZ oder vergleichbar, Weiterbildung HF oder FH von Vorteil</li><li>Mehrjährige Erfahrung im Client Management mit NinjaOne oder einer vergleichbaren RMM-Lösung sowie mit Microsoft Intune und Windows 11</li><li>Sehr gute Kenntnisse in Active Directory, Microsoft Entra ID (Hybrid Join, MFA), Group Policies und Patch Management</li><li>Erfahrung mit Endpoint Security, zum Beispiel Microsoft Defender, ESET, BitLocker und Windows LAPS</li><li>Erfahrung mit ITIL Prozessen und einem ITSM Tool</li><li>Ausgeprägte Dienstleistungsorientierung, analytische und selbstständige Arbeitsweise</li><li>Sehr gute Deutschkenntnisse (Muttersprache oder verhandlungssicher)</li><li>Makelloser Ruf und Bereitschaft zur Sicherheitsüberprüfung mit Strafregisterauszug</li></ul><p>Von Vorteil</p><ul class=\"list-bullet\"><li>Erfahrung mit Windows Autopilot</li><li>Erfahrung mit dem Apple Business Manager und der Verwaltung von Apple Geräten</li><li>Kenntnisse in Microsoft Graph und JSON</li><li>Zertifizierung Microsoft 365 Certified: Endpoint Administrator Associate (MD-102)</li><li>Gute Englischkenntnisse</li></ul>",
-     "offerHtml": "<ul class=\"list-bullet\"><li>Ein IT Umfeld mit Menschen, die gemeinsam etwas bewegen wollen</li><li>Vielseitige Aufgaben in einem modernen Technologieumfeld</li><li>Aktive Mitgestaltung bei der Weiterentwicklung unserer Client Management Produkte</li><li>Ein Team erfahrener Engineers mit aktivem Wissenstransfer</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes (Windows oder MacOS)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz in Bern</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit Verpflegung von Felfel und kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Ein IT Umfeld mit Menschen, die gemeinsam etwas bewegen wollen</li><li>Vielseitige Aufgaben in einem modernen Technologieumfeld</li><li>Aktive Mitgestaltung bei der Weiterentwicklung unserer Client Management Produkte</li><li>Ein Team erfahrener Engineers mit aktivem Wissenstransfer</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes (Windows oder MacOS)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz in Bern</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit Verpflegung von Felfel und kostenlosen Getränken</li></ul>",
      "contact": {
       "name": "Lena Muster",
       "function": "HR Business Partner",
@@ -418,11 +782,11 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/b064b3f5-3ba7-9132-99df-6d3a1f30e837?jp=ABACUS",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.375Z",
+     "publishedAt": "2026-12-16T11:01:12.982Z",
      "introHtml": "<p>Du bringst mehrere Jahre Erfahrung in Microsoft On-Premises-Umgebungen mit und willst mehr als nur Systeme betreiben? In unserem Team Smart Workplace verantwortest du den Betrieb und die Weiterentwicklung unserer Microsoft On-Premises-Plattform sowie unserer Citrix Virtual Apps und Desktops Umgebung. Du übernimmst technische Verantwortung, denkst Architektur ganzheitlich und setzt auf saubere Standards sowie reproduzierbare Automatisierung. Als technische Schlüsselfigur im Bereich IT Services bringst du Themen gemeinsam mit Network und Security nachhaltig voran.</p>",
      "tasksHtml": "<ul class=\"list-bullet\"><li>Du konzipierst, setzt um und entwickelst anspruchsvolle Microsoft On-Prem Lösungen weiter, insbesondere Windows Server und Active Directory und Applikation Integration.</li><li>Du betreibst unsere Citrix Virtual Apps and Desktops Plattform inklusive Gateway und ADC und verantwortest deren Lifecycle.</li><li>Du leitest technische Projekte von Migrationen, Modernisierungen und Upgrades bis zur Inbetriebnahme und Übergabe in den Regelbetrieb.</li><li>Du analysierst komplexe Störungen im 2nd und 3rd Level, findest die Ursache und behebst sie nachhaltig.</li><li>Du treibst Automatisierung und Standardisierung voran und dokumentierst Lösungen, Standards und Betriebsprozesse.</li><li>Du teilst dein Wissen im Team und übernimmst Pikettbereitschaft (ca. alle 2 Monate).</li></ul>",
      "profileHtml": "<ul class=\"list-bullet\"><li>Abgeschlossene Informatik Ausbildung (EFZ, HF, FH) oder gleichwertige Berufserfahrung</li><li>Mehrjährige Erfahrung als System Engineer in Microsoft On Premises Umgebungen</li><li>Sehr gute Kenntnisse in Windows Server und Active Directory</li><li>Fundierte Erfahrung mit Citrix Virtual Apps and Desktops Gateway und ADC</li><li>Ausgeprägte Dienstleistungsorientierung, hohe Selbstständigkeit und Eigenverantwortung</li><li>Sehr gute Deutschkenntnisse (Muttersprache oder verhandlungssicher)</li><li>Makelloser Ruf und Bereitschaft zur Sicherheitsüberprüfung mit Strafregisterauszug</li></ul><p>Von Vorteil</p><ul class=\"list-bullet\"><li>Erfahrung im Bereich Identity und Privileged Access Management (IAM/PAM)</li><li>Erfahrung mit ITIL-Prozessen (Incident, Problem, Change)</li><li>Automatisierung mit PowerShell und Configuration Management</li></ul>",
-     "offerHtml": "<ul class=\"list-bullet\"><li>Echte technische Verantwortung in einer komplexen On-Premises Plattform</li><li>Grosser Gestaltungsfreiraum und Mitsprache bei Architektur und Standards</li><li>Aktiver Wissenstransfer im Team erfahrener Senior Engineers</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes (Windows oder MacOS)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz in Bern</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit Verpflegung von Felfel und kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Echte technische Verantwortung in einer komplexen On-Premises Plattform</li><li>Grosser Gestaltungsfreiraum und Mitsprache bei Architektur und Standards</li><li>Aktiver Wissenstransfer im Team erfahrener Senior Engineers</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes (Windows oder MacOS)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz in Bern</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit Verpflegung von Felfel und kostenlosen Getränken</li></ul>",
      "contact": {
       "name": "Lena Muster",
       "function": "HR Business Partner",
@@ -447,11 +811,11 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/69547497-1be9-64da-50bd-3a883e2e46a5?jp=ABACUS",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.299Z",
+     "publishedAt": "2026-12-16T11:01:12.913Z",
      "introHtml": "<p>Gemeinsam mit deinem Team setzt du fachliche Anforderungen in zuverlässige Geschäftslogik um, entwickelst Schnittstellen und automatisierst administrative Abläufe. Du begleitest neue Funktionen von der Analyse und Konzeption über Code Reviews und automatisierte Tests bis zum Deployment. Dabei sorgst du mit deinem Team für stabile, sichere und leistungsfähige Anwendungen.</p><p>Mit deinem DevOps-Verständnis blickst du über den Code hinaus. Du entwickelst unsere CI/CD-Pipelines weiter, bringst dein Know-how in den Bereichen Containerisierung und Deployment ein und arbeitest eng mit Softwareentwicklung, Architektur und Betrieb zusammen. So gestaltest du unsere Entwicklungs- und Betriebsumgebung aktiv mit und übernimmst Verantwortung für deine Lösungen über den gesamten Lebenszyklus hinweg.</p><p>Bei uns bringst du deine Ideen ein, gestaltest technische Entscheidungen mit und prägst die Weiterentwicklung unserer Stipendienlösung «kiBon Stip» aktiv mit. Dich erwartet ein familiäres, motiviertes Team mit kurzen Entscheidungswegen, flexiblen Arbeitszeiten, hybriden Arbeitsmöglichkeiten und gezielten Weiterbildungsangeboten.</p>",
      "tasksHtml": "",
      "profileHtml": "<ul class=\"list-bullet\"><li>Mehrjährige Erfahrung in der Java-Backend-Entwicklung (Jakarta EE mit Quarkus) sowie fundierte Kenntnisse in relationalen Datenbanken (Postgres), SQL und Git</li><li>Eine fundierte Ausbildung in der Informatik (eidg. Fachausweis/-Diplom, HF, FH, Uni oder Vergleichbares)</li><li>Fundierte Kenntnisse in der Entwicklung komplexer Geschäftslogik, Schnittstellen und automatisierter Tests</li><li>Erfahrung mit CI/CD-Pipelines und modernen Entwicklungswerkzeugen</li><li>Fundierte Kenntnisse mit Cloud-Hosting, wie OpenShift oder Kubernetes</li><li>Erfahrung mit GitLab, Jira, Confluence, Sonar oder vergleichbaren Werkzeugen</li><li>Deutschkenntnisse auf mindestens B2-Niveau in Wort und Schrift</li><li>Ausgeprägte Eigeninitiative und hohe Lernbereitschaft</li><li>Kompetente und effiziente Vorgehensweise bei der Lösung von Herausforderungen</li><li>Sicheres Auftreten, verantwortungsvoll, belastbar und leistungsfähig</li><li>Makelloser Ruf</li></ul>",
-     "offerHtml": "<ul class=\"list-bullet\"><li>Gestaltungsspielraum, Verantwortung &amp; echter Impact</li><li>Innovatives Arbeiten statt Standardlösungen</li><li>Team mit viel Energie und Drive</li><li>Flexibles Arbeitsmodell mit hybriden Möglichkeiten und Option für Auslandarbeit</li><li>Freie Wahl deines Setups (Windows, Linux, Mac)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Übernahme Halbtax-Abo</li><li>Beteiligung am Mobile-Abo</li><li>Möglichkeit zum Ferienkauf</li><li>Vergünstigte Parkplätze in der Tiefgarage</li><li>Fitness- und Ruheraum vor Ort</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von Felfe und verschiedenen kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Gestaltungsspielraum, Verantwortung &amp; echter Impact</li><li>Innovatives Arbeiten statt Standardlösungen</li><li>Team mit viel Energie und Drive</li><li>Flexibles Arbeitsmodell mit hybriden Möglichkeiten und Option für Auslandarbeit</li><li>Freie Wahl deines Setups (Windows, Linux, Mac)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Übernahme Halbtax-Abo</li><li>Beteiligung am Mobile-Abo</li><li>Möglichkeit zum Ferienkauf</li><li>Vergünstigte Parkplätze in der Tiefgarage</li><li>Fitness- und Ruheraum vor Ort</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von Felfe und verschiedenen kostenlosen Getränken</li></ul>",
      "contact": {
       "name": "Lena Muster",
       "function": "HR Business Partner",
@@ -476,8 +840,8 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/e2975840-84e6-fe34-bc2c-bb7bac611af8?jp=ABACUS",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.237Z",
-     "introHtml": "<p>Du verantwortest unseren Bereich Software &amp; Product Engineering mit rund 130 Mitarbeitenden und mehreren Führungsebenen. Gemeinsam mit deinem Führungsteam entwickelst du den Bereich strategisch und operativ weiter. Dabei führst du unsere Organisation von projektorientierter Individualentwicklung bis hin zu skalierbaren Produkten, Plattformen und nachhaltigen Software-Services.</p><p>Über die technologische Weiterentwicklung hinaus denkst und handelst du unternehmerisch. Du verantwortest die wirtschaftliche Entwicklung deines Bereichs und verbindest Kundennutzen, Qualität, Ertragskraft und technologische Nachhaltigkeit zu einem überzeugenden Gesamtbild. Daraus entwickelst du erfolgreiche Angebote und Geschäftsmöglichkeiten. Mit deinem differenzierten Gespür für Markt und Kundenbedürfnisse positionierst du die DV Bern als starke Partnerin für die Industrialisierung von Softwarelösungen.</p><p>Als proaktive Führungspersönlichkeit schaffst du Orientierung und gewinnst Menschen durch Vertrauen, Klarheit und Verbindlichkeit für gemeinsame Ziele. Du entwickelst Führungskräfte und Talente weiter und prägst eine Kultur, in der Menschen Verantwortung übernehmen. Wertschätzung und ein hoher Anspruch an Qualität und Wirkung bilden für dich keinen Widerspruch: Du hörst zu, beziehst unterschiedliche Perspektiven ein, reflektierst dein eigenes Handeln und triffst gleichzeitig klare Entscheidungen.</p><p>Du verfügst über langjährige Führungserfahrung in einer grösseren Softwareorganisation und hast anspruchsvolle Transformationen erfolgreich gestaltet. Du kennst die Herausforderungen effizienter Softwareentwicklung und verstehst das Zusammenspiel von Technologie, Produktentwicklung, Betrieb und Markt. Mit deinem zeitgemässen Technologie- und Methodenwissen, beispielsweise im Bereich KI, verfolgst du neue Entwicklungen mit Neugier und einem klaren Blick auf ihren praktischen Nutzen.</p><p>Als Mitglied der Geschäftsleitung denkst und handelst du über den eigenen Verantwortungsbereich hinaus. Gemeinsam mit deinen GL-Kolleginnen und -Kollegen gestaltest du die Zukunft der DV Bern und trägst zum nachhaltigen Unternehmenserfolg bei.</p><p>Hast du Fragen oder benötigst weitere Infos? Wende dich an Luana Geier, Leiterin HR:031 378 24 06 oder <a href=\"mailto:luana.geier@dvbern.ch\">luana.geier@dvbern.ch</a></p>",
+     "publishedAt": "2026-12-16T11:01:12.765Z",
+     "introHtml": "<p>Du verantwortest unseren Bereich Software &amp; Product Engineering mit rund 130 Mitarbeitenden und mehreren Führungsebenen. Gemeinsam mit deinem Führungsteam entwickelst du den Bereich strategisch und operativ weiter. Dabei führst du unsere Organisation von projektorientierter Individualentwicklung bis hin zu skalierbaren Produkten, Plattformen und nachhaltigen Software-Services.</p><p>Über die technologische Weiterentwicklung hinaus denkst und handelst du unternehmerisch. Du verantwortest die wirtschaftliche Entwicklung deines Bereichs und verbindest Kundennutzen, Qualität, Ertragskraft und technologische Nachhaltigkeit zu einem überzeugenden Gesamtbild. Daraus entwickelst du erfolgreiche Angebote und Geschäftsmöglichkeiten. Mit deinem differenzierten Gespür für Markt und Kundenbedürfnisse positionierst du die DV Bern als starke Partnerin für die Industrialisierung von Softwarelösungen.</p><p>Als proaktive Führungspersönlichkeit schaffst du Orientierung und gewinnst Menschen durch Vertrauen, Klarheit und Verbindlichkeit für gemeinsame Ziele. Du entwickelst Führungskräfte und Talente weiter und prägst eine Kultur, in der Menschen Verantwortung übernehmen. Wertschätzung und ein hoher Anspruch an Qualität und Wirkung bilden für dich keinen Widerspruch: Du hörst zu, beziehst unterschiedliche Perspektiven ein, reflektierst dein eigenes Handeln und triffst gleichzeitig klare Entscheidungen.</p><p>Du verfügst über langjährige Führungserfahrung in einer grösseren Softwareorganisation und hast anspruchsvolle Transformationen erfolgreich gestaltet. Du kennst die Herausforderungen effizienter Softwareentwicklung und verstehst das Zusammenspiel von Technologie, Produktentwicklung, Betrieb und Markt. Mit deinem zeitgemässen Technologie- und Methodenwissen, beispielsweise im Bereich KI, verfolgst du neue Entwicklungen mit Neugier und einem klaren Blick auf ihren praktischen Nutzen.</p><p>Als Mitglied der Geschäftsleitung denkst und handelst du über den eigenen Verantwortungsbereich hinaus. Gemeinsam mit deinen GL-Kolleginnen und -Kollegen gestaltest du die Zukunft der DV Bern und trägst zum nachhaltigen Unternehmenserfolg bei.</p>",
      "tasksHtml": "",
      "profileHtml": "",
      "offerHtml": "",
@@ -639,8 +1003,8 @@
      "address": "DV Bern AG\nNussbaumstrasse 21\n3006 Bern",
      "phone": "+41 31 378 24 24",
      "email": "info@dvbern.ch",
-     "supportPhone": "+41 31 378 24 26",
-     "supportUrl": "https://www.dvbern.ch/de/support"
+     "supportPhone": "+41 31 378 24 22",
+     "supportUrl": "/de/support"
     },
     "benefits": [
      "Homeoffice und flexible Arbeitszeiten",
@@ -651,7 +1015,7 @@
     ],
     "social": [
      {
-      "id": "6b1404999642c50c744a7a6c",
+      "id": "6b226f77db7f3109f5e374c1",
       "label": "LinkedIn",
       "href": "https://www.linkedin.com/company/dv-bern-ag"
      }
@@ -681,11 +1045,175 @@
    ],
    "pages": [
     {
+     "id": 6,
+     "title": "Aide",
+     "path": "aide",
+     "showInNav": true,
+     "navOrder": 5,
+     "navHighlight": true,
+     "meta": {
+      "title": "Aide – DV Bern",
+      "description": "Vous avez besoin du support de DV Bern ? Nos équipes d’assistance sont là pour répondre à vos questions et résoudre vos problèmes.",
+      "image": null
+     },
+     "layout": [
+      {
+       "id": "6b2289cdfa4e5103a223821f",
+       "variant": "dawn",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "hero",
+       "eyebrow": "Aide",
+       "heading": "Aide. Nous sommes là pour vous.",
+       "lead": "Du lundi au vendredi, nos équipes d’assistance vous répondent directement : par téléphone, par e-mail ou à distance. Choisissez votre produit ci-dessous.",
+       "primary": {
+        "label": "Créer un ticket",
+        "href": "https://www.dvbern.ch/fr/aide/it-services-tab/382"
+       },
+       "secondary": {
+        "label": "Soutien à distance",
+        "href": "https://get.teamviewer.com/dvbv11"
+       },
+       "tags": "Service Desk, À distance, kiBon, CR-Business, kitAdmin"
+      },
+      {
+       "id": "6b2289cdfa4e5103a223822c",
+       "anchor": "teams",
+       "blockName": null,
+       "items": [
+        {
+         "id": "6b2289cdfa4e5103a2238222",
+         "name": "IT-Services",
+         "anchor": "it-services",
+         "phone": "+41 31 378 24 22",
+         "email": "service.desk@dvbern.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238220",
+           "label": "Soutien à distance",
+           "href": "https://get.teamviewer.com/dvbv11"
+          },
+          {
+           "id": "6b2289cdfa4e5103a2238221",
+           "label": "Créer un ticket",
+           "href": "https://www.dvbern.ch/fr/aide/it-services-tab/382"
+          }
+         ],
+         "text": "Notre Service Desk vous aide pour toute question ou panne concernant le poste de travail, le cloud, l’assistance sur site, la sécurité et la communication.",
+         "hours": "Du lundi au vendredi, 7h30–17h30 sans interruption",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238224",
+         "name": "CR-Business",
+         "anchor": "cr-business",
+         "phone": "+41 31 378 24 26",
+         "email": "support.crbusiness@dvbern.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238223",
+           "label": "Disponibilité",
+           "href": "https://www.dvbern.ch/fr/aide/crb-fenetre-de-maintenance"
+          }
+         ],
+         "text": "Nous travaillons en contact étroit avec notre clientèle, les offices du registre du commerce, et répondons à toute question technique, métier ou générale.",
+         "hours": "Du lundi au vendredi, 7h30–17h00 sans interruption",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238226",
+         "name": "kitAdmin",
+         "anchor": "kitadmin",
+         "phone": "+41 31 378 24 36",
+         "email": "support@kitadmin.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238225",
+           "label": "Soutien à distance",
+           "href": "https://get.teamviewer.com/dvbv11"
+          }
+         ],
+         "text": "Pour vos questions techniques et organisationnelles dans le domaine de la garde d’enfants, avec un grand savoir-faire du secteur.",
+         "hours": "Du lundi au vendredi, 8h00–12h00 et 13h00–17h00",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238227",
+         "name": "ConTracker",
+         "anchor": "contracker",
+         "phone": "+41 31 378 24 19",
+         "email": "eProcurement@dvbern.ch",
+         "links": [],
+         "text": "Notre équipe eProcurement répond à vos questions métier et techniques sur ConTracker, avec un savoir-faire de longue date en gestion des contrats.",
+         "hours": "Du lundi au vendredi, 8h00–12h00 et 13h00–17h00",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a2238229",
+         "name": "DecisionAdvisor",
+         "anchor": "decisionadvisor",
+         "phone": "+41 31 378 24 19",
+         "email": "eProcurement@dvbern.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a2238228",
+           "label": "decisionadvisor.ch",
+           "href": "https://decisionadvisor.ch/"
+          }
+         ],
+         "text": "Notre équipe eProcurement répond à vos questions métier et techniques sur DecisionAdvisor, avec un savoir-faire de longue date dans les marchés publics.",
+         "hours": "Du lundi au vendredi, 8h00–12h00 et 13h00–17h00",
+         "note": null
+        },
+        {
+         "id": "6b2289cdfa4e5103a223822b",
+         "name": "kiBon",
+         "anchor": "kibon",
+         "phone": "+41 31 378 24 33",
+         "email": "support@kibon.ch",
+         "links": [
+          {
+           "id": "6b2289cdfa4e5103a223822a",
+           "label": "Soutien à distance",
+           "href": "https://get.teamviewer.com/dvbv11"
+          }
+         ],
+         "text": "Pour les questions techniques sur le système de bons de garde kiBon, à l’intention des services responsables des cantons (selon contrat).",
+         "hours": "Du lundi au vendredi, 8h00–12h00 et 13h00–16h30",
+         "note": "Vous déposez une demande ? Veuillez vous adresser au service responsable de votre commune ou de votre canton."
+        }
+       ],
+       "blockType": "contacts",
+       "eyebrow": "Interlocuteurs",
+       "heading": "Votre produit. Votre équipe d’assistance.",
+       "lead": "Chaque produit a sa propre équipe, qui parle votre langue métier."
+      },
+      {
+       "id": "6b2289cdfa4e5103a223822d",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "cta",
+       "eyebrow": "Sécurité",
+       "heading": "Incident de sécurité ? Signalez-le immédiatement.",
+       "text": "Vous pensez qu’un de nos produits ou services est menacé ? Signalez-le-nous sans attendre. Merci beaucoup !",
+       "link": {
+        "label": "Signaler un incident",
+        "href": "mailto:datenschutz@dvbern.ch"
+       },
+       "secondary": {
+        "label": null,
+        "href": null
+       }
+      }
+     ]
+    },
+    {
      "id": 5,
      "title": "Contact",
      "path": "contact",
      "showInNav": true,
      "navOrder": 90,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -693,13 +1221,13 @@
      },
      "layout": [
       {
-       "id": "6b14049a9642c50c744a7a7e",
+       "id": "6b226f79db7f3109f5e374e7",
        "person": null,
        "anchor": null,
        "blockName": null,
        "blockType": "contact",
-       "heading": "Sprechen wir miteinander.",
-       "text": "Wir freuen uns auf deine Nachricht."
+       "heading": "Parlons-en.",
+       "text": "Nous nous réjouissons de ton message."
       }
      ]
     },
@@ -709,6 +1237,7 @@
      "path": "a-propos/equipe",
      "showInNav": true,
      "navOrder": 60,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -716,13 +1245,13 @@
      },
      "layout": [
       {
-       "id": "6b14049a9642c50c744a7a7c",
+       "id": "6b226f79db7f3109f5e374e5",
        "variant": "paper",
        "anchor": null,
        "blockName": null,
        "blockType": "hero",
-       "eyebrow": "Über uns",
-       "heading": "Die Menschen hinter Digital Value.",
+       "eyebrow": "À propos",
+       "heading": "Les personnes derrière Digital Value.",
        "lead": null,
        "primary": {
         "label": null,
@@ -731,10 +1260,11 @@
        "secondary": {
         "label": null,
         "href": null
-       }
+       },
+       "tags": null
       },
       {
-       "id": "6b14049a9642c50c744a7a7d",
+       "id": "6b226f79db7f3109f5e374e6",
        "showFilter": true,
        "anchor": null,
        "blockName": null,
@@ -748,6 +1278,7 @@
      "path": "carriere/postes-vacants",
      "showInNav": false,
      "navOrder": 10,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -755,11 +1286,11 @@
      },
      "layout": [
       {
-       "id": "6b14049a9642c50c744a7a7b",
+       "id": "6b226f79db7f3109f5e374e4",
        "anchor": null,
        "blockName": null,
        "blockType": "jobList",
-       "heading": "Offene Stellen",
+       "heading": "Postes vacants",
        "branches": []
       }
      ]
@@ -770,6 +1301,7 @@
      "path": "carriere",
      "showInNav": true,
      "navOrder": 50,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -777,41 +1309,47 @@
      },
      "layout": [
       {
-       "id": "6b14049a9642c50c744a7a78",
+       "id": "6b226f79db7f3109f5e374e1",
        "variant": "dawn",
        "anchor": null,
        "blockName": null,
        "blockType": "hero",
-       "eyebrow": "Karriere",
-       "heading": "Was morgen digital möglich ist, gestalten wir heute. Gemeinsam mit dir.",
-       "lead": "Technologie verändert die Welt. Wir gestalten diesen Wandel mit, und vielleicht schon bald gemeinsam mit dir.",
+       "eyebrow": "Carrière",
+       "heading": "Ce qui sera possible demain dans le numérique, nous le façonnons aujourd’hui. Avec toi.",
+       "lead": "La technologie change le monde. Nous accompagnons ce changement, et peut-être bientôt avec toi.",
        "primary": {
-        "label": "Offene Stellen",
-        "href": "/de/karriere/jobs"
+        "label": "Postes vacants",
+        "href": "/fr/carriere/postes-vacants"
        },
        "secondary": {
         "label": null,
         "href": null
-       }
+       },
+       "tags": null
       },
       {
-       "id": "6b14049a9642c50c744a7a79",
+       "id": "6b226f79db7f3109f5e374e2",
        "anchor": "stellen",
        "blockName": null,
        "blockType": "jobList",
-       "heading": "Offene Stellen",
+       "heading": "Postes vacants",
        "branches": []
       },
       {
-       "id": "6b14049a9642c50c744a7a7a",
+       "id": "6b226f79db7f3109f5e374e3",
        "anchor": null,
        "blockName": null,
        "blockType": "cta",
-       "heading": "Keine passende Stelle?",
-       "text": "Schick uns deine Spontanbewerbung.",
+       "eyebrow": null,
+       "heading": "Pas de poste qui te corresponde ?",
+       "text": "Envoie-nous ta candidature spontanée.",
        "link": {
-        "label": "Kontakt aufnehmen",
-        "href": "/de/kontakt"
+        "label": "Nous contacter",
+        "href": "/fr/contact"
+       },
+       "secondary": {
+        "label": null,
+        "href": null
        }
       }
      ]
@@ -822,6 +1360,7 @@
      "path": "",
      "showInNav": false,
      "navOrder": 10,
+     "navHighlight": false,
      "meta": {
       "title": null,
       "description": null,
@@ -829,86 +1368,275 @@
      },
      "layout": [
       {
-       "id": "6b14049a9642c50c744a7a6e",
+       "id": "6b228098643cb1035b341d70",
        "variant": "dawn",
        "anchor": null,
        "blockName": null,
        "blockType": "hero",
-       "eyebrow": "DV Bern",
-       "heading": "Digital Value für ein neues Morgen.",
-       "lead": "Seit über 50 Jahren verbinden wir Menschen, Leidenschaft und Technologie: Digital Consulting, Softwareentwicklung und IT-Services aus Bern.",
+       "eyebrow": "Digital Consulting · Logiciels · Services IT",
+       "heading": "Digital Value. Pour un nouveau demain.",
+       "lead": "Nous conseillons, développons et exploitons, depuis près de 50 ans à Berne. Pour les administrations, les assurances sociales et les entreprises qui veulent avancer dans le numérique.",
        "primary": {
-        "label": "Offene Stellen",
-        "href": "/de/karriere/jobs"
+        "label": "Nous contacter",
+        "href": "/fr/contact"
        },
        "secondary": {
-        "label": "Kontakt",
-        "href": "/de/kontakt"
-       }
+        "label": "Postes vacants",
+        "href": "/fr/carriere/postes-vacants"
+       },
+       "tags": "Berne, ISO 27001, 200+ collaborateurs, Cyberadministration, IA"
       },
       {
-       "id": "6b14049a9642c50c744a7a72",
+       "id": "6b228098643cb1035b341d77",
        "anchor": null,
        "blockName": null,
        "items": [
         {
-         "id": "6b14049a9642c50c744a7a6f",
-         "value": "50+",
-         "label": "Jahre Erfahrung"
+         "id": "6b228098643cb1035b341d71",
+         "name": "Kanton Bern",
+         "logo": null
         },
         {
-         "id": "6b14049a9642c50c744a7a70",
-         "value": "300+",
-         "label": "Mitarbeitende"
+         "id": "6b228098643cb1035b341d72",
+         "name": "Stadt Bern",
+         "logo": null
         },
         {
-         "id": "6b14049a9642c50c744a7a71",
+         "id": "6b228098643cb1035b341d73",
+         "name": "Stadt Luzern",
+         "logo": null
+        },
+        {
+         "id": "6b228098643cb1035b341d74",
+         "name": "Kanton Appenzell Ausserrhoden",
+         "logo": null
+        },
+        {
+         "id": "6b228098643cb1035b341d75",
+         "name": "Ausgleichskasse des Kantons Bern",
+         "logo": null
+        },
+        {
+         "id": "6b228098643cb1035b341d76",
+         "name": "WORKCONTROL Suisse AG",
+         "logo": null
+        }
+       ],
+       "blockType": "logos",
+       "heading": "Ils font confiance à DV Bern"
+      },
+      {
+       "id": "6b228098643cb1035b341d7c",
+       "anchor": null,
+       "blockName": null,
+       "items": [
+        {
+         "id": "6b228098643cb1035b341d78",
+         "value": "49",
+         "label": "ans de Digital Value"
+        },
+        {
+         "id": "6b228098643cb1035b341d79",
+         "value": "200+",
+         "label": "collaboratrices et collaborateurs"
+        },
+        {
+         "id": "6b228098643cb1035b341d7a",
+         "value": "ISO 27001",
+         "label": "services IT certifiés"
+        },
+        {
+         "id": "6b228098643cb1035b341d7b",
          "value": "3",
-         "label": "Geschäftsbereiche"
+         "label": "domaines, un seul interlocuteur"
         }
        ],
        "blockType": "stats"
       },
       {
-       "id": "6b14049a9642c50c744a7a76",
+       "id": "6b228098643cb1035b341d80",
        "anchor": null,
        "blockName": null,
        "cards": [
         {
-         "id": "6b14049a9642c50c744a7a73",
+         "id": "6b228098643cb1035b341d7d",
+         "art": "rings",
          "image": null,
          "title": "Digital Consulting",
-         "text": "Strategie, Digitalisierung, digitale Transformation und KI.",
-         "href": null
+         "text": "Stratégie, numérisation, transformation numérique et intelligence artificielle. Nous apportons de la clarté et vous accompagnons sur votre chemin.",
+         "href": "https://www.dvbern.ch/fr/consulting-numerique"
         },
         {
-         "id": "6b14049a9642c50c744a7a74",
+         "id": "6b228098643cb1035b341d7e",
+         "art": "bars",
          "image": null,
-         "title": "Softwareentwicklung",
-         "text": "Von der Idee zur Software. Agil und mit Blick in die Zukunft.",
-         "href": null
+         "title": "Développement logiciel",
+         "text": "Vous avez une idée, nous développons le logiciel qui lui correspond : de l’analyse à la conception et à la visualisation, jusqu’au forfait sans souci.",
+         "href": "https://www.dvbern.ch/fr/developpement-logiciel"
         },
         {
-         "id": "6b14049a9642c50c744a7a75",
+         "id": "6b228098643cb1035b341d7f",
+         "art": "nodes",
          "image": null,
-         "title": "IT-Services",
-         "text": "Workplace, Cloud, Onsite-Support, Security und Kommunikation.",
-         "href": null
+         "title": "Services IT",
+         "text": "Conseil, poste de travail, cloud, support sur site, sécurité et communication. Certifiés ISO 27001, pour que vos processus tournent.",
+         "href": "https://www.dvbern.ch/fr/services-it"
         }
        ],
        "blockType": "cardGrid",
-       "heading": "Was wir tun"
+       "eyebrow": "Prestations",
+       "heading": "Trois domaines. Une exigence.",
+       "lead": "De la stratégie au logiciel jusqu’à l’exploitation : tout d’une seule main, indépendant et sur mesure."
       },
       {
-       "id": "6b14049a9642c50c744a7a77",
+       "id": "6b228098643cb1035b341d85",
+       "anchor": null,
+       "blockName": null,
+       "steps": [
+        {
+         "id": "6b228098643cb1035b341d81",
+         "title": "Comprendre",
+         "text": "Nous clarifions avec vous objectifs, processus et cadre.",
+         "nodes": "Objectifs, Processus, Loi"
+        },
+        {
+         "id": "6b228098643cb1035b341d82",
+         "title": "Développer",
+         "text": "Nos équipes créent des logiciels qui s’intègrent à votre environnement.",
+         "nodes": "Application, Interfaces, Données"
+        },
+        {
+         "id": "6b228098643cb1035b341d83",
+         "title": "Exploiter",
+         "text": "Nous exploitons vos systèmes en toute sécurité, certifiés ISO 27001, en Suisse.",
+         "nodes": "Hébergement, Sécurité, Support"
+        },
+        {
+         "id": "6b228098643cb1035b341d84",
+         "title": "Aller plus loin",
+         "text": "Avec l’IA et de nouvelles idées, nous faisons évoluer vos solutions ensemble.",
+         "nodes": "IA, Automatisation, Analyse"
+        }
+       ],
+       "blockType": "story",
+       "eyebrow": "Démarche",
+       "heading": "Du besoin à l’exploitation. Avec un seul partenaire.",
+       "lead": "Nous accompagnons vos projets de la première question jusqu’à l’exploitation sécurisée, avec les mêmes personnes à chaque étape."
+      },
+      {
+       "id": "6b228098643cb1035b341d86",
+       "art": "wave",
+       "tone": "dark",
+       "flip": null,
+       "anchor": null,
+       "blockName": null,
+       "blockType": "feature",
+       "eyebrow": "Intelligence artificielle",
+       "heading": "L’IA avec discernement. Là où elle soulage vraiment.",
+       "text": "Nous utilisons l’intelligence artificielle là où elle aide de manière mesurable : par exemple chez WORKCONTROL Suisse, où une nouvelle plateforme catégorise et automatise les demandes des clients. De la stratégie à l’exploitation sécurisée.",
+       "link": {
+        "label": "Découvrir le conseil en IA",
+        "href": "https://www.dvbern.ch/fr/consulting-numerique"
+       }
+      },
+      {
+       "id": "6b228098643cb1035b341d8c",
+       "anchor": null,
+       "blockName": null,
+       "items": [
+        {
+         "id": "6b228098643cb1035b341d87",
+         "art": "nodes",
+         "title": "Cantons et communes",
+         "text": "Taxation fiscale, registre du commerce et bons de garde : des solutions métier sur lesquelles les administrations s’appuient depuis des années."
+        },
+        {
+         "id": "6b228098643cb1035b341d88",
+         "art": "wave",
+         "title": "Assurances sociales",
+         "text": "Calcul et versement des prestations AVS et AI du 1er pilier pour les caisses de compensation."
+        },
+        {
+         "id": "6b228098643cb1035b341d89",
+         "art": "rings",
+         "title": "Formation et accueil",
+         "text": "kiBon pour les bons de garde, kiBon Stip pour les bourses, eSAD pour les dossiers médicaux scolaires et kitAdmin pour les crèches."
+        },
+        {
+         "id": "6b228098643cb1035b341d8a",
+         "art": "steps",
+         "title": "Construction et marchés publics",
+         "text": "DAHochbau pour l’adjudication de travaux et DecisionAdvisor pour les appels d’offres, y compris les mini-tenders."
+        },
+        {
+         "id": "6b228098643cb1035b341d8b",
+         "art": "bars",
+         "title": "Entreprises",
+         "text": "Services IT du poste de travail au cloud, gestion des contrats avec ConTracker et IA dans le service client."
+        }
+       ],
+       "blockType": "numbered",
+       "eyebrow": "Pour qui nous travaillons",
+       "heading": "Secteurs. Là où nos logiciels portent le quotidien.",
+       "lead": "Bon nombre de nos solutions métier tournent depuis des années auprès de cantons, de communes et d’assurances sociales."
+      },
+      {
+       "id": "6b228098643cb1035b341d8d",
        "anchor": null,
        "blockName": null,
        "blockType": "jobTeaser",
-       "heading": "Gestalte mit uns das Morgen",
-       "text": "Wir suchen Menschen mit Leidenschaft.",
+       "heading": "Carrière. Façonne demain avec nous.",
+       "text": "Certifiée Great Place to Work®, flexible et au cœur de Berne. Nous cherchons des personnes passionnées.",
        "link": {
-        "label": "Alle Stellen",
-        "href": "/de/karriere/jobs"
+        "label": "Tous les postes",
+        "href": "/fr/carriere/postes-vacants"
+       }
+      },
+      {
+       "id": "6b228098643cb1035b341d92",
+       "anchor": null,
+       "blockName": null,
+       "items": [
+        {
+         "id": "6b228098643cb1035b341d8e",
+         "question": "DV Bern travaille-t-elle uniquement pour le secteur public ?",
+         "answer": "Non. Beaucoup de nos solutions métier tournent auprès de cantons, de communes et de caisses de compensation. Mais nos services IT et notre conseil s’adressent tout autant aux entreprises et organisations de toute taille."
+        },
+        {
+         "id": "6b228098643cb1035b341d8f",
+         "question": "Quel est le niveau de sécurité des services IT ?",
+         "answer": "Nos services IT sont certifiés ISO 27001. Selon vos exigences en matière de protection des données et de disponibilité, nous exploitons vos solutions dans notre cloud privé ou dans le cloud public."
+        },
+        {
+         "id": "6b228098643cb1035b341d90",
+         "question": "Comment joindre le support ?",
+         "answer": "Par téléphone au +41 31 378 24 26 ou via notre portail de support. Choisissez votre produit et c’est parti."
+        },
+        {
+         "id": "6b228098643cb1035b341d91",
+         "question": "Puis-je envoyer une candidature spontanée ?",
+         "answer": "Oui. Si aucun poste ne correspond, nous nous réjouissons de recevoir ta candidature spontanée."
+        }
+       ],
+       "blockType": "faq",
+       "eyebrow": "FAQ",
+       "heading": "Questions. Réponses courtes."
+      },
+      {
+       "id": "6b228098643cb1035b341d93",
+       "anchor": null,
+       "blockName": null,
+       "blockType": "cta",
+       "eyebrow": "Contact",
+       "heading": "Votre projet. Parlons-en.",
+       "text": "Nous nous réjouissons de votre prise de contact et vous convainquons volontiers en personne.",
+       "link": {
+        "label": "Nous contacter",
+        "href": "/fr/contact"
+       },
+       "secondary": {
+        "label": "+41 31 378 24 24",
+        "href": "tel:+41313782424"
        }
       }
      ]
@@ -932,7 +1660,7 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.611Z",
+     "publishedAt": "2026-12-16T11:01:13.232Z",
      "introHtml": "<p>EFZ Plattformentwicklung (Start 2027)</p><p>Entdecke deine Zukunft im IT-Universum 🚀</p>",
      "tasksHtml": "<ul class=\"list-bullet\"><li><strong>Spannende Projekte:</strong> Du wirst an coolen Projekten arbeiten und kannst deine eigenen Ideen einbringen.</li><li><strong>Plattform-Entwicklung:</strong> Du lernst, wie man spezielle Softwarelösungen (Container) erstellt, Linux-Computer verwaltet und Server einrichtet. Ausserdem wirst du Netzwerke und Firewalls einrichten, Windows-Computer und Server betreuen, Software installieren und verteilen, Handys und Tablets verwalten und Cloud-Dienste sowie E-Mails betreuen.</li><li><strong>Support:</strong> Du hilfst dabei, Anfragen von Kunden am Telefon oder über ein Online-Ticketsystem zu bearbeiten.</li></ul>",
      "profileHtml": "<ul class=\"list-bullet\"><li><strong>Sekundarschulabschluss oder 10. Schuljahr:</strong> Mit guten Mathematiknoten bist du bei uns goldrichtig.</li><li><strong>Multicheck und Zeugnisse:</strong> Bitte sende uns deine Zeugnisse ab der 7. Klasse zu.</li><li><strong>Leidenschaft für komplexe Aufgaben:</strong> Du liebst es, knifflige Probleme zu lösen und arbeitest genau.</li><li><strong>Teamplayer:</strong> Du bist kommunikativ und liebst die Zusammenarbeit im Team.</li><li><strong>Analytisches Denken:</strong> Komplexe Zusammenhänge verstehst du im Handumdrehen.</li><li><strong>Technikaffinität:</strong> Trends faszinieren dich und du bist handwerklich geschickt.</li></ul>",
@@ -961,11 +1689,11 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/beb7cb50-9ad4-9c47-2791-58999d1b0aa4?jp=ABACUS",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.562Z",
+     "publishedAt": "2026-12-16T11:01:13.168Z",
      "introHtml": "<p>Als Leiter:in Verkauf verantwortest du die Umsetzung der strategischen Initiative für den Aufbau und die Weiterentwicklung einer kundenzentrierten Verkaufsorganisation. Die Rolle verbindet Marktverständnis, Kundenbedürfnisse und technologische Kompetenz zu einer klaren Marktbearbeitung und profitablem Wachstum. Im Zentrum stehen die Gewinnung neuer Kunden und die gemeinsame Vermarktung von Beratung, Softwarelösungen und IT-Services. Dabei prägst du die strategische Ausrichtung mit deiner fundierten Erfahrung und stellst sicher, dass Konzepte und Massnahmen sowohl wirtschaftlich tragfähig als auch optimal auf unsere Organisation abgestimmt sind.</p><p>Die aktive Gewinnung von Neukunden sowie der Ausbau unserer Marktposition und Marktanteile in den von dir verantworteten Value Streams motivieren dich jeden Tag. Dank deiner ausgeprägten Markt- und Vertriebskompetenz erkennst du Chancen frühzeitig und entwickelst daraus konkrete Wachstumspotenziale.</p><p>Gesucht ist eine unternehmerisch denkende, verbindliche Führungspersönlichkeit mit ausgeprägter Kundenorientierung. Mit deiner Erfahrung, deiner überzeugenden Persönlichkeit und deinem sicheren Auftreten bewegst du dich auf allen Stakeholder-Ebenen souverän und verhandlungssicher in mehreren Landessprachen. Du verstehst es, langfristige Beziehungen aufzubauen, unterschiedliche Interessen zusammenzuführen und gemeinsame Lösungen erfolgreich umzusetzen.</p><p>Du verfügst über einen Hochschulabschluss in Betriebswirtschaft, Wirtschaftsinformatik, Informatik oder einer vergleichbaren Qualifikation und bringst mehrjährige Erfahrungen im Verkauf sowohl im B2B als auch B2G mit. Du übernimmst gerne Verantwortung und teilst dein fundiertes betriebswirtschaftliches sowie technisches Wissen aktiv im Team. Durch deinen Beitrag förderst du die kontinuierliche Weiterentwicklung der Organisation und leistest einen entscheidenden Beitrag zu deren nachhaltigem Erfolg.</p>",
      "tasksHtml": "",
      "profileHtml": "",
-     "offerHtml": "<ul class=\"list-bullet\"><li>Ein spannendes IT-Umfeld mit Menschen, die etwas bewegen wollen</li><li>Eine verantwortungsvolle Position mit viel Gestaltungsspielraum und unternehmerischer Freiheit</li><li>Die Möglichkeit, Kundenbeziehungen, Geschäftsentwicklung und die Weiterentwicklung der Organisation aktiv mitzugestalten</li><li>Direkte Einflussmöglichkeiten und Mitsprache bei strategischen und operativen Entscheidungen</li><li>Ein innovatives Umfeld mit anspruchsvollen und individuellen IT-Lösungen statt reiner Mainstream-Ansätze</li><li>Ein erfahrenes, motiviertes und familiäres Team mit aktivem Wissensaustausch</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von FELFEL und verschiedenen kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Ein spannendes IT-Umfeld mit Menschen, die etwas bewegen wollen</li><li>Eine verantwortungsvolle Position mit viel Gestaltungsspielraum und unternehmerischer Freiheit</li><li>Die Möglichkeit, Kundenbeziehungen, Geschäftsentwicklung und die Weiterentwicklung der Organisation aktiv mitzugestalten</li><li>Direkte Einflussmöglichkeiten und Mitsprache bei strategischen und operativen Entscheidungen</li><li>Ein innovatives Umfeld mit anspruchsvollen und individuellen IT-Lösungen statt reiner Mainstream-Ansätze</li><li>Ein erfahrenes, motiviertes und familiäres Team mit aktivem Wissensaustausch</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von FELFEL und verschiedenen kostenlosen Getränken</li></ul>",
      "contact": {
       "name": "Lena Muster",
       "function": "HR Business Partner",
@@ -990,11 +1718,11 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/17be44e3-2ee8-e041-f95a-057f0beb4538?jp=ABACUS",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.505Z",
+     "publishedAt": "2026-12-16T11:01:13.111Z",
      "introHtml": "<p>Du möchtest nicht nur IT-Services betreuen, sondern Kunden begeistern, nachhaltige Beziehungen aufbauen und die digitale Zukunft von Schweizer KMU aktiv mitgestalten? Bei uns erwarten dich viel Eigenverantwortung, technologischer Gestaltungsspielraum und ein engagiertes Team, das gemeinsam etwas bewegen will.</p><p>Wir suchen per sofort oder nach Vereinbarung eine erfahrene Persönlichkeit, die IT-Kompetenz, Kundenorientierung und unternehmerisches Denken verbindet.</p>",
      "tasksHtml": "<ul class=\"list-bullet\"><li>Eigenverantwortliche Betreuung und Weiterentwicklung eines bestehenden KMU-Kundenportfolios</li><li>Sicherstellung der Servicequalität, SLA-Einhaltung und professionelles Eskalationsmanagement</li><li>Koordination von Kundenanliegen zwischen Support, Engineering, Consulting und Sales</li><li>Durchführung von Service Reviews und kontinuierliche Optimierung der IT-Dienstleistungen</li><li>Technische Beratung, Identifikation von Cross- und Upselling-Potenzialen sowie Begleitung von Verkaufschancen bis zum Kundenentscheid</li><li>Strategische Weiterentwicklung der Kunden-IT unter Einbezug neuer Technologien</li></ul>",
      "profileHtml": "<ul class=\"list-bullet\"><li>Abgeschlossene Ausbildung in Informatik, Wirtschaftsinformatik oder eine gleichwertige IT-Qualifikation</li><li>Mindestens fünf Jahre Berufserfahrung im IT Service Management, Service Delivery Management oder Technical Account Management</li><li>Mehrjährige Erfahrung bei einem IT-Service-Provider, MSP oder IT-Systemhaus mit eigenständiger B2B-Kunden- und Serviceverantwortung</li><li>Fundiertes technisches Verständnis von Microsoft 365, Cloud, Modern Workplace, IT-Infrastruktur, Cybersecurity und Managed Services</li><li>Praxiserfahrung mit ITIL-Prozessen, SLA- und KPI-Management sowie Incident-, Problem- und Change Management</li><li>Erfahrung in der technischen Verkaufsberatung und kommerziellen Kundenentwicklung</li><li>Unternehmerisches Denken, ausgeprägte Serviceorientierung und eine selbstständige, strukturierte Arbeitsweise</li><li>Kommunikationsstärke und souveränes Auftreten auf Geschäftsleitungsebene</li><li>Sehr gute Deutschkenntnisse in Wort und Schrift</li></ul><h3>Von Vorteil sind zudem</h3><ul class=\"list-bullet\"><li>Erfahrung im Schweizer KMU-Umfeld</li><li>ITIL-Zertifizierung oder weiterführende ITSM-Ausbildung</li><li>Erfahrung im IT-Projektmanagement und in der IT-Budgetplanung</li><li>Kenntnisse in Digitalisierung, KI und Prozessautomatisierung</li><li>Gute Englischkenntnisse</li></ul>",
-     "offerHtml": "<ul class=\"list-bullet\"><li>Viel Eigenverantwortung und ein vielseitiges Portfolio etablierter KMU Kunden</li><li>Ein umfassendes und innovatives IT Serviceportfolio</li><li>Gestaltungsmöglichkeiten rund um Digitalisierung, KI und Automatisierung</li><li>Innovatives Arbeiten statt Standardlösungen</li><li>Team mit viel Energie und Drive</li><li>Flexibles Arbeitsmodell mit hybriden Möglichkeiten und Option für Auslandarbeit</li><li>Freie Wahl deines Setups (Windows, Linux, Mac)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Übernahme Halbtax-Abo</li><li>Beteiligung am Mobile-Abo</li><li>Möglichkeit zum Ferienkauf</li><li>Vergünstigte Parkplätze in der Tiefgarage</li><li>Fitness- und Ruheraum vor Ort</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von Felfel und verschiedenen kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Viel Eigenverantwortung und ein vielseitiges Portfolio etablierter KMU Kunden</li><li>Ein umfassendes und innovatives IT Serviceportfolio</li><li>Gestaltungsmöglichkeiten rund um Digitalisierung, KI und Automatisierung</li><li>Innovatives Arbeiten statt Standardlösungen</li><li>Team mit viel Energie und Drive</li><li>Flexibles Arbeitsmodell mit hybriden Möglichkeiten und Option für Auslandarbeit</li><li>Freie Wahl deines Setups (Windows, Linux, Mac)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Übernahme Halbtax-Abo</li><li>Beteiligung am Mobile-Abo</li><li>Möglichkeit zum Ferienkauf</li><li>Vergünstigte Parkplätze in der Tiefgarage</li><li>Fitness- und Ruheraum vor Ort</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von Felfel und verschiedenen kostenlosen Getränken</li></ul>",
      "contact": {
       "name": "Lena Muster",
       "function": "HR Business Partner",
@@ -1019,11 +1747,11 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/d5fcff7a-db74-7cd2-90c8-0b269791d010?jp=ABACUS",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.435Z",
+     "publishedAt": "2026-12-16T11:01:13.042Z",
      "introHtml": "<p>Du willst Arbeitsplätze nicht nur verwalten, sondern Standards setzen, die sicher und zuverlässig funktionieren? Dann passt du zu uns. Die DV Bern entwickelt Software und betreibt IT Services für öffentliche Verwaltungen und Unternehmen aus regulierten Branchen. Im Team Smart Workplace verstärkst du unser Client Management und betreust Windows und Apple Geräte über den gesamten Lifecycle, in Cloud und Hybridumgebungen. Du arbeitest mit NinjaOne, Microsoft Intune und Microsoft Entra ID und setzt konsequent auf Standardisierung und Automatisierung. Unser Massstab ist eine hohe Servicequalität und die Zufriedenheit unserer Kundschaft.</p>",
      "tasksHtml": "<ul class=\"list-bullet\"><li>Du betreibst das Client Management mit NinjaOne, Microsoft Intune und Microsoft Entra ID und entwickelst es weiter.</li><li>Du stellst Windows Geräte mit NinjaOne und Windows Autopilot bereit und verwaltest macOS und iOS über den Apple Business Manager.</li><li>Du steuerst Updates, Treiber und Firmware mit NinjaOne und Microsoft Intune und überwachst die Compliance.</li><li>Du konzipierst und pflegst Policies für Konfiguration, Compliance und Security, zum Beispiel BitLocker, Windows LAPS, Microsoft Defender und Security Baselines.</li><li>Du paketierst und verteilst Anwendungen (MSI, EXE, Microsoft 365 Apps) über den gesamten Lifecycle und automatisierst wiederkehrende Aufgaben mit PowerShell, NinjaOne und Microsoft Graph.</li><li>Du analysierst Störungen im 2nd und 3rd Level bis zur Ursache und bearbeitest Incidents, Problems und Changes in unserem ITSM Tool.</li><li>Du arbeitest eng mit Security und Network zusammen und übernimmst Pikettbereitschaft</li></ul>",
      "profileHtml": "<ul class=\"list-bullet\"><li>Abgeschlossene Informatikausbildung EFZ oder vergleichbar, Weiterbildung HF oder FH von Vorteil</li><li>Mehrjährige Erfahrung im Client Management mit NinjaOne oder einer vergleichbaren RMM-Lösung sowie mit Microsoft Intune und Windows 11</li><li>Sehr gute Kenntnisse in Active Directory, Microsoft Entra ID (Hybrid Join, MFA), Group Policies und Patch Management</li><li>Erfahrung mit Endpoint Security, zum Beispiel Microsoft Defender, ESET, BitLocker und Windows LAPS</li><li>Erfahrung mit ITIL Prozessen und einem ITSM Tool</li><li>Ausgeprägte Dienstleistungsorientierung, analytische und selbstständige Arbeitsweise</li><li>Sehr gute Deutschkenntnisse (Muttersprache oder verhandlungssicher)</li><li>Makelloser Ruf und Bereitschaft zur Sicherheitsüberprüfung mit Strafregisterauszug</li></ul><p>Von Vorteil</p><ul class=\"list-bullet\"><li>Erfahrung mit Windows Autopilot</li><li>Erfahrung mit dem Apple Business Manager und der Verwaltung von Apple Geräten</li><li>Kenntnisse in Microsoft Graph und JSON</li><li>Zertifizierung Microsoft 365 Certified: Endpoint Administrator Associate (MD-102)</li><li>Gute Englischkenntnisse</li></ul>",
-     "offerHtml": "<ul class=\"list-bullet\"><li>Ein IT Umfeld mit Menschen, die gemeinsam etwas bewegen wollen</li><li>Vielseitige Aufgaben in einem modernen Technologieumfeld</li><li>Aktive Mitgestaltung bei der Weiterentwicklung unserer Client Management Produkte</li><li>Ein Team erfahrener Engineers mit aktivem Wissenstransfer</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes (Windows oder MacOS)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz in Bern</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit Verpflegung von Felfel und kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Ein IT Umfeld mit Menschen, die gemeinsam etwas bewegen wollen</li><li>Vielseitige Aufgaben in einem modernen Technologieumfeld</li><li>Aktive Mitgestaltung bei der Weiterentwicklung unserer Client Management Produkte</li><li>Ein Team erfahrener Engineers mit aktivem Wissenstransfer</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes (Windows oder MacOS)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz in Bern</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit Verpflegung von Felfel und kostenlosen Getränken</li></ul>",
      "contact": {
       "name": "Lena Muster",
       "function": "HR Business Partner",
@@ -1048,11 +1776,11 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/b064b3f5-3ba7-9132-99df-6d3a1f30e837?jp=ABACUS",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.375Z",
+     "publishedAt": "2026-12-16T11:01:12.982Z",
      "introHtml": "<p>Du bringst mehrere Jahre Erfahrung in Microsoft On-Premises-Umgebungen mit und willst mehr als nur Systeme betreiben? In unserem Team Smart Workplace verantwortest du den Betrieb und die Weiterentwicklung unserer Microsoft On-Premises-Plattform sowie unserer Citrix Virtual Apps und Desktops Umgebung. Du übernimmst technische Verantwortung, denkst Architektur ganzheitlich und setzt auf saubere Standards sowie reproduzierbare Automatisierung. Als technische Schlüsselfigur im Bereich IT Services bringst du Themen gemeinsam mit Network und Security nachhaltig voran.</p>",
      "tasksHtml": "<ul class=\"list-bullet\"><li>Du konzipierst, setzt um und entwickelst anspruchsvolle Microsoft On-Prem Lösungen weiter, insbesondere Windows Server und Active Directory und Applikation Integration.</li><li>Du betreibst unsere Citrix Virtual Apps and Desktops Plattform inklusive Gateway und ADC und verantwortest deren Lifecycle.</li><li>Du leitest technische Projekte von Migrationen, Modernisierungen und Upgrades bis zur Inbetriebnahme und Übergabe in den Regelbetrieb.</li><li>Du analysierst komplexe Störungen im 2nd und 3rd Level, findest die Ursache und behebst sie nachhaltig.</li><li>Du treibst Automatisierung und Standardisierung voran und dokumentierst Lösungen, Standards und Betriebsprozesse.</li><li>Du teilst dein Wissen im Team und übernimmst Pikettbereitschaft (ca. alle 2 Monate).</li></ul>",
      "profileHtml": "<ul class=\"list-bullet\"><li>Abgeschlossene Informatik Ausbildung (EFZ, HF, FH) oder gleichwertige Berufserfahrung</li><li>Mehrjährige Erfahrung als System Engineer in Microsoft On Premises Umgebungen</li><li>Sehr gute Kenntnisse in Windows Server und Active Directory</li><li>Fundierte Erfahrung mit Citrix Virtual Apps and Desktops Gateway und ADC</li><li>Ausgeprägte Dienstleistungsorientierung, hohe Selbstständigkeit und Eigenverantwortung</li><li>Sehr gute Deutschkenntnisse (Muttersprache oder verhandlungssicher)</li><li>Makelloser Ruf und Bereitschaft zur Sicherheitsüberprüfung mit Strafregisterauszug</li></ul><p>Von Vorteil</p><ul class=\"list-bullet\"><li>Erfahrung im Bereich Identity und Privileged Access Management (IAM/PAM)</li><li>Erfahrung mit ITIL-Prozessen (Incident, Problem, Change)</li><li>Automatisierung mit PowerShell und Configuration Management</li></ul>",
-     "offerHtml": "<ul class=\"list-bullet\"><li>Echte technische Verantwortung in einer komplexen On-Premises Plattform</li><li>Grosser Gestaltungsfreiraum und Mitsprache bei Architektur und Standards</li><li>Aktiver Wissenstransfer im Team erfahrener Senior Engineers</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes (Windows oder MacOS)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz in Bern</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit Verpflegung von Felfel und kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Echte technische Verantwortung in einer komplexen On-Premises Plattform</li><li>Grosser Gestaltungsfreiraum und Mitsprache bei Architektur und Standards</li><li>Aktiver Wissenstransfer im Team erfahrener Senior Engineers</li><li>Flexible Arbeitszeiten (Jahresarbeitszeit) und hybride Arbeitsformen</li><li>Freie Wahl des persönlichen Arbeitsgerätes (Windows oder MacOS)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz in Bern</li><li>Hauseigenes Fitnessstudio und Ruheraum</li><li>Interne Cafeteria mit Verpflegung von Felfel und kostenlosen Getränken</li></ul>",
      "contact": {
       "name": "Lena Muster",
       "function": "HR Business Partner",
@@ -1077,11 +1805,11 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/69547497-1be9-64da-50bd-3a883e2e46a5?jp=ABACUS",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.299Z",
+     "publishedAt": "2026-12-16T11:01:12.913Z",
      "introHtml": "<p>Gemeinsam mit deinem Team setzt du fachliche Anforderungen in zuverlässige Geschäftslogik um, entwickelst Schnittstellen und automatisierst administrative Abläufe. Du begleitest neue Funktionen von der Analyse und Konzeption über Code Reviews und automatisierte Tests bis zum Deployment. Dabei sorgst du mit deinem Team für stabile, sichere und leistungsfähige Anwendungen.</p><p>Mit deinem DevOps-Verständnis blickst du über den Code hinaus. Du entwickelst unsere CI/CD-Pipelines weiter, bringst dein Know-how in den Bereichen Containerisierung und Deployment ein und arbeitest eng mit Softwareentwicklung, Architektur und Betrieb zusammen. So gestaltest du unsere Entwicklungs- und Betriebsumgebung aktiv mit und übernimmst Verantwortung für deine Lösungen über den gesamten Lebenszyklus hinweg.</p><p>Bei uns bringst du deine Ideen ein, gestaltest technische Entscheidungen mit und prägst die Weiterentwicklung unserer Stipendienlösung «kiBon Stip» aktiv mit. Dich erwartet ein familiäres, motiviertes Team mit kurzen Entscheidungswegen, flexiblen Arbeitszeiten, hybriden Arbeitsmöglichkeiten und gezielten Weiterbildungsangeboten.</p>",
      "tasksHtml": "",
      "profileHtml": "<ul class=\"list-bullet\"><li>Mehrjährige Erfahrung in der Java-Backend-Entwicklung (Jakarta EE mit Quarkus) sowie fundierte Kenntnisse in relationalen Datenbanken (Postgres), SQL und Git</li><li>Eine fundierte Ausbildung in der Informatik (eidg. Fachausweis/-Diplom, HF, FH, Uni oder Vergleichbares)</li><li>Fundierte Kenntnisse in der Entwicklung komplexer Geschäftslogik, Schnittstellen und automatisierter Tests</li><li>Erfahrung mit CI/CD-Pipelines und modernen Entwicklungswerkzeugen</li><li>Fundierte Kenntnisse mit Cloud-Hosting, wie OpenShift oder Kubernetes</li><li>Erfahrung mit GitLab, Jira, Confluence, Sonar oder vergleichbaren Werkzeugen</li><li>Deutschkenntnisse auf mindestens B2-Niveau in Wort und Schrift</li><li>Ausgeprägte Eigeninitiative und hohe Lernbereitschaft</li><li>Kompetente und effiziente Vorgehensweise bei der Lösung von Herausforderungen</li><li>Sicheres Auftreten, verantwortungsvoll, belastbar und leistungsfähig</li><li>Makelloser Ruf</li></ul>",
-     "offerHtml": "<ul class=\"list-bullet\"><li>Gestaltungsspielraum, Verantwortung &amp; echter Impact</li><li>Innovatives Arbeiten statt Standardlösungen</li><li>Team mit viel Energie und Drive</li><li>Flexibles Arbeitsmodell mit hybriden Möglichkeiten und Option für Auslandarbeit</li><li>Freie Wahl deines Setups (Windows, Linux, Mac)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Übernahme Halbtax-Abo</li><li>Beteiligung am Mobile-Abo</li><li>Möglichkeit zum Ferienkauf</li><li>Vergünstigte Parkplätze in der Tiefgarage</li><li>Fitness- und Ruheraum vor Ort</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von Felfe und verschiedenen kostenlosen Getränken</li></ul><p>Hast du Fragen oder benötigst weitere Infos? Melde dich bitte unter +41 31 378 24 24</p>",
+     "offerHtml": "<ul class=\"list-bullet\"><li>Gestaltungsspielraum, Verantwortung &amp; echter Impact</li><li>Innovatives Arbeiten statt Standardlösungen</li><li>Team mit viel Energie und Drive</li><li>Flexibles Arbeitsmodell mit hybriden Möglichkeiten und Option für Auslandarbeit</li><li>Freie Wahl deines Setups (Windows, Linux, Mac)</li><li>Individuelle, zielgerichtete Weiterbildung</li><li>Zentrumsnaher Arbeitsplatz</li><li>Übernahme Halbtax-Abo</li><li>Beteiligung am Mobile-Abo</li><li>Möglichkeit zum Ferienkauf</li><li>Vergünstigte Parkplätze in der Tiefgarage</li><li>Fitness- und Ruheraum vor Ort</li><li>Interne Cafeteria mit ausgezeichneter Verpflegung von Felfe und verschiedenen kostenlosen Getränken</li></ul>",
      "contact": {
       "name": "Lena Muster",
       "function": "HR Business Partner",
@@ -1106,8 +1834,8 @@
      "start": "nach Vereinbarung",
      "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/380b0cd5-a055-4b8d-8f11-94a6b6744c30/e2975840-84e6-fe34-bc2c-bb7bac611af8?jp=ABACUS",
      "expiresAt": null,
-     "publishedAt": "2026-12-05T12:33:30.237Z",
-     "introHtml": "<p>Du verantwortest unseren Bereich Software &amp; Product Engineering mit rund 130 Mitarbeitenden und mehreren Führungsebenen. Gemeinsam mit deinem Führungsteam entwickelst du den Bereich strategisch und operativ weiter. Dabei führst du unsere Organisation von projektorientierter Individualentwicklung bis hin zu skalierbaren Produkten, Plattformen und nachhaltigen Software-Services.</p><p>Über die technologische Weiterentwicklung hinaus denkst und handelst du unternehmerisch. Du verantwortest die wirtschaftliche Entwicklung deines Bereichs und verbindest Kundennutzen, Qualität, Ertragskraft und technologische Nachhaltigkeit zu einem überzeugenden Gesamtbild. Daraus entwickelst du erfolgreiche Angebote und Geschäftsmöglichkeiten. Mit deinem differenzierten Gespür für Markt und Kundenbedürfnisse positionierst du die DV Bern als starke Partnerin für die Industrialisierung von Softwarelösungen.</p><p>Als proaktive Führungspersönlichkeit schaffst du Orientierung und gewinnst Menschen durch Vertrauen, Klarheit und Verbindlichkeit für gemeinsame Ziele. Du entwickelst Führungskräfte und Talente weiter und prägst eine Kultur, in der Menschen Verantwortung übernehmen. Wertschätzung und ein hoher Anspruch an Qualität und Wirkung bilden für dich keinen Widerspruch: Du hörst zu, beziehst unterschiedliche Perspektiven ein, reflektierst dein eigenes Handeln und triffst gleichzeitig klare Entscheidungen.</p><p>Du verfügst über langjährige Führungserfahrung in einer grösseren Softwareorganisation und hast anspruchsvolle Transformationen erfolgreich gestaltet. Du kennst die Herausforderungen effizienter Softwareentwicklung und verstehst das Zusammenspiel von Technologie, Produktentwicklung, Betrieb und Markt. Mit deinem zeitgemässen Technologie- und Methodenwissen, beispielsweise im Bereich KI, verfolgst du neue Entwicklungen mit Neugier und einem klaren Blick auf ihren praktischen Nutzen.</p><p>Als Mitglied der Geschäftsleitung denkst und handelst du über den eigenen Verantwortungsbereich hinaus. Gemeinsam mit deinen GL-Kolleginnen und -Kollegen gestaltest du die Zukunft der DV Bern und trägst zum nachhaltigen Unternehmenserfolg bei.</p><p>Hast du Fragen oder benötigst weitere Infos? Wende dich an Luana Geier, Leiterin HR:031 378 24 06 oder <a href=\"mailto:luana.geier@dvbern.ch\">luana.geier@dvbern.ch</a></p>",
+     "publishedAt": "2026-12-16T11:01:12.765Z",
+     "introHtml": "<p>Du verantwortest unseren Bereich Software &amp; Product Engineering mit rund 130 Mitarbeitenden und mehreren Führungsebenen. Gemeinsam mit deinem Führungsteam entwickelst du den Bereich strategisch und operativ weiter. Dabei führst du unsere Organisation von projektorientierter Individualentwicklung bis hin zu skalierbaren Produkten, Plattformen und nachhaltigen Software-Services.</p><p>Über die technologische Weiterentwicklung hinaus denkst und handelst du unternehmerisch. Du verantwortest die wirtschaftliche Entwicklung deines Bereichs und verbindest Kundennutzen, Qualität, Ertragskraft und technologische Nachhaltigkeit zu einem überzeugenden Gesamtbild. Daraus entwickelst du erfolgreiche Angebote und Geschäftsmöglichkeiten. Mit deinem differenzierten Gespür für Markt und Kundenbedürfnisse positionierst du die DV Bern als starke Partnerin für die Industrialisierung von Softwarelösungen.</p><p>Als proaktive Führungspersönlichkeit schaffst du Orientierung und gewinnst Menschen durch Vertrauen, Klarheit und Verbindlichkeit für gemeinsame Ziele. Du entwickelst Führungskräfte und Talente weiter und prägst eine Kultur, in der Menschen Verantwortung übernehmen. Wertschätzung und ein hoher Anspruch an Qualität und Wirkung bilden für dich keinen Widerspruch: Du hörst zu, beziehst unterschiedliche Perspektiven ein, reflektierst dein eigenes Handeln und triffst gleichzeitig klare Entscheidungen.</p><p>Du verfügst über langjährige Führungserfahrung in einer grösseren Softwareorganisation und hast anspruchsvolle Transformationen erfolgreich gestaltet. Du kennst die Herausforderungen effizienter Softwareentwicklung und verstehst das Zusammenspiel von Technologie, Produktentwicklung, Betrieb und Markt. Mit deinem zeitgemässen Technologie- und Methodenwissen, beispielsweise im Bereich KI, verfolgst du neue Entwicklungen mit Neugier und einem klaren Blick auf ihren praktischen Nutzen.</p><p>Als Mitglied der Geschäftsleitung denkst und handelst du über den eigenen Verantwortungsbereich hinaus. Gemeinsam mit deinen GL-Kolleginnen und -Kollegen gestaltest du die Zukunft der DV Bern und trägst zum nachhaltigen Unternehmenserfolg bei.</p>",
      "tasksHtml": "",
      "profileHtml": "",
      "offerHtml": "",

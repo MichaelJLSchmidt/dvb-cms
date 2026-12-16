@@ -1,0 +1,70 @@
+dv-team-grid {
+  display: block;
+  padding: calc(var(--band) / 2) var(--gutter) var(--band);
+}
+dv-team-grid .head {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+dv-team-grid .count {
+  margin: 0;
+  font: 500 12.5px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+dv-team-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 36px 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+}
+dv-team-grid li {
+  animation: fade var(--t3) var(--out) calc(var(--i) * 40ms) both;
+}
+dv-team-grid .ph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  background: var(--glow);
+}
+dv-team-grid .ph::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+}
+dv-team-grid .ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t4) var(--out);
+}
+dv-team-grid li:hover .ph img {
+  transform: scale(1.04);
+}
+dv-team-grid .ph span {
+  position: relative;
+  z-index: 1;
+  font: 500 44px/1 var(--sans);
+  letter-spacing: -0.04em;
+  color: var(--ink-900);
+}
+dv-team-grid b {
+  display: block;
+  margin-top: 14px;
+  font-weight: 600;
+}
+dv-team-grid .fn {
+  font-size: 15px;
+  color: var(--soft);
+}

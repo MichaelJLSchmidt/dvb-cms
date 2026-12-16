@@ -1,0 +1,135 @@
+/*
+ * Art direction v3 «Bernstein» (amber). Docs: docs/art-direction/README.md
+ * Warm paper and lots of air; one living amber glow per page; precise hairlines and
+ * line drawings; two-beat headlines («Thema. Aussage.»); the page turns dark when a
+ * dark section scrolls in and light again after it.
+ */
+/* Theme colours are registered so the light → dark page shift can animate them. */
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f7f5f0;
+}
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0f1b24;
+}
+@property --soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #5e6872;
+}
+@property --line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e0dbd1;
+}
+@property --card {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #efece5;
+}
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #a84a00;
+}
+
+:root {
+  /* palette */
+  --paper: #f7f5f0;
+  --paper-2: #efece5;
+  --stone: #e0dbd1;
+  --ink-900: #0f1b24;
+  --slate: #5e6872;
+  --night: #0c161e;
+  --night-2: #15232d;
+  --night-line: #26363f;
+  --fog: #9aa8b2;
+  --amber-100: #ffebcf;
+  --amber-200: #ffd49a;
+  --amber-300: #ffbc5c;
+  --amber-500: #ff9a1f;
+  --ember: #f2622e;
+  --amber-ink: #a84a00; /* amber text on paper, AA 5.3:1 */
+  --logo-orange: #ffa100; /* logo only */
+  --logo-ink: #031e2f; /* logo only */
+
+  /* theme (light); [data-zone='dark'] swaps these */
+  --bg: var(--paper);
+  --ink: var(--ink-900);
+  --soft: var(--slate);
+  --line: var(--stone);
+  --card: var(--paper-2);
+  --accent: var(--amber-ink);
+
+  /* the static glow, also the fallback for the WebGL glow */
+  --glow:
+    radial-gradient(
+      70% 62% at 62% 112%,
+      #f2622e 0%,
+      #ff9a1f 20%,
+      #ffbc5c 38%,
+      #ffebcf 60%,
+      rgb(255 235 207 / 0) 80%
+    ),
+    var(--paper);
+  --glow-dark:
+    radial-gradient(
+      70% 62% at 62% 112%,
+      #f2622e 0%,
+      #ff9a1f 18%,
+      rgb(168 74 0 / 0.55) 40%,
+      rgb(12 22 30 / 0) 75%
+    ),
+    var(--night);
+  --glow-field:
+    radial-gradient(60% 80% at 100% 0%, #f2622e 0%, rgb(255 154 31 / 0) 70%),
+    linear-gradient(100deg, #efeae9 18%, #ffe3bd 46%, #ffbc5c 72%, #ff9a1f 100%);
+  --glow-field-dark:
+    radial-gradient(60% 80% at 100% 0%, #f2622e 0%, rgb(255 154 31 / 0) 70%),
+    linear-gradient(100deg, var(--night) 30%, rgb(168 74 0 / 0.8) 75%, #ff9a1f 100%);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* type */
+  --sans: 'Hanken Grotesk Variable', 'Hanken Grotesk', Aptos, 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', 'JetBrains Mono', Consolas, 'SF Mono', ui-monospace, monospace;
+  --display: var(--sans);
+  --text: var(--sans);
+
+  /* motion */
+  --t1: 120ms;
+  --t2: 240ms;
+  --t3: 480ms;
+  --t4: 960ms;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --io: cubic-bezier(0.65, 0, 0.35, 1);
+  --roll: cubic-bezier(0.65, 0.05, 0, 1);
+  --fade: cubic-bezier(0.33, 1, 0.68, 1);
+
+  /* shape & space */
+  --radius: 16px;
+  --radius-lg: 28px;
+  --gutter: max(5vw, 20px);
+  --band: clamp(88px, 11vw, 168px);
+  --max: 1280px;
+  color-scheme: light;
+  transition:
+    --bg 550ms ease-in-out,
+    --ink 550ms ease-in-out,
+    --soft 550ms ease-in-out,
+    --line 550ms ease-in-out,
+    --card 550ms ease-in-out,
+    --accent 550ms ease-in-out;
+}
+:root[data-zone='dark'] {
+  --bg: var(--night);
+  --ink: var(--paper);
+  --soft: var(--fog);
+  --line: var(--night-line);
+  --card: var(--night-2);
+  --accent: var(--amber-300);
+  --logo-ink: var(--paper);
+  color-scheme: dark;
+}
