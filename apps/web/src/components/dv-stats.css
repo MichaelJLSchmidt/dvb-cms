@@ -1,0 +1,44 @@
+dv-stats {
+  display: block;
+  padding: calc(var(--band) / 2) var(--gutter);
+}
+dv-stats dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  margin: 0;
+  border-block: 1px solid var(--line);
+}
+dv-stats dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: clamp(28px, 3vw, 40px) clamp(20px, 2.4vw, 32px);
+  border-left: 1px solid var(--line);
+}
+dv-stats dl > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+dv-stats dd {
+  margin: 0;
+  font: 500 clamp(44px, 5.4vw, 76px) / 1 var(--sans);
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+dv-stats dt {
+  font: 500 12.5px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+@media (max-width: 960px) {
+  dv-stats dl > div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-inline: 0;
+  }
+  dv-stats dl > div:first-child {
+    border-top: 0;
+  }
+}

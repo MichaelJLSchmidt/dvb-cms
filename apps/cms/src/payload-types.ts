@@ -371,7 +371,13 @@ export interface Page {
   layout?:
     | (
         | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
             eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
             heading: string;
             lead?: string | null;
             primary?: {
@@ -392,6 +398,9 @@ export interface Page {
             blockType: 'hero';
           }
         | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
             heading?: string | null;
             body?: {
               root: {
@@ -429,6 +438,13 @@ export interface Page {
             blockType: 'media';
           }
         | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
             heading?: string | null;
             items?:
               | {
@@ -447,11 +463,40 @@ export interface Page {
           }
         | {
             heading?: string | null;
+            /**
+             * Ohne Logo erscheint der Name als Schriftzug. Ab 6 Einträgen läuft die Reihe langsam durch.
+             */
+            items?:
+              | {
+                  name: string;
+                  logo?: (number | null) | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'logos';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            lead?: string | null;
             cards?:
               | {
                   title: string;
                   text?: string | null;
                   href?: string | null;
+                  art?: ('rings' | 'bars' | 'nodes' | 'wave' | 'steps') | null;
                   image?: (number | null) | Media;
                   id?: string | null;
                 }[]
@@ -463,6 +508,57 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'cardGrid';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading: string;
+            text?: string | null;
+            link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            art?: ('rings' | 'bars' | 'nodes' | 'wave' | 'steps') | null;
+            tone?: ('light' | 'dark') | null;
+            flip?: boolean | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'feature';
+          }
+        | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
+            heading?: string | null;
+            lead?: string | null;
+            items?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  art?: ('rings' | 'bars' | 'nodes' | 'wave' | 'steps') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            /**
+             * Für Direktlinks auf diesen Abschnitt, z. B. «referenzen» → /de/ki#referenzen
+             */
+            anchor?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'numbered';
           }
         | {
             customer: string;
@@ -494,6 +590,9 @@ export interface Page {
             blockType: 'reference';
           }
         | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
             heading?: string | null;
             branches?: (number | Branch)[] | null;
             /**
@@ -505,6 +604,9 @@ export interface Page {
             blockType: 'jobList';
           }
         | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
             heading?: string | null;
             text?: string | null;
             link?: {
@@ -520,6 +622,9 @@ export interface Page {
             blockType: 'jobTeaser';
           }
         | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
             heading?: string | null;
             showFilter?: boolean | null;
             /**
@@ -531,6 +636,13 @@ export interface Page {
             blockType: 'teamGrid';
           }
         | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
             heading?: string | null;
             items?:
               | {
@@ -548,6 +660,9 @@ export interface Page {
             blockType: 'faq';
           }
         | {
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
             heading?: string | null;
             text?: string | null;
             person?: (number | null) | TeamMember;
@@ -560,9 +675,20 @@ export interface Page {
             blockType: 'contact';
           }
         | {
+            /**
+             * Kleine Zeile über dem Titel, z. B. «Leistungen».
+             */
+            eyebrow?: string | null;
+            /**
+             * Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.
+             */
             heading: string;
             text?: string | null;
             link?: {
+              label?: string | null;
+              href?: string | null;
+            };
+            secondary?: {
               label?: string | null;
               href?: string | null;
             };
@@ -821,6 +947,7 @@ export interface PagesSelect<T extends boolean = true> {
         stats?:
           | T
           | {
+              eyebrow?: T;
               heading?: T;
               items?:
                 | T
@@ -833,17 +960,72 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        cardGrid?:
+        logos?:
           | T
           | {
               heading?: T;
+              items?:
+                | T
+                | {
+                    name?: T;
+                    logo?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cardGrid?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
               cards?:
                 | T
                 | {
                     title?: T;
                     text?: T;
                     href?: T;
+                    art?: T;
                     image?: T;
+                    id?: T;
+                  };
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        feature?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              text?: T;
+              link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              art?: T;
+              tone?: T;
+              flip?: T;
+              anchor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        numbered?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    art?: T;
                     id?: T;
                   };
               anchor?: T;
@@ -899,6 +1081,7 @@ export interface PagesSelect<T extends boolean = true> {
         faq?:
           | T
           | {
+              eyebrow?: T;
               heading?: T;
               items?:
                 | T
@@ -924,9 +1107,16 @@ export interface PagesSelect<T extends boolean = true> {
         cta?:
           | T
           | {
+              eyebrow?: T;
               heading?: T;
               text?: T;
               link?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                  };
+              secondary?:
                 | T
                 | {
                     label?: T;

@@ -1,0 +1,36 @@
+dv-job-teaser {
+  display: block;
+  padding: calc(var(--band) / 2) var(--gutter);
+}
+dv-job-teaser .panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(32px, 5vw, 72px);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  text-decoration: none;
+  transition: box-shadow var(--t3) var(--out);
+}
+dv-job-teaser .panel:hover {
+  box-shadow: inset 0 0 0 1px var(--amber-300);
+}
+dv-job-teaser .count {
+  font: 500 clamp(110px, 17vw, 230px) / 0.8 var(--sans);
+  letter-spacing: -0.07em;
+  background: linear-gradient(180deg, var(--amber-300), var(--ember));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+dv-job-teaser p {
+  color: var(--soft);
+  margin: 16px 0 28px;
+}
+@media (max-width: 640px) {
+  dv-job-teaser .panel {
+    grid-template-columns: 1fr;
+  }
+}

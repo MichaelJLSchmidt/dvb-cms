@@ -1,0 +1,41 @@
+dv-contact {
+  display: block;
+  padding: clamp(150px, 16vw, 210px) var(--gutter) var(--band);
+}
+dv-contact .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+dv-contact h2 {
+  font-size: clamp(40px, 5.4vw, 76px);
+}
+dv-contact dl {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+dv-contact dl div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+dv-contact dt {
+  font: 500 12.5px/1.9 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+dv-contact dd {
+  margin: 0;
+  font-size: 19px;
+}
+dv-contact .addr {
+  white-space: pre-line;
+}
+@media (max-width: 820px) {
+  dv-contact .wrap {
+    grid-template-columns: 1fr;
+  }
+}

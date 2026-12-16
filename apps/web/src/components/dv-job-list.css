@@ -1,0 +1,77 @@
+dv-job-list {
+  display: block;
+  padding: var(--band) var(--gutter);
+}
+dv-job-list .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+dv-job-list sup {
+  font: 500 0.32em/1 var(--mono);
+  color: var(--accent);
+  vertical-align: super;
+  letter-spacing: 0;
+}
+dv-job-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+dv-job-list a {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'title ar' 'meta ar';
+  gap: 10px 24px;
+  align-items: center;
+  padding: 26px 12px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+dv-job-list a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--card), rgb(255 188 92 / 0.22));
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--t3) var(--out);
+}
+dv-job-list a:hover::before,
+dv-job-list a:focus-visible::before {
+  transform: none;
+}
+dv-job-list .title {
+  grid-area: title;
+  font: 500 clamp(19px, 2vw, 25px) / 1.25 var(--sans);
+  letter-spacing: -0.02em;
+}
+dv-job-list .meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font: 500 12.5px/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+dv-job-list .ar {
+  grid-area: ar;
+  font-size: 22px;
+  transition: transform var(--t3) var(--out);
+}
+dv-job-list a:hover .ar {
+  transform: translateX(6px);
+}
+dv-job-list .empty {
+  padding: 26px 12px;
+  color: var(--soft);
+}

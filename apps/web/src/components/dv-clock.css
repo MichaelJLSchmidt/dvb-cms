@@ -1,0 +1,23 @@
+dv-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12.5px/1 var(--mono);
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+dv-clock .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber-500);
+  animation: clock-beat 1s var(--out) infinite;
+}
+@keyframes clock-beat {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 154 31 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 9px rgb(255 154 31 / 0);
+  }
+}

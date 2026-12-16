@@ -1,0 +1,34 @@
+dv-cta {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: min(86svh, 760px);
+  padding: var(--band) var(--gutter);
+  text-align: center;
+}
+dv-cta .in {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+  margin-top: -8vh;
+}
+dv-cta h2 {
+  font-size: clamp(40px, 5.6vw, 80px);
+  letter-spacing: -0.04em;
+  margin-top: 24px;
+}
+dv-cta .lead {
+  margin: 24px 0 0;
+}
+dv-cta .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+}

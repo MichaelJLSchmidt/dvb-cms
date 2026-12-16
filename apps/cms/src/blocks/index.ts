@@ -29,6 +29,38 @@ const link = (name: string, label: string): Field => ({
   ],
 })
 
+const eyebrow: Field = {
+  name: 'eyebrow',
+  label: 'Dachzeile',
+  type: 'text',
+  localized: true,
+  admin: { description: 'Kleine Zeile über dem Titel, z. B. «Leistungen».' },
+}
+
+const heading = (required = false): Field => ({
+  name: 'heading',
+  label: 'Titel',
+  type: 'text',
+  required,
+  localized: true,
+  admin: { description: 'Zwei Takte: «Thema. Aussage.» Der erste Satz erscheint grau, der zweite dunkel.' },
+})
+
+/** Line drawings of the art direction (dv-line-art on the site). */
+const art = (defaultValue?: string): Field => ({
+  name: 'art',
+  label: 'Linienzeichnung',
+  type: 'select',
+  defaultValue,
+  options: [
+    { label: 'Ringe (Beratung)', value: 'rings' },
+    { label: 'Zeilen (Software)', value: 'bars' },
+    { label: 'Netz (Infrastruktur)', value: 'nodes' },
+    { label: 'Puls', value: 'wave' },
+    { label: 'Stufen (Aufbau)', value: 'steps' },
+  ],
+})
+
 const block = (slug: string, singular: string, fields: Field[], description?: string): Block => ({
   slug,
   labels: { singular, plural: singular },
@@ -37,8 +69,8 @@ const block = (slug: string, singular: string, fields: Field[], description?: st
 })
 
 export const Hero = block('hero', 'Einstieg (Hero)', [
-  { name: 'eyebrow', label: 'Dachzeile', type: 'text', localized: true },
-  { name: 'heading', label: 'Titel', type: 'text', required: true, localized: true },
+  eyebrow,
+  heading(true),
   { name: 'lead', label: 'Lead', type: 'textarea', localized: true },
   link('primary', 'Hauptbutton'),
   link('secondary', 'Zweiter Button'),
@@ -48,15 +80,15 @@ export const Hero = block('hero', 'Einstieg (Hero)', [
     type: 'select',
     defaultValue: 'dawn',
     options: [
-      { label: 'Morgenrot (Verlauf)', value: 'dawn' },
-      { label: 'Nacht (dunkel)', value: 'night' },
-      { label: 'Papier (hell)', value: 'paper' },
+      { label: 'Bernstein (helles Glühen)', value: 'dawn' },
+      { label: 'Nacht (dunkel mit Glühen)', value: 'night' },
+      { label: 'Papier (ruhig, für Unterseiten)', value: 'paper' },
     ],
   },
 ])
 
 export const Text = block('text', 'Text', [
-  { name: 'heading', label: 'Titel', type: 'text', localized: true },
+  heading(),
   ...richText('body', 'Text'),
 ])
 
@@ -66,7 +98,8 @@ export const MediaBlock = block('media', 'Bild', [
 ])
 
 export const Stats = block('stats', 'Kennzahlen', [
-  { name: 'heading', label: 'Titel', type: 'text', localized: true },
+  eyebrow,
+  heading(),
   {
     name: 'items',
     label: 'Zahlen',
@@ -80,7 +113,9 @@ export const Stats = block('stats', 'Kennzahlen', [
 ])
 
 export const CardGrid = block('cardGrid', 'Kacheln', [
-  { name: 'heading', label: 'Titel', type: 'text', localized: true },
+  eyebrow,
+  heading(),
+  { name: 'lead', label: 'Lead', type: 'textarea', localized: true },
   {
     name: 'cards',
     label: 'Kacheln',
@@ -89,7 +124,8 @@ export const CardGrid = block('cardGrid', 'Kacheln', [
       { name: 'title', label: 'Titel', type: 'text', required: true, localized: true },
       { name: 'text', label: 'Text', type: 'textarea', localized: true },
       { name: 'href', label: 'Link', type: 'text', localized: true },
-      { name: 'image', label: 'Bild', type: 'upload', relationTo: 'media' },
+      art(),
+      { name: 'image', label: 'Bild (statt Linienzeichnung)', type: 'upload', relationTo: 'media' },
     ],
   },
 ])
@@ -103,7 +139,7 @@ export const Reference = block('reference', 'Referenz', [
 ])
 
 export const JobList = block('jobList', 'Stellenliste', [
-  { name: 'heading', label: 'Titel', type: 'text', localized: true },
+  heading(),
   {
     name: 'branches',
     label: 'Nur diese Bereiche (leer = alle)',
@@ -114,18 +150,19 @@ export const JobList = block('jobList', 'Stellenliste', [
 ])
 
 export const JobTeaser = block('jobTeaser', 'Stellen-Hinweis', [
-  { name: 'heading', label: 'Titel', type: 'text', localized: true },
+  heading(),
   { name: 'text', label: 'Text', type: 'textarea', localized: true },
   link('link', 'Button'),
 ])
 
 export const TeamGrid = block('teamGrid', 'Team-Übersicht', [
-  { name: 'heading', label: 'Titel', type: 'text', localized: true },
+  heading(),
   { name: 'showFilter', label: 'Filter nach Bereich anzeigen', type: 'checkbox', defaultValue: true },
 ])
 
 export const Faq = block('faq', 'Fragen & Antworten', [
-  { name: 'heading', label: 'Titel', type: 'text', localized: true },
+  eyebrow,
+  heading(),
   {
     name: 'items',
     label: 'Fragen',
@@ -138,17 +175,74 @@ export const Faq = block('faq', 'Fragen & Antworten', [
 ])
 
 export const Contact = block('contact', 'Kontakt', [
-  { name: 'heading', label: 'Titel', type: 'text', localized: true },
+  heading(),
   { name: 'text', label: 'Text', type: 'textarea', localized: true },
   { name: 'person', label: 'Ansprechperson', type: 'relationship', relationTo: 'team-members' },
 ])
 
 export const Cta = block('cta', 'Handlungsaufforderung', [
-  { name: 'heading', label: 'Titel', type: 'text', required: true, localized: true },
+  eyebrow,
+  heading(true),
   { name: 'text', label: 'Text', type: 'textarea', localized: true },
   link('link', 'Button'),
+  link('secondary', 'Zweiter Button'),
+])
+
+export const Logos = block('logos', 'Kunden-Logos', [
+  { name: 'heading', label: 'Beschriftung', type: 'text', localized: true, admin: { placeholder: 'Vertrauen auf DV Bern' } },
+  {
+    name: 'items',
+    label: 'Kunden',
+    type: 'array',
+    admin: { description: 'Ohne Logo erscheint der Name als Schriftzug. Ab 6 Einträgen läuft die Reihe langsam durch.' },
+    fields: [
+      { name: 'name', label: 'Name', type: 'text', required: true },
+      { name: 'logo', label: 'Logo', type: 'upload', relationTo: 'media' },
+    ],
+  },
+])
+
+export const Feature = block('feature', 'Schwerpunkt', [
+  eyebrow,
+  heading(true),
+  { name: 'text', label: 'Text', type: 'textarea', localized: true },
+  link('link', 'Button'),
+  {
+    type: 'row',
+    fields: [
+      { ...art('wave'), admin: { width: '33%' } } as Field,
+      {
+        name: 'tone',
+        label: 'Stimmung',
+        type: 'select',
+        defaultValue: 'light',
+        options: [
+          { label: 'Hell', value: 'light' },
+          { label: 'Dunkel (Seite wird beim Scrollen dunkel)', value: 'dark' },
+        ],
+        admin: { width: '33%' },
+      },
+      { name: 'flip', label: 'Zeichnung links', type: 'checkbox', admin: { width: '33%' } },
+    ],
+  },
+])
+
+export const Numbered = block('numbered', 'Nummerierte Liste', [
+  eyebrow,
+  heading(),
+  { name: 'lead', label: 'Lead', type: 'textarea', localized: true },
+  {
+    name: 'items',
+    label: 'Einträge',
+    type: 'array',
+    fields: [
+      { name: 'title', label: 'Titel', type: 'text', required: true, localized: true },
+      { name: 'text', label: 'Text', type: 'textarea', localized: true },
+      art(),
+    ],
+  },
 ])
 
 export const pageBlocks: Block[] = [
-  Hero, Text, MediaBlock, Stats, CardGrid, Reference, JobList, JobTeaser, TeamGrid, Faq, Contact, Cta,
+  Hero, Text, MediaBlock, Stats, Logos, CardGrid, Feature, Numbered, Reference, JobList, JobTeaser, TeamGrid, Faq, Contact, Cta,
 ]

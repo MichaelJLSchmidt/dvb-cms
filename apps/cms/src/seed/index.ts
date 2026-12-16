@@ -9,6 +9,7 @@ import { marked } from 'marked'
 import { getPayload, type Payload } from 'payload'
 import config from '../payload.config'
 import { htmlToLexical, splitJobHtml } from '../lib/jobDocument'
+import { homeDe, homeFr, overlay, upgradeHomePage } from './homepage'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 const CONTENT = path.resolve(dirname, '../../../../content')
@@ -136,39 +137,7 @@ const seed = async (payload: Payload) => {
 
   // Starter pages (marketing builds the rest in the admin)
   const pages = [
-    {
-      title: 'Startseite',
-      path: '',
-      layout: [
-        {
-          blockType: 'hero',
-          eyebrow: 'DV Bern',
-          heading: 'Digital Value für ein neues Morgen.',
-          lead: 'Seit über 50 Jahren verbinden wir Menschen, Leidenschaft und Technologie: Digital Consulting, Softwareentwicklung und IT-Services aus Bern.',
-          primary: { label: 'Offene Stellen', href: '/de/karriere/jobs' },
-          secondary: { label: 'Kontakt', href: '/de/kontakt' },
-          variant: 'dawn',
-        },
-        {
-          blockType: 'stats',
-          items: [
-            { value: '50+', label: 'Jahre Erfahrung' },
-            { value: '300+', label: 'Mitarbeitende' },
-            { value: '3', label: 'Geschäftsbereiche' },
-          ],
-        },
-        {
-          blockType: 'cardGrid',
-          heading: 'Was wir tun',
-          cards: [
-            { title: 'Digital Consulting', text: 'Strategie, Digitalisierung, digitale Transformation und KI.' },
-            { title: 'Softwareentwicklung', text: 'Von der Idee zur Software. Agil und mit Blick in die Zukunft.' },
-            { title: 'IT-Services', text: 'Workplace, Cloud, Onsite-Support, Security und Kommunikation.' },
-          ],
-        },
-        { blockType: 'jobTeaser', heading: 'Gestalte mit uns das Morgen', text: 'Wir suchen Menschen mit Leidenschaft.', link: { label: 'Alle Stellen', href: '/de/karriere/jobs' } },
-      ],
-    },
+    { title: 'Startseite', path: '', layout: homeDe },
     {
       title: 'Karriere',
       path: 'karriere',
@@ -220,9 +189,11 @@ const seed = async (payload: Payload) => {
   for (const page of pages) {
     const doc = await payload.create({ collection: 'pages', context: ctx, data: { ...page, _status: 'published' } as never })
     const fr = FRENCH[page.path]
-    // French starts as a copy of the German blocks (same rows), ready for DeepL or manual translation
+    // French starts as a copy of the German blocks (same rows), ready for DeepL or manual translation;
+    // the home page comes with its French texts.
     if (fr) {
-      await payload.update({ collection: 'pages', id: doc.id, locale: 'fr', context: ctx, data: { ...fr, layout: doc.layout, _status: 'published' } })
+      const layout = page.path === '' ? overlay(doc.layout, homeFr) : doc.layout
+      await payload.update({ collection: 'pages', id: doc.id, locale: 'fr', context: ctx, data: { ...fr, layout, _status: 'published' } as never })
     }
   }
   payload.logger.info(`Seed done: ${team.length} team members, jobs and ${pages.length} pages.`)
@@ -243,6 +214,7 @@ const seedPhotos = async (payload: Payload) => {
 const payload = await getPayload({ config })
 await seed(payload)
   .then(() => seedPhotos(payload))
+  .then(() => upgradeHomePage(payload))
   .catch((error) => {
     console.error(JSON.stringify(error?.data ?? error?.message ?? error, null, 2))
     process.exit(1)
