@@ -1,6 +1,6 @@
 name: Build site (GitHub Pages)
 
-# Rebuilds the static Angular site from the CMS:
+# Rebuilds the static site (native Web Components, prerendered by apps/web/build) from the CMS:
 # - when an editor publishes in Payload (repository_dispatch "cms-publish")
 # - every night, so jobs past their «Online bis» date disappear and team members
 #   appear / disappear on their «Online ab» / «Offline ab» dates
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/web/dist/web/browser
+          path: apps/web/dist
 
   deploy:
     needs: build

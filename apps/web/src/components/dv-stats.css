@@ -1,4 +1,5 @@
 dv-stats {
+  --figure: clamp(44px, 5.4vw, 76px);
   display: block;
   padding: calc(var(--band) / 2) var(--gutter);
 }
@@ -21,10 +22,18 @@ dv-stats dl > div:first-child {
   padding-left: 0;
 }
 dv-stats dd {
+  display: flex;
+  align-items: flex-end;
+  height: var(--figure);
   margin: 0;
-  font: 500 clamp(44px, 5.4vw, 76px) / 1 var(--sans);
+  font: 500 var(--figure) / 1 var(--sans);
   letter-spacing: -0.045em;
   font-variant-numeric: tabular-nums;
+}
+/* values with letters («ISO 27001») are set smaller so they stay on one line */
+dv-stats dd.word {
+  font-size: clamp(30px, 3.2vw, 46px);
+  white-space: nowrap;
 }
 dv-stats dt {
   font: 500 12.5px/1.4 var(--mono);

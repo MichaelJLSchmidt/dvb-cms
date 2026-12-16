@@ -85,7 +85,10 @@ await write(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${content.siteUrl}${u}</loc></url>`).join('')}</urlset>\n`,
 )
 const demo = await readFile(`${root}/src/pages/elements-demo.html`, 'utf8')
-await write('/elements', demo.replaceAll('{{css}}', href(`/${assets.css}`)).replaceAll('{{js}}', href(`/${assets.js}`)))
+await write(
+  '/elements',
+  demo.replaceAll('{{base}}', href('/')).replaceAll('{{css}}', href(`/${assets.css}`)).replaceAll('{{js}}', href(`/${assets.js}`)),
+)
 await cp(`${root}/public`, dist, { recursive: true })
 await writeFile(`${dist}/.nojekyll`, '')
 

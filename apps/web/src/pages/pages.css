@@ -7,6 +7,9 @@
   overflow: hidden;
   padding: 150px var(--gutter) clamp(56px, 7vw, 96px);
 }
+.job-top dv-glow {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
 .job-top .in,
 .not-found .in {
   position: relative;

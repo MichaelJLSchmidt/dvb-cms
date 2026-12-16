@@ -10,6 +10,10 @@ dv-hero:not([variant='paper']) {
   align-items: center;
   text-align: center;
 }
+/* the glow fades out before the next section, so the page continues on paper */
+dv-hero dv-glow {
+  mask-image: linear-gradient(to bottom, #000 64%, transparent 100%);
+}
 dv-hero .in {
   position: relative;
   z-index: 1;
@@ -43,6 +47,7 @@ dv-hero[variant='paper'] h1 {
 }
 dv-hero .lead {
   margin: 30px 0 0;
+  max-width: 46ch;
   animation: fade var(--t4) var(--out) 520ms both;
 }
 dv-hero .actions {
@@ -54,4 +59,10 @@ dv-hero .actions {
 }
 dv-hero:not([variant='paper']) .actions {
   justify-content: center;
+}
+@media (max-width: 600px) {
+  dv-hero .label {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
 }

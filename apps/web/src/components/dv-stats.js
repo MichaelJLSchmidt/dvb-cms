@@ -30,7 +30,7 @@ export class DvStats extends DvElement {
       <dl>
         ${items.map(
           (item, i) =>
-            html`<div${reveal(i * 90)}><dt>${item.label}</dt><dd>${item.value}</dd></div>`,
+            html`<div${reveal(i * 90)}><dt>${item.label}</dt><dd${/\p{L}/u.test(item.value) ? html` class="word"` : ''}>${item.value}</dd></div>`,
         )}
       </dl>
     </div>`

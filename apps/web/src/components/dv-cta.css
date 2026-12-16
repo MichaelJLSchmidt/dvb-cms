@@ -8,6 +8,10 @@ dv-cta {
   padding: var(--band) var(--gutter);
   text-align: center;
 }
+/* fade in from the paper above, so the section has no visible edge */
+dv-cta dv-glow {
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+}
 dv-cta .in {
   position: relative;
   z-index: 1;

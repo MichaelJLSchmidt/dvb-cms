@@ -1,45 +1,70 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-base="{{base}}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DV Bern Web Components – Demo</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="{{css}}" />
     <script>document.documentElement.classList.add('js')</script>
-    <script src="main.js" type="module"></script>
+    <script type="module" src="{{js}}"></script>
     <style>
-      .note { padding: 24px var(--gutter); background: var(--card); font-size: 15px; }
-      .note code { background: #fff; padding: 2px 6px; border-radius: 6px; }
+      .note { padding: 120px var(--gutter) 0; max-width: 860px; margin: 0 auto; }
+      .note code { font: 500 14px var(--mono); background: var(--card); padding: 2px 6px; border-radius: 6px; }
+      .arts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; padding: 48px var(--gutter); max-width: 1280px; margin: 0 auto; }
     </style>
   </head>
   <body>
-    <p class="note">
-      Plain HTML, no Angular app: these blocks are native Custom Elements (<code>dv-hero</code>, <code>dv-stats</code>, <code>dv-cta</code>, …)
-      loaded from <code>main.js</code> + <code>styles.css</code>. View the page source.
-    </p>
+    <dv-hero
+      eyebrow="Web Components"
+      heading="Ein Design-System. Ohne Framework."
+      lead="Dieselben Elemente wie auf der Website, eingebunden als HTML-Tags. Keine Bibliothek, nur der Browser."
+      variant="dawn"
+    ></dv-hero>
 
-    <dv-hero eyebrow="Web Components" heading="Ein Design-System, ohne Framework-Abhängigkeit." lead="Dieselben Komponenten wie auf der Website, eingebunden als HTML-Tags." variant="dawn"></dv-hero>
+    <div class="note">
+      <p class="label">So funktioniert es</p>
+      <p>
+        Jedes <code>dv-*</code>-Element ist ein natives Custom Element im Light DOM. Auf der Website ist das Markup schon beim
+        Build vorgerendert; hier rendern sich die Elemente selbst aus ihren Attributen. Listen setzt man über die Eigenschaft
+        <code>data</code>. Seitenquelltext ansehen.
+      </p>
+    </div>
 
-    <dv-stats anchor="zahlen" heading="In Zahlen"></dv-stats>
+    <dv-stats id="zahlen"></dv-stats>
 
-    <dv-faq heading="Häufige Fragen"></dv-faq>
+    <div class="arts">
+      <dv-line-art kind="rings"></dv-line-art>
+      <dv-line-art kind="bars"></dv-line-art>
+      <dv-line-art kind="nodes"></dv-line-art>
+      <dv-line-art kind="wave"></dv-line-art>
+      <dv-line-art kind="steps"></dv-line-art>
+    </div>
 
-    <dv-cta heading="Bereit für den nächsten Schritt?" text="Lists and links are set as JavaScript properties."></dv-cta>
+    <dv-feature eyebrow="Dunkler Abschnitt" heading="Die Seite wird dunkel. Solange er im Bild ist." text="tone=&quot;dark&quot; genügt." art="nodes" tone="dark"></dv-feature>
+
+    <dv-faq eyebrow="FAQ" heading="Fragen. Kurz beantwortet."></dv-faq>
+
+    <dv-cta eyebrow="Weiter" heading="Die Website. Mit denselben Elementen."></dv-cta>
 
     <script type="module">
-      await customElements.whenDefined('dv-stats');
-      Object.assign(document.querySelector('dv-stats'), {
+      const set = async (selector, data) => {
+        await customElements.whenDefined(selector.split(/[#.[]/)[0])
+        document.querySelector(selector).data = data
+      }
+      set('dv-stats', {
         items: [
-          { value: '50+', label: 'Jahre Erfahrung' },
-          { value: '300+', label: 'Mitarbeitende' },
-          { value: '12', label: 'Komponenten' },
+          { value: '15', label: 'Elemente' },
+          { value: '0', label: 'Abhängigkeiten zur Laufzeit' },
+          { value: '11 KB', label: 'JavaScript, gzip' },
         ],
-      });
-      document.querySelector('dv-faq').items = [
-        { question: 'Was ist ein Web Component?', answer: 'Ein eigenes HTML-Element, das jeder Browser kennt, unabhängig von Angular, React oder einem CMS.' },
-        { question: 'Wo kommen die Komponenten her?', answer: 'Sie sind in Angular geschrieben und mit Angular Elements als Custom Elements exportiert.' },
-      ];
-      document.querySelector('dv-cta').link = { label: 'Zur Website', href: 'https://michaeljlschmidt.github.io/dvb-cms/de' };
+      })
+      set('dv-faq', {
+        items: [
+          { question: 'Was ist ein Web Component?', answer: 'Ein eigenes HTML-Element, das jeder Browser kennt, unabhängig von Angular, React oder einem CMS.' },
+          { question: 'Brauche ich ein Framework?', answer: 'Nein. Die Elemente sind reines JavaScript (Custom Elements) und CSS.' },
+        ],
+      })
+      set('dv-cta', { link: { label: 'Zur Website', href: '/de' } })
     </script>
   </body>
 </html>

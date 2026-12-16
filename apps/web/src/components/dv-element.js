@@ -76,7 +76,11 @@ export class DvElement extends Base {
   update() {
     const Element = /** @type {typeof DvElement} */ (this.constructor)
     const locale = /** @type {Locale} */ (document.documentElement.lang === 'fr' ? 'fr' : 'de')
-    this.innerHTML = String(Element.render(this.props, { locale }))
+    const props = this.props
+    for (const [name, value] of Object.entries(Element.host(props))) {
+      if (value != null && value !== false) this.setAttribute(name, value === true ? '' : String(value))
+    }
+    this.innerHTML = String(Element.render(props, { locale }))
     reveal(this)
   }
 }
